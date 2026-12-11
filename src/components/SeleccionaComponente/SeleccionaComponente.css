@@ -29,6 +29,33 @@
   margin-bottom: 20px;
 }
 
+/* ---------- Botón Ver trailer (debajo del título) ---------- */
+.ver-trailer-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: -8px 0 20px;
+  padding: 9px 18px;
+  background: #ff0000;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 0.95em;
+  font-weight: bold;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+}
+
+.ver-trailer-button:hover {
+  background: #e60000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 0, 0, 0.35);
+}
+
+.ver-trailer-button:active {
+  transform: translateY(0);
+}
+
 .selecciona-componente > .section-title {
   font-size: var(--font-size-subtitle); /* Specific rule for 'Selecciona tu Plataforma' title */
 }
