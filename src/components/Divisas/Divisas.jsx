@@ -30,15 +30,6 @@ const ColombiaFlagSVG = (
   </svg>
 );
 
-const ChileFlagSVG = (
-  <svg viewBox="0 0 9 6" xmlns="http://www.w3.org/2000/svg">
-    <rect width="9" height="3" fill="#FFF" />
-    <rect y="3" width="9" height="3" fill="#DA291C" />
-    <rect width="3" height="3" fill="#0032A0" />
-    <circle cx="1.5" cy="1.5" r="0.5" fill="white" />
-  </svg>
-);
-
 const UsaFlagSVG = (
   <svg viewBox="0 0 9 6" xmlns="http://www.w3.org/2000/svg">
     <rect width="9" height="6" fill="#FFF" />
@@ -52,14 +43,6 @@ const UsaFlagSVG = (
     <circle cx="1.3" cy="0.8" r="0.1" fill="white" />
     <circle cx="0.8" cy="1.2" r="0.1" fill="white" />
     <circle cx="1.3" cy="1.2" r="0.1" fill="white" />
-  </svg>
-);
-
-const PeruFlagSVG = (
-  <svg viewBox="0 0 9 6" xmlns="http://www.w3.org/2000/svg">
-    <rect width="9" height="6" fill="#D91023"/>
-    <rect x="3" width="3" height="6" fill="#FFF"/>
-    <rect x="6" width="3" height="6" fill="#D91023"/>
   </svg>
 );
 
@@ -83,12 +66,13 @@ const Divisas = () => {
   const currencyOptions = [
     { name: 'Venezuela', code: 'BS', flag: VenezuelaFlagSVG, factor: 195, symbol: 'Bs' },
     { name: 'Colombia', code: 'COP', flag: ColombiaFlagSVG, factor: 4000, symbol: 'COP' }, // Example factor
-    { name: 'Chile', code: 'CLP', flag: ChileFlagSVG, factor: 4000, symbol: 'CLP' }, // Example factor
-    { name: 'Peru', code: 'PEN', flag: PeruFlagSVG, factor: 3.8, symbol: '/S' }, // Example factor, ensure to update with actual
     { name: 'USA', code: 'USD', flag: UsaFlagSVG, factor: 1, symbol: '$' }, // Base currency
   ];
 
-  const currentCurrency = currencyOptions.find(opt => opt.code === selectedCurrency.code);
+  // Si la moneda guardada en localStorage ya no existe (ej: CLP/PEN
+  // eliminadas), se usa USA/USD por defecto para evitar errores.
+  const currentCurrency =
+    currencyOptions.find(opt => opt.code === selectedCurrency.code) || currencyOptions[2];
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
