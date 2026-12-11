@@ -15,12 +15,14 @@ import ScrollToTop from './components/ScrollToTop';
 import Separator from './components/Separator';
 import MembresiasPlaystationPlus from './components/MembresiasPlaystationPlus';
 import VentanaMantenimiento from './components/VentanaMantenimiento/VentanaMantenimiento';
+import EfectosTemporada from './efectos de temporada/EfectosTemporada';
 
 function App() {
   return (
     <CurrencyProvider>
       <HashRouter>
         <ScrollToTop />
+        <EfectosTemporada />
         <GameProvider>
           <main>
             <Header2 />
