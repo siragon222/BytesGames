@@ -1,0 +1,117 @@
+/* ============================================================
+   MODAL FLLOTANTE DEL TRAILER
+   ============================================================ */
+.trailer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+  padding: 20px;
+  animation: trailerFadeIn 0.25s ease-out;
+}
+
+@keyframes trailerFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.trailer-modal {
+  width: min(960px, 100%);
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  animation: trailerScaleIn 0.28s ease-out;
+}
+
+@keyframes trailerScaleIn {
+  from { transform: scale(0.94); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.trailer-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: linear-gradient(to right, rgba(229, 9, 20, 0.35), rgba(0, 0, 0, 0.9));
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.trailer-modal-titulo {
+  margin: 0;
+  color: #fff;
+  font-size: 1.05em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trailer-modal-cerrar {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.3em;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.trailer-modal-cerrar:hover {
+  background: #e50914;
+}
+
+/* Contenedor 16:9 para el video */
+.trailer-modal-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.trailer-modal-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Respaldo cuando no hay ID de video incrustable */
+.trailer-sin-video {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #aaa;
+  text-align: center;
+  padding: 20px;
+}
+
+.trailer-sin-video a {
+  color: #ffd75e;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .trailer-overlay {
+    padding: 10px;
+  }
+
+  .trailer-modal-titulo {
+    font-size: 0.92em;
+  }
+}

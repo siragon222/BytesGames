@@ -8,6 +8,7 @@ import MandoFailSearch from '../../../assets/mando_fail_seach.svg';
 import { CurrencyContext } from '../../../context/CurrencyContext';
 import Countdown from '../../Countdown';
 import { useNavigate } from 'react-router-dom';
+import TrailerModal from '../../TrailerModal/TrailerModal'; // Reproductor flotante de trailers
 
 const SeleccionaDLC = ({ game }) => {
   const [selectedPlatform, setSelectedPlatform] = useState(null);
@@ -18,6 +19,7 @@ const SeleccionaDLC = ({ game }) => {
   const [selectedLicense, setSelectedLicense] = useState('');
   const { selectedCurrency } = useContext(CurrencyContext);
   const [hasOfferEnded, setHasOfferEnded] = useState(false);
+  const [trailerAbierto, setTrailerAbierto] = useState(false); // Modal del trailer
 
   // Refs for scrolling
   const playStationConsoleRef = useRef(null);
@@ -174,22 +176,31 @@ const SeleccionaDLC = ({ game }) => {
     <div className="selecciona-componente">
       <h1 className="game-title">{game ? game.title : 'Cargando...'}</h1>
 
-      {/* Botón Ver trailer (abre YouTube en una pestaña nueva) */}
+      {/* Botón Ver trailer: abre el reproductor flotante dentro de la página */}
       {game && (
-        <a
+        <button
+          type="button"
           className="ver-trailer-button"
-          href={
-            game.trailer ||
-            `https://www.youtube.com/results?search_query=${encodeURIComponent(`${game.title} trailer`)}`
-          }
-          target="_blank"
-          rel="noopener noreferrer"
+          onClick={() => setTrailerAbierto(true)}
         >
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
             <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
           </svg>
           Ver trailer
-        </a>
+        </button>
+      )}
+
+      {/* Modal flotante con el trailer de YouTube (sin salir de la web) */}
+      {trailerAbierto && game && (
+        <TrailerModal
+          titulo={game.title}
+          videoId={game.trailerId}
+          searchUrl={
+            game.trailer ||
+            `https://www.youtube.com/results?search_query=${encodeURIComponent(`${game.title} trailer`)}`
+          }
+          onClose={() => setTrailerAbierto(false)}
+        />
       )}
 
       {game && game.PlystationPlus === 'si' && ( // Apply conditional rendering for PlayStation Plus button
