@@ -204,8 +204,6 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
     return languageList.split(',').map(lang => lang.trim()).filter(Boolean);
   };
 
-  const whatsappNumber = '+584140757350';
-
   // ============================================================
   //  AÑADIR AL CARRITO
   //  Guarda el juego con todas sus opciones seleccionadas
@@ -284,86 +282,6 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
     });
 
     setShowCartAlert(true);
-  };
-  
-  const handleWhatsAppClick = () => {
-    // Check if the current game has gift options for the selected PlayStation console
-    const hasGiftOptions = 
-      (selectedPlayStationConsole === "PS4" && game.JuegosdeRegaloPs4List) ||
-      (selectedPlayStationConsole === "PS5" && game.JuegosdeRegaloPs5List);
-
-    // If gift options exist and no gift game is selected, show the custom alert
-    if (hasGiftOptions && !selectedGiftGame) {
-      setShowGiftAlert(true); // Show the modal
-      return; // Stop the function here if no gift is selected
-    }
-
-    // Proceed with WhatsApp message generation if all conditions are met
-    let whatsappMessage = `Hola! Estoy interesado en hacer una compra del juego:\n`;
-    whatsappMessage += `Artículo: ${game.title}\n`;
-
-    // Add selected gift game to the message if it exists
-    if (selectedGiftGame) {
-      const giftGame = games.find(g => g.id.toString() === selectedGiftGame);
-      if (giftGame) {
-        whatsappMessage += `Juego de Regalo Seleccionado: ${giftGame.title}\n`;
-      }
-    }
-
-    // Add selected language to the message if it exists
-    if (selectedLanguage) {
-      whatsappMessage += `Idioma Seleccionado: ${selectedLanguage}\n`;
-    }
-
-    let itemPrice = 0;
-    let itemName = '';
-    let platformAndConsole = '';
-
-    if (selectedPlatform) {
-      whatsappMessage += `Plataforma seleccionada: ${selectedPlatform}`;
-      if (selectedPlayStationConsole) {
-        whatsappMessage += ` (${selectedPlayStationConsole})\n`;
-      } else if (selectedXboxConsole) {
-        whatsappMessage += ` (${selectedXboxConsole})\n`;
-      } else if (selectedPcLauncher) {
-        whatsappMessage += ` (${selectedPcLauncher})\n`;
-      }
-    } else {
-      whatsappMessage += `\n`; // Add newline if no platform is selected yet to maintain spacing
-    }
-
-    if (selectedLicense) {
-      const licenseDetail = licensePricesData[selectedLicense];
-      if (licenseDetail) {
-        const prices = calculatePrice(licenseDetail.price, licenseDetail.discount);
-        itemName = `licencia: ${selectedLicense}`;
-        whatsappMessage += `Licencia: ${selectedLicense} (${licenseDetail.description.replace(/<[^>]*>?/gm, '').replace('Licencia principal es...', '').replace('Licencia Secundaria es...', '').replace('Licencia Alquiler es...', '').replace('VER MÁS DETALLES.', '').trim()})\n`;
-        if (prices.hasDiscount) {
-          whatsappMessage += `Precio Original: ${selectedCurrency.symbol}${(prices.original * selectedCurrency.factor).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}\n`;
-          whatsappMessage += `Precio con descuento: ${selectedCurrency.symbol}${(prices.discounted * selectedCurrency.factor).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}\n`;
-        } else {
-          whatsappMessage += `Precio: ${selectedCurrency.symbol}${(prices.original * selectedCurrency.factor).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}\n`;
-        }
-      }
-    } else if (selectedEdition) {
-      const editionDetail = editionPrices[selectedEdition];
-      if (editionDetail) {
-        const prices = calculatePrice(editionDetail.price, editionDetail.discount);
-        itemName = `edición: ${selectedEdition}`;
-        whatsappMessage += `Edición: ${selectedEdition} (${editionDetail.description.replace(/<[^>]*>?/gm, '').replace('Incluye el juego base', '').replace('VER MÁS DETALLES.', '').trim()})\n`;
-        if (prices.hasDiscount) {
-          whatsappMessage += `Precio Original: ${selectedCurrency.symbol}${(prices.original * selectedCurrency.factor).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}\n`;
-          whatsappMessage += `Precio con descuento: ${selectedCurrency.symbol}${(prices.discounted * selectedCurrency.factor).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}\n`;
-        } else {
-          whatsappMessage += `Precio: ${selectedCurrency.symbol}${(prices.original * selectedCurrency.factor).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}\n`;
-        }
-      }
-    }
-    
-    whatsappMessage += `\n¡Gracias!`;
-
-    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
-    window.open(url, '_blank');
   };
 
   return (
@@ -515,8 +433,6 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
                             faqAnchor = '#cuenta-principal';
                           } else if (license === 'Secundaria') {
                             faqAnchor = '#cuenta-secundaria';
-                          } else if (license === 'Alquiler') {
-                            faqAnchor = '#alquiler';
                           }
                           navigate(`/PreguntasFrecuentes${faqAnchor}`);
                         }

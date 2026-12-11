@@ -48,19 +48,6 @@ const PreguntasFrecuentes = () => {
       ),
     },
     {
-      id: 'alquiler',
-      question: "¿Qué significa \"ALQUILER\"?",
-      answer: (
-        <>
-          El alquiler de una cuenta en una PS4 o PS5 permite disfrutar de un juego específico durante un mes completo.
-          <br /><br />
-          Esta opción es ideal para aquellos que desean probar un juego antes de comprometerse a comprarlo o simplemente disfrutar de una experiencia temporal sin incurrir en el costo total de compra.
-          <br /><br />
-          Sin embargo, ten en cuenta que los juegos alquilados no son elegibles para intercambio.
-        </>
-      ),
-    },
-    {
       id: 'descargar-ps3',
       question: "¿Cómo descargar un juego de PS3?",
       answer: (
