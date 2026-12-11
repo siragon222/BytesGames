@@ -11,6 +11,7 @@ import Countdown from '../Countdown'; // Import the new Countdown component
 import { useNavigate } from 'react-router-dom';
 import { games } from '../../WebLinks/DataBaseGames/GameDatabase';
 import ModalAlert from '../ModalAlert/ModalAlert'; // Import the new ModalAlert component
+import { useCart } from '../../context/CartContext'; // Carrito de compras
 
 const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { // Recibir game como prop y add onConsoleSelect prop
   const [selectedPlatform, setSelectedPlatform] = useState(null);
@@ -204,6 +205,86 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
   };
 
   const whatsappNumber = '+584140757350';
+
+  // ============================================================
+  //  AÑADIR AL CARRITO
+  //  Guarda el juego con todas sus opciones seleccionadas
+  //  (plataforma, consola, licencia/edición, idioma y regalo).
+  //  Si el mismo producto con las mismas opciones ya está en el
+  //  carrito, solo incrementa la cantidad.
+  // ============================================================
+  const { addItem } = useCart();
+  const [showCartAlert, setShowCartAlert] = useState(false);
+
+  const handleAddToCart = () => {
+    const hasGiftOptions =
+      (selectedPlayStationConsole === "PS4" && game.JuegosdeRegaloPs4List) ||
+      (selectedPlayStationConsole === "PS5" && game.JuegosdeRegaloPs5List);
+
+    if (hasGiftOptions && !selectedGiftGame) {
+      setShowGiftAlert(true);
+      return;
+    }
+
+    // Determinar si es licencia o edición y su precio
+    let tipo = '';
+    let opcion = '';
+    let precioUSD = 0;
+
+    if (selectedLicense) {
+      const licenseDetail = licensePricesData[selectedLicense];
+      if (!licenseDetail) return;
+      const prices = calculatePrice(licenseDetail.price, licenseDetail.discount);
+      tipo = 'Licencia';
+      opcion = selectedLicense;
+      precioUSD = prices.discounted;
+    } else if (selectedEdition) {
+      const editionDetail = editionPrices[selectedEdition];
+      if (!editionDetail) return;
+      const prices = calculatePrice(editionDetail.price, editionDetail.discount);
+      tipo = 'Edición';
+      opcion = selectedEdition;
+      precioUSD = prices.discounted;
+    } else {
+      return;
+    }
+
+    // Juego de regalo seleccionado (si existe)
+    let regalo = '';
+    if (selectedGiftGame) {
+      const giftGame = games.find(g => g.id.toString() === selectedGiftGame);
+      regalo = giftGame ? giftGame.title : '';
+    }
+
+    const consola = selectedPlayStationConsole || selectedXboxConsole || selectedPcLauncher || '';
+
+    // Clave única: mismo juego + mismas opciones = mismo producto (acumula cantidad)
+    const key = [
+      game.id,
+      selectedPlatform,
+      consola,
+      tipo,
+      opcion,
+      selectedLanguage || '',
+      regalo,
+    ].join('|');
+
+    addItem({
+      key,
+      gameId: game.id,
+      title: game.title,
+      image: game.image,
+      plataforma: selectedPlatform || '',
+      consola,
+      tipo,
+      opcion,
+      idioma: selectedLanguage || '',
+      regalo,
+      precioUSD,
+    });
+
+    setShowCartAlert(true);
+  };
   
   const handleWhatsAppClick = () => {
     // Check if the current game has gift options for the selected PlayStation console
@@ -501,9 +582,9 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
       )}
 
       {(selectedLicense || selectedEdition) && (
-        <button className="hace-compra-button" onClick={handleWhatsAppClick} ref={buttonRef}>
-          <img src={BuyIcon} alt="Buy" className="button-icon" />
-          Hacer Compra
+        <button className="hace-compra-button" onClick={handleAddToCart} ref={buttonRef}>
+          <img src={BuyIcon} alt="Cart" className="button-icon" />
+          Añadir al Carrito
         </button>
       )}
 
@@ -548,6 +629,14 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
         <ModalAlert
           message="¡Por favor, selecciona un juego de regalo para completar tu compra!"
           onClose={() => setShowGiftAlert(false)}
+        />
+      )}
+
+      {/* Modal Alert: producto añadido al carrito */}
+      {showCartAlert && (
+        <ModalAlert
+          message="✅ ¡Añadido al carrito! Puedes ver tu carrito en el ícono de la parte superior."
+          onClose={() => setShowCartAlert(false)}
         />
       )}
 

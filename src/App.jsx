@@ -16,10 +16,13 @@ import Separator from './components/Separator';
 import MembresiasPlaystationPlus from './components/MembresiasPlaystationPlus';
 import VentanaMantenimiento from './components/VentanaMantenimiento/VentanaMantenimiento';
 import EfectosTemporada from './efectos de temporada/EfectosTemporada';
+import { CartProvider } from './context/CartContext';
+import CarritoCheckout from './components/Carrito/CarritoCheckout';
 
 function App() {
   return (
     <CurrencyProvider>
+      <CartProvider>
       <HashRouter>
         <ScrollToTop />
         <EfectosTemporada />
@@ -44,11 +47,13 @@ function App() {
               <Route path="/PreguntasFrecuentes" element={<PreguntasFrecuentes />} />
               <Route path="/playstation-plus" element={<MembresiasPlaystationPlus />} /> 
               <Route path="/mantenimiento" element={<VentanaMantenimiento />} />
+              <Route path="/carrito" element={<CarritoCheckout />} />
             </Routes>
             <Footer />
           </main>
         </GameProvider>
       </HashRouter>
+      </CartProvider>
     </CurrencyProvider>
   );
 }
