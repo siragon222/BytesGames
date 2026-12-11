@@ -1,4 +1,5 @@
 import React, { useContext, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { CartContext } from '../../context/CartContext';
 import CarritoModal from './CarritoModal';
 import './Carrito.css';
@@ -7,6 +8,10 @@ import './Carrito.css';
 //  BOTON DEL CARRITO (icono + contador de productos)
 //  Se coloca en el header. Al hacer clic abre la ventana
 //  del carrito con todos los juegos y sus especificaciones.
+//
+//  NOTA: el panel se monta con createPortal en document.body
+//  porque el header usa backdrop-filter, que crea un bloque
+//  contenedor de posicion fixed y encogería el panel.
 // ============================================================
 
 const CarritoButton = () => {
@@ -38,7 +43,7 @@ const CarritoButton = () => {
         {totalUnidades > 0 && <span className="carrito-badge">{totalUnidades}</span>}
       </button>
 
-      {abierto && <CarritoModal onClose={() => setAbierto(false)} />}
+      {abierto && createPortal(<CarritoModal onClose={() => setAbierto(false)} />, document.body)}
     </>
   );
 };
