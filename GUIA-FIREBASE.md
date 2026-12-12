@@ -159,38 +159,57 @@ En la consola de Firebase:
 
 ---
 
+## 🌍 PUBLICAR PARA TODO EL MUNDO (obligatorio)
+
+Tu web ya se publica **sola** en `https://bytesgames.co` con cada push
+(workflow FTP). Falta autorizar ese dominio en Firebase para que
+cualquier persona del mundo pueda iniciar sesión.
+
+### A. Autorizar dominios en Firebase
+
+`Firebase Console → Authentication → Settings → Authorized domains → Add domain`
+
+| Dominio | Estado |
+|---|---|
+| `localhost` | ✅ ya agregado (desarrollo) |
+| `bytesgames.co` | ⬜ **agrégalo** (tu web en producción) |
+| `www.bytesgames.co` | ⬜ **agrégalo** (por si redirige con www) |
+| `siragon222.github.io` | ⬜ **agrégalo** si activas GitHub Pages |
+
+> Sin esto, en tu web real aparecerá el error
+> `auth/unauthorized-domain`.
+
+### B. Publicar la app de OAuth (para que cualquiera registre cuenta)
+
+Si la pantalla de consentimiento está en modo **Testing**, solo podrán
+entrar 100 usuarios de prueba que tú agregues.
+
+`Google Cloud Console → APIs & Services → OAuth consent screen → Publishing status → Publish app`
+
+Confirma. A partir de ese momento **cualquier cuenta Google del mundo**
+podrá iniciar sesión y crear cuenta en tu web.
+
+### C. Activar GitHub Pages (opcional)
+
+`GitHub → repositorio BytesGames → Settings → Pages → Source:
+Deploy from a branch → rama gh-pages / root → Save`
+
+Tu web quedará también en `https://siragon222.github.io/BytesGames/`
+(publicación automática con cada push a `main`).
+
+---
+
 ## 🚀 Publicar en GitHub Pages
 
-```powershell
-npm run build
-```
+Ya está **automático**: cada push a `main` ejecuta dos workflows:
 
-Luego sube la carpeta `dist/` a GitHub Pages. Opción automática con
-GitHub Actions (ya incluida si añades este archivo en
-`.github/workflows/deploy.yml`):
+| Archivo | Qué hace |
+|---|---|
+| `.github/workflows/deploy-ftp.yml` | Publica en **bytesgames.co** por FTP |
+| `.github/workflows/deploy.yml` | Publica en **GitHub Pages** (rama `gh-pages`) |
 
-```yaml
-name: Deploy
-on:
-  push:
-    branches: [main]
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm install
-      - run: npm run build
-      - uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
-```
-
-Después: **Settings → Pages → Source: gh-pages**.
+Para verlo en GitHub falta solo activarlo una vez:
+**Settings → Pages → Source: Deploy from a branch → gh-pages / root → Save**.
 
 > Recuerda agregar `siragon222.github.io` a los dominios autorizados (PASO 6).
 
