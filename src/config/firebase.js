@@ -9,12 +9,12 @@ import { getFirestore } from 'firebase/firestore';
 //  el login de Google mostrará instrucciones en pantalla.
 // ============================================================
 export const firebaseConfig = {
-  apiKey: "PEGA_TU_API_KEY_AQUI",
-  authDomain: "PEGA_TU_AUTH_DOMAIN_AQUI",
-  projectId: "PEGA_TU_PROJECT_ID_AQUI",
-  storageBucket: "PEGA_TU_STORAGE_BUCKET_AQUI",
-  messagingSenderId: "PEGA_TU_MESSAGING_SENDER_ID_AQUI",
-  appId: "PEGA_TU_APP_ID_AQUI",
+  apiKey: "AIzaSyDijsqHqFL1Vl11yrjlV_KQ84J2p7SNDWU",
+  authDomain: "bytesgames-4e2bc.firebaseapp.com",
+  projectId: "bytesgames-4e2bc",
+  storageBucket: "bytesgames-4e2bc.firebasestorage.app",
+  messagingSenderId: "330179681815",
+  appId: "1:330179681815:web:bc42e02aef4069b4158652",
 };
 
 // true cuando ya pegaste tus datos reales

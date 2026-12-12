@@ -42,16 +42,26 @@ const PerfilUsuario = () => {
     }
     setCargandoCompras(true);
     try {
-      // refresca el perfil desde Firestore
+      // refresca el perfil desde Firestore (solo si algo cambió)
       const perfil = await obtenerUsuario(usuario.uid);
       if (perfil) {
-        setForm({
-          nombre: perfil.nombre || '',
-          pais: perfil.pais || '',
-          telefono: perfil.telefono || '',
-          bio: perfil.bio || '',
-        });
-        actualizarSesion(perfil);
+        const cambio =
+          (perfil.nombre || '') !== (usuario.nombre || '') ||
+          (perfil.pais || '') !== (usuario.pais || '') ||
+          (perfil.telefono || '') !== (usuario.telefono || '') ||
+          (perfil.bio || '') !== (usuario.bio || '') ||
+          (perfil.email || '') !== (usuario.email || '') ||
+          (perfil.foto || '') !== (usuario.foto || '');
+
+        if (cambio) {
+          setForm({
+            nombre: perfil.nombre || '',
+            pais: perfil.pais || '',
+            telefono: perfil.telefono || '',
+            bio: perfil.bio || '',
+          });
+          actualizarSesion(perfil); // dispara un solo render extra, no un bucle
+        }
       }
       const lista = await obtenerCompras(usuario.uid);
       setCompras(lista);
