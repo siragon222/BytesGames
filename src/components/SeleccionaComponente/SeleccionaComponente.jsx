@@ -13,6 +13,7 @@ import { games } from '../../WebLinks/DataBaseGames/GameDatabase';
 import ModalAlert from '../ModalAlert/ModalAlert'; // Import the new ModalAlert component
 import { useCart } from '../../context/CartContext'; // Carrito de compras
 import TrailerModal from '../TrailerModal/TrailerModal'; // Reproductor flotante de trailers
+import ValoracionEstrellas from '../ValoracionEstrellas/ValoracionEstrellas'; // Valoración con estrellas
 
 const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { // Recibir game como prop y add onConsoleSelect prop
   const [selectedPlatform, setSelectedPlatform] = useState(null);
@@ -316,6 +317,9 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
           onClose={() => setTrailerAbierto(false)}
         />
       )}
+
+      {/* Valoración en estrellas del juego */}
+      {game && <ValoracionEstrellas juegoId={game.id} titulo={game.title} />}
 
       {game && game.PlystationPlus === 'si' && (
         <button

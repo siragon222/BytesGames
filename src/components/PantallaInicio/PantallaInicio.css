@@ -1,0 +1,211 @@
+/* ============================================================
+   PANTALLA DE INICIO (login antes de entrar a la tienda)
+   ============================================================ */
+.pantalla-inicio {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(ellipse at top, #1c0508 0%, #0a0a0a 55%, #000 100%);
+  overflow-y: auto;
+  animation: piFadeIn 0.4s ease-out;
+}
+
+@keyframes piFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Brillos de fondo (sutiles) */
+.pantalla-inicio-fondo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pi-brillo {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  animation: piFloat 9s ease-in-out infinite;
+}
+
+.pi-brillo-1 {
+  width: 320px;
+  height: 320px;
+  background: #e50914;
+  top: -80px;
+  left: -60px;
+}
+
+.pi-brillo-2 {
+  width: 260px;
+  height: 260px;
+  background: #7b0d16;
+  bottom: -70px;
+  right: -50px;
+  animation-delay: 3s;
+}
+
+.pi-brillo-3 {
+  width: 200px;
+  height: 200px;
+  background: #ffd75e;
+  top: 55%;
+  left: 70%;
+  opacity: 0.15;
+  animation-delay: 6s;
+}
+
+@keyframes piFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-25px) scale(1.08); }
+}
+
+/* ---------- Tarjeta ---------- */
+.pantalla-inicio-tarjeta {
+  position: relative;
+  width: min(460px, 100%);
+  background: rgba(15, 15, 15, 0.92);
+  border: 1px solid #2c2c2c;
+  border-radius: 18px;
+  padding: 38px 34px;
+  text-align: center;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
+  animation: piScaleIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes piScaleIn {
+  from { transform: scale(0.94) translateY(14px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.pantalla-inicio-logo {
+  width: 130px;
+  height: auto;
+  margin-bottom: 14px;
+  animation: piPulso 2.6s ease-in-out infinite;
+}
+
+@keyframes piPulso {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+.pantalla-inicio-titulo {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 1.6em;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.pantalla-inicio-subtitulo {
+  margin: 0 0 26px;
+  color: #9a9a9a;
+  font-size: 0.95em;
+  line-height: 1.55;
+}
+
+/* ---------- Botones ---------- */
+.pantalla-inicio-botones {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pi-boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.pi-boton:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.pi-boton:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.pi-boton-google {
+  background: #fff;
+  color: #1f1f1f;
+  border: 1px solid #fff;
+}
+
+.pi-boton-google:not(:disabled):hover {
+  box-shadow: 0 8px 22px rgba(255, 255, 255, 0.18);
+}
+
+.pi-boton-invitado {
+  background: transparent;
+  color: #ddd;
+  border: 1px solid #3a3a3a;
+}
+
+.pi-boton-invitado:not(:disabled):hover {
+  border-color: #e50914;
+  color: #fff;
+  background: rgba(229, 9, 20, 0.12);
+  box-shadow: 0 8px 22px rgba(229, 9, 20, 0.15);
+}
+
+/* ---------- Nota ---------- */
+.pantalla-inicio-nota {
+  margin: 20px 0 0;
+  color: #7d7d7d;
+  font-size: 0.8em;
+  line-height: 1.55;
+}
+
+.pantalla-inicio-nota strong {
+  color: #ffd75e;
+}
+
+/* ---------- Error ---------- */
+.pantalla-inicio-error {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: rgba(229, 9, 20, 0.14);
+  border: 1px solid rgba(229, 9, 20, 0.5);
+  border-radius: 9px;
+  color: #ffb3b8;
+  font-size: 0.85em;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.pi-instrucciones {
+  color: #cfcfcf;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 520px) {
+  .pantalla-inicio-tarjeta {
+    padding: 30px 20px;
+  }
+
+  .pantalla-inicio-titulo {
+    font-size: 1.3em;
+  }
+
+  .pantalla-inicio-logo {
+    width: 108px;
+  }
+}

@@ -1,0 +1,112 @@
+/* ============================================================
+   VALORACIÓN EN ESTRELLAS
+   ============================================================ */
+.valoracion {
+  margin: 4px 0 20px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid #2c2c2c;
+  border-radius: 12px;
+  max-width: 460px;
+}
+
+.valoracion-fila {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Estrellas ---------- */
+.valoracion-estrellas {
+  display: flex;
+  gap: 3px;
+}
+
+.valoracion-estrella {
+  background: transparent;
+  border: none;
+  padding: 2px;
+  font-size: 1.85em;
+  line-height: 1;
+  color: #3f3f3f;
+  cursor: pointer;
+  transition: transform 0.12s, color 0.15s;
+}
+
+.valoracion-estrella:not(:disabled):hover {
+  transform: scale(1.18);
+}
+
+.valoracion-estrella:disabled {
+  cursor: wait;
+}
+
+.valoracion-estrella.llena {
+  color: #ffd75e;
+  text-shadow: 0 0 12px rgba(255, 215, 94, 0.45);
+}
+
+.valoracion-estrella.promedio {
+  color: #b8933d;
+}
+
+/* ---------- Info ---------- */
+.valoracion-info {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.valoracion-promedio {
+  color: #ffd75e;
+  font-size: 1.3em;
+  font-weight: 800;
+}
+
+.valoracion-total {
+  color: #8a8a8a;
+  font-size: 0.78em;
+}
+
+/* ---------- Mensajes ---------- */
+.valoracion-mensaje {
+  margin: 10px 0 0;
+  color: #8ce99a;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.valoracion-invitado {
+  margin: 10px 0 0;
+  color: #8a8a8a;
+  font-size: 0.8em;
+}
+
+.valoracion-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #8ab4f8;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.valoracion-link:hover:not(:disabled) {
+  color: #b7d4fb;
+}
+
+.valoracion-link:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .valoracion-estrella {
+    font-size: 1.6em;
+  }
+}

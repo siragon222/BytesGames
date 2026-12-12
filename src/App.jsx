@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Footer from './components/Footer';
 import './App.css';
 import Header2 from './components/Header2';
@@ -18,14 +18,41 @@ import VentanaMantenimiento from './components/VentanaMantenimiento/VentanaMante
 import EfectosTemporada from './efectos de temporada/EfectosTemporada';
 import { CartProvider } from './context/CartContext';
 import CarritoCheckout from './components/Carrito/CarritoCheckout';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import PantallaInicio from './components/PantallaInicio/PantallaInicio';
+import PerfilUsuario from './components/PerfilUsuario/PerfilUsuario';
+
+// ============================================================
+//  PUERTA DE ACCESO
+//  Muestra la pantalla de inicio (Google / invitado) hasta que
+//  el usuario elija cómo entrar. Bloquea el scroll mientras tanto.
+// ============================================================
+function PuertaAcceso() {
+  const { usuario, cargando } = useAuth();
+
+  useEffect(() => {
+    if (usuario) return;
+    const scrollOriginal = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = scrollOriginal;
+    };
+  }, [usuario]);
+
+  if (cargando) return null; // restaurando sesión
+  if (!usuario) return <PantallaInicio />;
+  return null;
+}
 
 function App() {
   return (
     <CurrencyProvider>
       <CartProvider>
+      <AuthProvider>
       <HashRouter>
         <ScrollToTop />
         <EfectosTemporada />
+        <PuertaAcceso />
         <GameProvider>
           <main>
             <Header2 />
@@ -48,11 +75,13 @@ function App() {
               <Route path="/playstation-plus" element={<MembresiasPlaystationPlus />} /> 
               <Route path="/mantenimiento" element={<VentanaMantenimiento />} />
               <Route path="/carrito" element={<CarritoCheckout />} />
+              <Route path="/perfil" element={<PerfilUsuario />} />
             </Routes>
             <Footer />
           </main>
         </GameProvider>
       </HashRouter>
+      </AuthProvider>
       </CartProvider>
     </CurrencyProvider>
   );

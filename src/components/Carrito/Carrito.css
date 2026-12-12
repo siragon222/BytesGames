@@ -623,3 +623,113 @@
     align-items: center;
   }
 }
+
+/* ============================================================
+   AVISO DE BLOQUEO PARA INVITADOS
+   ============================================================ */
+.checkout-bloqueo-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 3500;
+  animation: coFadeIn 0.22s ease-out;
+}
+
+@keyframes coFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.checkout-bloqueo {
+  width: min(430px, 100%);
+  background: #151515;
+  border: 1px solid #303030;
+  border-radius: 16px;
+  padding: 32px 28px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+  animation: coScaleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes coScaleIn {
+  from { transform: scale(0.94) translateY(10px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.checkout-bloqueo-icono {
+  font-size: 2.6em;
+  margin-bottom: 8px;
+}
+
+.checkout-bloqueo h2 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 1.25em;
+  font-weight: 800;
+}
+
+.checkout-bloqueo p {
+  margin: 0 0 20px;
+  color: #9d9d9d;
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+
+.checkout-bloqueo p strong {
+  color: #ffd75e;
+}
+
+.checkout-bloqueo-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 18px;
+  background: #fff;
+  color: #1f1f1f;
+  border: 1px solid #fff;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.checkout-bloqueo-google:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(255, 255, 255, 0.18);
+}
+
+.checkout-bloqueo-google:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.checkout-bloqueo-error {
+  margin: 14px 0 0 !important;
+  color: #ffb3b8 !important;
+  font-size: 0.82em !important;
+}
+
+.checkout-bloqueo-cancelar {
+  margin-top: 14px;
+  background: transparent;
+  border: none;
+  color: #8a8a8a;
+  font-family: inherit;
+  font-size: 0.85em;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+.checkout-bloqueo-cancelar:hover {
+  color: #fff;
+}

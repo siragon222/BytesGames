@@ -1,7 +1,9 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CartContext } from '../../context/CartContext';
 import { CurrencyContext } from '../../context/CurrencyContext';
+import { useAuth } from '../../context/AuthContext';
+import { guardarCompra } from '../../services/baseDatos';
 import './Carrito.css';
 
 // ============================================================
@@ -10,6 +12,8 @@ import './Carrito.css';
 //    2. Tus datos  → nombre, apellido, correo, telefono,
 //                    pais y metodo de pago
 //    3. Listo      → boton "Enviar factura al WhatsApp"
+//  Un INVITADO no puede pasar del paso 1 al 2: se le pide
+//  iniciar sesión con Google para finalizar la compra.
 // ============================================================
 
 const WHATSAPP_EMPRESA = '+584140757350';
@@ -27,9 +31,14 @@ const CarritoCheckout = () => {
   const { items, removeItem, updateCantidad, clearCart, totalUSD, totalUnidades } =
     useContext(CartContext);
   const { selectedCurrency } = useContext(CurrencyContext);
+  const { usuario, esInvitado, esGoogle, configurado, iniciarConGoogle } = useAuth();
   const navigate = useNavigate();
 
   const [paso, setPaso] = useState(0);
+  const [bloqueoInvitado, setBloqueoInvitado] = useState(false);
+  const [errorLogin, setErrorLogin] = useState('');
+  const [entrando, setEntrando] = useState(false);
+  const [guardandoCompra, setGuardandoCompra] = useState(false);
   const [datos, setDatos] = useState({
     nombre: '',
     apellido: '',
@@ -39,6 +48,22 @@ const CarritoCheckout = () => {
     metodoPago: 'zelle',
   });
   const [errores, setErrores] = useState({});
+
+  // Rellena los datos con el perfil de Google si está vacío
+  useEffect(() => {
+    if (!esGoogle || !usuario) return;
+    setDatos((prev) => ({
+      ...prev,
+      nombre: prev.nombre || (usuario.nombre || '').split(' ')[0] || '',
+      apellido:
+        prev.apellido ||
+        (usuario.nombre || '').split(' ').slice(1).join(' ') ||
+        '',
+      correo: prev.correo || usuario.email || '',
+      telefono: prev.telefono || usuario.telefono || '',
+      pais: prev.pais || usuario.pais || '',
+    }));
+  }, [esGoogle, usuario]);
 
   const formatear = (usd) =>
     `${selectedCurrency.symbol}${(usd * selectedCurrency.factor).toLocaleString(undefined, {
@@ -65,6 +90,11 @@ const CarritoCheckout = () => {
   const siguiente = () => {
     if (paso === 0) {
       if (items.length === 0) return;
+      // Los invitados NO pueden avanzar: se les pide iniciar sesión
+      if (esInvitado) {
+        setBloqueoInvitado(true);
+        return;
+      }
       setPaso(1);
     } else if (paso === 1) {
       if (validarDatos()) setPaso(2);
@@ -73,8 +103,29 @@ const CarritoCheckout = () => {
 
   const anterior = () => setPaso((p) => Math.max(0, p - 1));
 
+  // ---------- Login desde el aviso de bloqueo ----------
+  const entrarGoogle = async () => {
+    setEntrando(true);
+    setErrorLogin('');
+    try {
+      await iniciarConGoogle();
+      setBloqueoInvitado(false);
+      setPaso(1); // continúa la compra donde quedó
+    } catch (e) {
+      setErrorLogin(e.message || 'No se pudo iniciar sesión.');
+    } finally {
+      setEntrando(false);
+    }
+  };
+
   // ---------- Mensaje de factura para WhatsApp ----------
-  const enviarFactura = () => {
+  const enviarFactura = async () => {
+    // Un invitado jamás llega aquí (bloqueo en el paso 1), por seguridad
+    if (esInvitado) {
+      setBloqueoInvitado(true);
+      return;
+    }
+
     const metodo = METODOS_PAGO.find((m) => m.id === datos.metodoPago)?.label || datos.metodoPago;
 
     let msg = '🧾 *FACTURA / PEDIDO - BytesGames*\n';
@@ -110,6 +161,34 @@ const CarritoCheckout = () => {
       msg
     )}`;
     window.open(url, '_blank');
+
+    // Registra la compra en el historial del usuario (Firestore)
+    if (esGoogle && configurado && usuario?.uid && !guardandoCompra) {
+      setGuardandoCompra(true);
+      try {
+        await guardarCompra(usuario.uid, {
+          cliente: `${datos.nombre} ${datos.apellido}`.trim(),
+          correo: datos.correo,
+          telefono: datos.telefono,
+          pais: datos.pais,
+          metodo,
+          moneda: selectedCurrency.code,
+          totalUSD,
+          totalTexto: formatear(totalUSD),
+          unidades: totalUnidades,
+          items: items.map((i) => ({
+            nombre: i.title,
+            cantidad: i.cantidad,
+            precioUSD: i.precioUSD,
+            plataforma: i.plataforma || '',
+          })),
+        });
+      } catch {
+        /* la factura ya salió; el historial se reintenta en la próxima compra */
+      } finally {
+        setGuardandoCompra(false);
+      }
+    }
   };
 
   const vaciarYSalir = () => {
@@ -354,6 +433,63 @@ const CarritoCheckout = () => {
             <button className="checkout-boton-secundario checkout-finalizar" onClick={vaciarYSalir}>
               Finalizar y vaciar carrito
             </button>
+          </div>
+        )}
+
+        {/* ---------- AVISO: INVITADO NO PUEDE COMPRAR ---------- */}
+        {bloqueoInvitado && (
+          <div className="checkout-bloqueo-overlay" onClick={() => setBloqueoInvitado(false)}>
+            <div
+              className="checkout-bloqueo"
+              role="alertdialog"
+              aria-modal="true"
+              aria-label="Inicia sesión para comprar"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="checkout-bloqueo-icono">🔐</div>
+              <h2>Inicia sesión para finalizar tu compra</h2>
+              <p>
+                Estás navegando como <strong>invitado</strong>. Para poder comprar necesitas iniciar
+                sesión con tu cuenta de Google: así guardamos tu compra en tu historial.
+              </p>
+
+              <button
+                type="button"
+                className="checkout-bloqueo-google"
+                onClick={entrarGoogle}
+                disabled={entrando}
+              >
+                <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">
+                  <path
+                    fill="#EA4335"
+                    d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+                  />
+                  <path
+                    fill="#4285F4"
+                    d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+                  />
+                </svg>
+                {entrando ? 'Abriendo Google…' : 'Iniciar sesión con Google'}
+              </button>
+
+              {errorLogin && <p className="checkout-bloqueo-error">⚠️ {errorLogin}</p>}
+
+              <button
+                type="button"
+                className="checkout-bloqueo-cancelar"
+                onClick={() => setBloqueoInvitado(false)}
+              >
+                Seguir viendo la tienda
+              </button>
+            </div>
           </div>
         )}
       </div>
