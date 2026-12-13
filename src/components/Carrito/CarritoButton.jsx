@@ -1,34 +1,40 @@
 import React, { useContext, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useLocation } from 'react-router-dom';
 import { CartContext } from '../../context/CartContext';
+import { useAuth } from '../../context/AuthContext';
 import CarritoModal from './CarritoModal';
 import './Carrito.css';
 
 // ============================================================
-//  BOTON DEL CARRITO (icono + contador de productos)
-//  Se coloca en el header. Al hacer clic abre la ventana
-//  del carrito con todos los juegos y sus especificaciones.
-//
-//  NOTA: el panel se monta con createPortal en document.body
-//  porque el header usa backdrop-filter, que crea un bloque
-//  contenedor de posicion fixed y encogería el panel.
+//  BOTON DEL CARRITO FLOTANTE (esquina inferior derecha)
+//  Se monta con createPortal en document.body para que su
+//  posicion fixed no quede encerrada por el header (que usa
+//  backdrop-filter y crea un bloque contenedor).
+//  Al hacer clic abre la ventana del carrito con todos los
+//  juegos y sus especificaciones.
 // ============================================================
 
 const CarritoButton = () => {
   const { totalUnidades } = useContext(CartContext);
+  const { usuario } = useAuth();
+  const { pathname } = useLocation();
   const [abierto, setAbierto] = useState(false);
 
-  return (
+  // No se muestra en la pantalla de acceso ni dentro del checkout
+  if (!usuario || pathname === '/carrito') return null;
+
+  return createPortal(
     <>
       <button
-        className="carrito-icono"
+        className="carrito-flotante"
         onClick={() => setAbierto(true)}
         aria-label="Abrir carrito"
         title="Carrito"
       >
         <svg
-          width="24"
-          height="24"
+          width="26"
+          height="26"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -43,8 +49,9 @@ const CarritoButton = () => {
         {totalUnidades > 0 && <span className="carrito-badge">{totalUnidades}</span>}
       </button>
 
-      {abierto && createPortal(<CarritoModal onClose={() => setAbierto(false)} />, document.body)}
-    </>
+      {abierto && <CarritoModal onClose={() => setAbierto(false)} />}
+    </>,
+    document.body
   );
 };
 

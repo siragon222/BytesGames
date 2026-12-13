@@ -21,6 +21,7 @@ import CarritoCheckout from './components/Carrito/CarritoCheckout';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import PantallaInicio from './components/PantallaInicio/PantallaInicio';
 import PerfilUsuario from './components/PerfilUsuario/PerfilUsuario';
+import CarritoButton from './components/Carrito/CarritoButton';
 
 // ============================================================
 //  PUERTA DE ACCESO
@@ -53,6 +54,7 @@ function App() {
         <ScrollToTop />
         <EfectosTemporada />
         <PuertaAcceso />
+        <CarritoButton />
         <GameProvider>
           <main>
             <Header2 />

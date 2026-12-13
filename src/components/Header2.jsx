@@ -3,7 +3,6 @@ import Logo from '../assets/logo.svg';
 import LogoMobil from '../assets/logoMobil.svg';
 import SearchBar from './SearchBar';
 import Divisas from './Divisas/Divisas';
-import CarritoButton from './Carrito/CarritoButton';
 import MenuUsuario from './MenuUsuario/MenuUsuario';
 import './Header2.css';
 import { Link } from 'react-router-dom';
@@ -94,7 +93,6 @@ const Header2 = () => {
 
         <div className="header-actions">
           <SearchBar />
-          <CarritoButton />
           <Divisas />
           <MenuUsuario />
         </div>
