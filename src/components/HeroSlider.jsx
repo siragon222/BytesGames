@@ -1,27 +1,27 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import HeroSection from './HeroSection';
-import heroImage1 from '../assets/hero-image-1.jpg';
 import heroImage2 from '../assets/hero-image-2.jpg';
 import heroImage3 from '../assets/hero-image-3.jpg';
+import heroGta from '../assets/hero-gta6.webp'; // Imagen del hero de GTA VI
+import gtavi from '../assets/gtavi.svg'; // Logo de GTA VI
 import playstationPlusLogo from '../assets/playstation-plus.svg'; // Import the SVG
-import fc26 from '../assets/fc26.svg'; // Import the SVG
 
 const slides = [
   {
     id: 1,
-    title: '¡PREVENTA ya disponible!',
-    description: 'EA Sports FC 26 (anteriormente conocido como FIFA 26) ya está disponible. El lanzamiento oficial es el 26 de septiembre de 2025',
-    buttonText: '¡APARTALO YA!',
-    backgroundImage: heroImage1,
-    backgroundPositionMobile: '80% -10%', // Example: adjust as needed, using previous mobile position
-    svgImage: fc26, // Pass the SVG to this slide
-    svgWidth: '250px', // Define width for the SVG
+    title: '¡Vice City te espera!',
+    description: 'Roba, huye y domina las calles de Vice City. La nueva entrega de Rockstar ya está disponible en BytesGames para PS5.',
+    buttonText: '¡VER EL JUEGO!',
+    backgroundImage: heroGta,
+    backgroundPositionMobile: '80% -10%', // El sujeto (los personajes) queda en el centro-derecha
+    svgImage: gtavi, // Logo de GTA VI
+    svgWidth: '210px', // Ancho del logo (es casi cuadrado, por eso mas bajo que el de FC26)
     svgHeight: 'auto', // Define height for the SVG
-    overlayColor: 'rgba(19, 25, 36, 0.7)', // Slightly transparent black overlay
+    overlayColor: 'rgba(22, 10, 45, 0.72)', // Morado oscuro a juego con el atardecer de la imagen
     titleColor: '#ffffff', // White color for title
     descriptionColor: '#ffffff', // White color for description
-    path: '/ver-detalles?q=EA-Sports-FC-26', // Retain explicit path
+    path: '/ver-detalles?q=Grand-Theft-Auto-VI', // Ficha del juego dentro del sitio
   },
   {
     id: 2,
@@ -50,6 +50,7 @@ const slides = [
     overlayColor: 'rgba(197, 196, 204, 0.7)', // Slightly transparent black overlay
     titleColor: '#000000', // Black color for title
     descriptionColor: '#333333', // Dark grey for description
+    textShadow: 'none', // Texto oscuro sobre fondo claro: sin sombra
     path: '/mantenimiento', // Retain explicit path
   },
   

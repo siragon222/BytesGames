@@ -2,7 +2,7 @@ import React from 'react';
 import './HeroSection.css';
 import HeroButton from './HeroButton/HeroButton'; // Import the new HeroButton component
 
-const HeroSection = ({ title, description, buttonText, backgroundImage, backgroundPositionMobile, svgImage, svgWidth, svgHeight, overlayColor, titleColor, descriptionColor, onButtonClick }) => {
+const HeroSection = ({ title, description, buttonText, backgroundImage, backgroundPositionMobile, svgImage, svgWidth, svgHeight, overlayColor, titleColor, descriptionColor, textShadow, onButtonClick }) => {
   return (
     <section 
       className="hero-section"
@@ -10,6 +10,9 @@ const HeroSection = ({ title, description, buttonText, backgroundImage, backgrou
         '--bg-image': `url(${backgroundImage})`,
         '--bg-position-mobile': backgroundPositionMobile || 'center center', // Default to center if not provided
         '--overlay-color': overlayColor || 'rgba(0, 0, 0, 1)', // Default to black if not provided
+        // Sombra suave bajo el texto: hace que se lea aunque el arte
+        // detras tenga zonas claras (fotos de personas, cielo, etc.)
+        '--hero-text-shadow': textShadow || '0 2px 14px rgba(0, 0, 0, 0.55)',
       }}
     >
       <div className="hero-text-content">
