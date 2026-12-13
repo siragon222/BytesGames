@@ -1,4 +1,4 @@
-
+// Mapa automatico de todas las imagenes del banco (clave = nombre del archivo sin extension)
 const modules = import.meta.glob('./*.webp', { eager: true, as: 'url' });
 
 const ImageData = {};
