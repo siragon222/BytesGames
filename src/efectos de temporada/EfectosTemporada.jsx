@@ -1,6 +1,18 @@
 import { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { configEfectos } from './config';
 import './EfectosTemporada.css';
+
+// ============================================================
+//  PAGINAS SIN EFECTO
+//  En estas rutas la nieve solo estorbaria, asi que se apaga:
+//   - detalle de un juego (y de un DLC)
+//   - proceso de compra (checkout)
+//  El panel del carrito y los modales quedan POR ENCIMA del
+//  canvas (ver z-index en EfectosTemporada.css), asi que el
+//  efecto tampoco se coloca por encima de ellos.
+// ============================================================
+const RUTAS_SIN_EFECTO = ['/ver-detalles', '/verdetallesdlc', '/carrito'];
 
 /**
  * Efectos de Temporada - Nieve navidena
@@ -112,12 +124,12 @@ const DIBUJOS = {
   bota: dibujarBota,
 };
 
-// pesos: mas copos que las demas cosas (se ve mas natural)
+// pesos: dominan los copos (se ve mas natural y menos cargado)
 const TIPOS = [
-  { tipo: 'copo', peso: 55 },
-  { tipo: 'estrella', peso: 20 },
-  { tipo: 'regalo', peso: 13 },
-  { tipo: 'bota', peso: 12 },
+  { tipo: 'copo', peso: 72 },
+  { tipo: 'estrella', peso: 18 },
+  { tipo: 'regalo', peso: 6 },
+  { tipo: 'bota', peso: 4 },
 ];
 
 function tipoAleatorio() {
@@ -132,10 +144,17 @@ function tipoAleatorio() {
 
 export default function EfectosTemporada() {
   const canvasRef = useRef(null);
+  const { pathname } = useLocation();
+
+  // Ruta actual en minusculas (las rutas del proyecto mezclan mayusculas)
+  const ruta = (pathname || '/').toLowerCase();
+  const encendido =
+    configEfectos.activo && !RUTAS_SIN_EFECTO.some((r) => ruta.startsWith(r));
 
   useEffect(() => {
-    // ▶ Si esta desactivado en config.js, no hace nada ▶
-    if (!configEfectos.activo) return;
+    // ▶ Si esta desactivado en config.js (o estamos en una ruta
+    //   sin efecto), no hace nada ▶
+    if (!encendido) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -165,11 +184,12 @@ export default function EfectosTemporada() {
 
     function nuevaParticula(alturaFija) {
       const tipo = tipoAleatorio();
-      // copos: pequenos | estrellas/registos/botas: variados
+      // copos: pequenos | estrellas/regalos/botas: tambien pequenos
+      // (tamanos reducidos para que el efecto quede discreto)
       let s;
-      if (tipo === 'copo') s = 4 + Math.random() * 9; // 4-13 px
-      else if (tipo === 'estrella') s = 5 + Math.random() * 10; // 5-15
-      else s = 8 + Math.random() * 16; // 8-24 px (regalo/bota)
+      if (tipo === 'copo') s = 3 + Math.random() * 6; // 3-9 px
+      else if (tipo === 'estrella') s = 4 + Math.random() * 6; // 4-10
+      else s = 6 + Math.random() * 9; // 6-15 px (regalo/bota)
       return {
         tipo,
         x: Math.random() * ancho,
@@ -188,9 +208,9 @@ export default function EfectosTemporada() {
     }
 
     function crearParticulas() {
-      // ~1 particula cada 2200 px2 de pantalla, tope razonable
+      // ~1 particula cada 2200 px2 de pantalla, tope bajo a proposito
       const cantidad = Math.round((ancho * alto) / 2200 * densidad);
-      const limite = Math.max(15, Math.min(120, cantidad));
+      const limite = Math.max(12, Math.min(60, cantidad));
       particulas = [];
       for (let i = 0; i < limite; i++) particulas.push(nuevaParticula(false));
     }
@@ -229,10 +249,10 @@ export default function EfectosTemporada() {
       window.removeEventListener('resize', dimensionar);
       if (animacion) cancelAnimationFrame(animacion);
     };
-  }, []);
+  }, [encendido]);
 
-  // Si esta desactivado no se pinta nada
-  if (!configEfectos.activo) return null;
+  // Si esta desactivado (o la ruta no lo permite) no se pinta nada
+  if (!encendido) return null;
 
   return <canvas ref={canvasRef} className="efectos-temporada" aria-hidden="true" />;
 }

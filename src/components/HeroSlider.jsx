@@ -7,11 +7,6 @@ import heroImage3 from '../assets/hero-image-3.jpg';
 import playstationPlusLogo from '../assets/playstation-plus.svg'; // Import the SVG
 import fc26 from '../assets/fc26.svg'; // Import the SVG
 
-// Helper function to generate URL-friendly paths
-const getGamePath = (title) => {
-  return '/detalles?q=' + title.toLowerCase().replace(/\s+/g, '-').replace(/&/g, '').replace(/\./g, '').replace(/'/g, '');
-};
-
 const slides = [
   {
     id: 1,
@@ -62,16 +57,12 @@ const slides = [
 
 const HeroSlider = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [fade, setFade] = useState(true);
   const navigate = useNavigate();
   const intervalRef = React.useRef(null); // Create a ref to store the interval ID
 
   const nextSlide = () => {
-    setFade(false); // Start fade-out for current slide
-    setTimeout(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-      setFade(true); // Start fade-in for new slide
-    }, 400); // This duration should match the CSS transition duration
+    // El cambio de slide se anima solo con el CSS (opacity + transform)
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
   };
 
   const resetInterval = () => {
@@ -79,6 +70,22 @@ const HeroSlider = () => {
       clearInterval(intervalRef.current);
     }
     intervalRef.current = setInterval(nextSlide, 4000);
+  };
+
+  // --------------------------------------------------------
+  //  Desplazamiento por el CAMINO MAS CORTO.
+  //  Sin esto, al pasar del ultimo slide al primero el nuevo
+  //  entraria desde la izquierda (como si se retrocediera).
+  //  Con esto siempre entra por la derecha y sale por la
+  //  izquierda, igual que en el resto de transiciones, por lo
+  //  que el ciclo se ve continuo.
+  // --------------------------------------------------------
+  const desplazamiento = (index) => {
+    const total = slides.length;
+    let d = index - currentSlide;
+    if (d > total / 2) d -= total;
+    if (d < -total / 2) d += total;
+    return d;
   };
 
   useEffect(() => {
@@ -99,7 +106,7 @@ const HeroSlider = () => {
             height: '100%',
             opacity: currentSlide === index ? 1 : 0, // Control opacity directly
             transition: 'opacity 0.7s ease-in-out, transform 0.7s ease-in-out', // Smoother transition
-            transform: `translateX(${(index - currentSlide) * 100}%)`, // Slide across based on position
+            transform: `translateX(${desplazamiento(index) * 100}%)`, // Camino mas corto: la transicion nunca "regresa"
             pointerEvents: currentSlide === index ? 'auto' : 'none', // Enable/disable clicks
             zIndex: currentSlide === index ? 1 : 0, // Ensure active slide is on top
           }}

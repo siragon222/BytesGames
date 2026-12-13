@@ -19,14 +19,15 @@ const parseSpanishDate = (dateString) => {
 };
 
 const SliderNoticias = () => {
-  // Filtra y ordena la lista de juegos por fecha de lanzamiento (más reciente primero) y selecciona los 12 primeros
+  // Solo juegos NUEVOS y que NO esten agotados.
+  // Se ordena por fecha de lanzamiento (mas reciente primero).
   const filteredGames = [...games]
+    .filter((game) => game.nuevo === 'si' && game.stock !== 'no')
     .sort((a, b) => {
       const dateA = parseSpanishDate(a.releaseDate);
       const dateB = parseSpanishDate(b.releaseDate);
       return dateB - dateA; // Sort in descending order (newest first)
-    })
-    .slice(0, 12);
+    });
 
   // Referencias para los botones y Swiper
   const swiperRef = useRef(null);

@@ -5,5 +5,8 @@
   width: 100vw;
   height: 100vh;
   pointer-events: none; /* no bloquea clics ni seleccion de texto */
-  z-index: 9999;
+  /* Por debajo del header (1000), del boton flotante del carrito (1500),
+     del panel del carrito (2000) y de los modales (3000+):
+     asi la nieve jamas se coloca por encima de la compra ni del carrito. */
+  z-index: 900;
 }

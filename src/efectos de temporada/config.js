@@ -17,12 +17,13 @@ export const configEfectos = {
   festivo: "navidad",
 
   // Cantidad de partículas: 0.5 = pocas | 1 = normal | 1.5 = muchas
-  densidad: 1,
+  // (valor bajo: el efecto es decorativo y no debe llamar la atencion)
+  densidad: 0.5,
 
   // Rapidez de caida: 0.5 = lento | 1 = normal | 1.5 = rapido
-  velocidad: 1,
+  velocidad: 0.8,
 
   // Transparencia: 0.1 casi invisible | 0.55 suave | 1 totalmente visible
-  // (bajo para no estorbar la lectibilidad del texto)
-  opacidad: 0.5,
+  // (muy bajo para no estorbar la lectibilidad del texto)
+  opacidad: 0.3,
 };
