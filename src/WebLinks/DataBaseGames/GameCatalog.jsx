@@ -114,6 +114,8 @@ const GameCatalog = ({ games }) => {
                 key={game.id}
                 id={game.id}
                 image={game.image}
+                images={game.comboImages}
+                badge={game.badge}
                 title={game.title}
                 platforms={game.platforms}
                 price={game.price}

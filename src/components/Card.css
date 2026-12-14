@@ -319,3 +319,35 @@
   transform: translateX(-50%) rotate(0deg) scale(1.05);
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
+
+/* ============================================================
+   CARD DE COMBOS (2 o 3 juegos en 1)
+   La portada se divide en tantas partes iguales como juegos
+   tenga el combo y la etiqueta dice "COMBO N EN 1".
+   ============================================================ */
+.image-container.combo-cover {
+  gap: 0;
+}
+
+.image-container.combo-cover .combo-cover-img {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+  border-right: 1px solid rgba(0, 0, 0, 0.6);
+}
+
+.image-container.combo-cover .combo-cover-img:last-child {
+  border-right: none;
+}
+
+.game-card.hovered .image-container.combo-cover .combo-cover-img {
+  transform: none;
+}
+
+.combo-label {
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  padding: 6px 8px;
+}

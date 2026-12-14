@@ -2,6 +2,7 @@ import React, { useState, useEffect, useContext } from 'react';
 import { useLocation } from 'react-router-dom';
 import GameCatalog from '../../DataBaseGames/GameCatalog';
 import { games } from '../../DataBaseGames/GameDatabase';
+import { combos } from '../../DataBaseGames/CombosDatabase';
 import FilterComponent from '../../../components/FilterComponentes/FilterComponent';
 import { CurrencyContext } from '../../../context/CurrencyContext';
 
@@ -54,12 +55,17 @@ const ResultSearch = () => {
     setFilters(newFilters);
   };
 
+  // Juegos + combos disponibles en el catálogo
+  const allProducts = [...games, ...combos];
+
   // Filtrar los juegos basados en el término de búsqueda y los filtros aplicados
-  const filteredGames = games.filter(game => {
+  const filteredGames = allProducts.filter(game => {
+    const comboGamesText = (game.comboGames || []).join(' ');
     const matchesSearchTerm = searchTerm === '' ||
       game.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       game.platforms.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      game.genre.toLowerCase().includes(searchTerm.toLowerCase());
+      game.genre.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      comboGamesText.toLowerCase().includes(searchTerm.toLowerCase());
 
     const matchesConsole = filters.consoles.length === 0 || filters.consoles.some(console => game.platforms.includes(console));
     

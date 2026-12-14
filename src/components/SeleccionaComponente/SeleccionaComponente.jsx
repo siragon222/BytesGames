@@ -291,8 +291,9 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
     <div className="selecciona-componente">
       <h1 className="game-title">{game ? game.title : 'Cargando...'}</h1> {/* Usar el título del juego */}
 
-      {/* Botón Ver trailer: abre el reproductor flotante dentro de la página */}
-      {game && (
+      {/* Botón Ver trailer: abre el reproductor flotante dentro de la página.
+          Los combos no tienen trailer propio (solo muestran sus juegos). */}
+      {game && game.trailerId && (
         <button
           type="button"
           className="ver-trailer-button"

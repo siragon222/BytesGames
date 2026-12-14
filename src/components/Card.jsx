@@ -22,14 +22,19 @@ const platformIcons = {
   'Xbox': XBOX,
 };
 
-const Card = ({ id, image, title, platforms, discount, nuevo, PlystationPlus, stock, onButtonClick, language }) => {
+const Card = ({ id, image, images, title, platforms, discount, nuevo, badge, PlystationPlus, stock, onButtonClick, language }) => {
   const [isHovered, setIsHovered] = useState(false);
   const navigate = useNavigate(); // Hook para la navegación
   const { setSelectedGame } = useContext(GameContext); // Obtener setSelectedGame del contexto
   const { selectedCurrency } = useContext(CurrencyContext); // Get selectedCurrency from context
 
   // Convertir la cadena de plataformas en un array
-  const platformList = platforms.replace("Plataformas: ", "").split(', ');
+  const platformList = (platforms || '').replace("Plataformas: ", "").split(', ').filter(Boolean);
+
+  // Portadas que se muestran en la card. Los combos pasan varias
+  // imágenes y se dibujan divididas en partes iguales.
+  const coverImages = Array.isArray(images) && images.length > 0 ? images : (image ? [image] : []);
+  const isCombo = coverImages.length > 1;
 
   // Calcular el precio con descuento
   const originalPrice = 0; // Price will be 0 as it's not being passed anymore
@@ -54,10 +59,22 @@ const Card = ({ id, image, title, platforms, discount, nuevo, PlystationPlus, st
       <div 
         className={`game-card ${isHovered ? 'hovered' : ''}`}
       >
-        {nuevo === 'si' && <div className="new-label">Nuevo</div>}
+        {nuevo === 'si' && !badge && <div className="new-label">Nuevo</div>}
+        {badge && <div className="new-label combo-label">{badge}</div>}
         {discount && <div className="discount-label">{discount}</div>}
-        <div className="image-container">
-          <img src={image} alt={title} />
+        <div className={`image-container${isCombo ? ' combo-cover' : ''}`}>
+          {isCombo ? (
+            coverImages.map((cover, index) => (
+              <img
+                key={index}
+                src={cover}
+                alt={`${title} - portada ${index + 1}`}
+                className="combo-cover-img"
+              />
+            ))
+          ) : (
+            <img src={image} alt={title} />
+          )}
           {PlystationPlus === 'si' && (
             <div className="square-overlay">
               <img src={PlaystationPlusLogo} alt="Playstation Plus" className="plus-logo" />

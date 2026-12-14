@@ -6,7 +6,9 @@ import DescripcionComponente from '../DescripcionComponente/DescripcionComponent
 import SeleccionaComponente from '../SeleccionaComponente/SeleccionaComponente';
 import { GameContext } from '../../context/GameContext';
 import { games } from '../../WebLinks/DataBaseGames/GameDatabase';
+import { combos } from '../../WebLinks/DataBaseGames/CombosDatabase';
 import { dlcGames } from '../../WebLinks/DataBaseGames/DLCdatabase';
+import Card from '../Card';
 import DLC_Card from '../DLC_Card/DLC_Card';
 import Regalos_Card from '../Regalos_Card/Regalos_Card';
 import SliderRecomendados from '../SliderRecomendados/SliderRecomendados';
@@ -38,6 +40,7 @@ const VerDetallesComponente = () => {
 
       const game = games.find(g => g.title.toLowerCase().replace(/\s+/g, '-').replace(/&/g, '-') === normalizedDecodedGameName);
       const dlc = dlcGames.find(d => d.title.toLowerCase().replace(/\s+/g, '-').replace(/&/g, '-') === normalizedDecodedGameName);
+      const combo = combos.find(c => c.title.toLowerCase().replace(/\s+/g, '-').replace(/&/g, '-') === normalizedDecodedGameName);
 
       if (game) {
         setSelectedGame(game);
@@ -59,6 +62,10 @@ const VerDetallesComponente = () => {
           'https://gaming-cdn.com/images/products/7152/screenshot/crash-bandicoot-4-it-s-about-time-xbox-one-xbox-series-x-s-juego-microsoft-store-europe-wallpaper-5.jpg?v=1737545938',
         ]);
         setCurrentPortadaUrl(dlc.portadaUrl || 'https://gaming-cdn.com/img/products/7173/pcover/1920x620/7173.jpg?v=1701338240');
+      } else if (combo) {
+        setSelectedGame(combo);
+        setCurrentFotos([]); // Los combos no muestran galería de imágenes
+        setCurrentPortadaUrl(''); // La portada del combo se dibuja con sus juegos
       }
       setSelectedGiftGameForDisplay(null); // Reset selected gift game when gameName changes
       setIsLoading(false); // Set loading to false after game is selected
@@ -147,10 +154,47 @@ const VerDetallesComponente = () => {
 
   return (
     <div className="contenedor-principal">
-      <PortadaComponente key={gameKey} imagenUrl={currentPortadaUrl} />
+      {selectedGame.type === 'combo' ? (
+        <div className="portada-container combo-portada">
+          {selectedGame.comboImages.map((cover, index) => (
+            <img
+              key={index}
+              src={cover}
+              alt={`${selectedGame.title} - portada ${index + 1}`}
+              className="portada-imagen combo-portada-img"
+            />
+          ))}
+        </div>
+      ) : (
+        <PortadaComponente key={gameKey} imagenUrl={currentPortadaUrl} />
+      )}
       <div className="contenedor-sobrepuesto">
         <div className="contenedor-izquierda">
-          <GaleriaFotos key={gameKey} fotos={currentFotos} />
+          {selectedGame.type === 'combo' ? (
+            <div className="combo-juegos">
+              <h2 className="combo-juegos-titulo">
+                Este combo incluye {selectedGame.comboObjects.length} juegos
+              </h2>
+              <div className="combo-juegos-grid">
+                {selectedGame.comboObjects.map((juego) => (
+                  <Card
+                    key={juego.id}
+                    id={juego.id}
+                    image={juego.image}
+                    title={juego.title}
+                    platforms={juego.platforms}
+                    discount={juego.discount}
+                    nuevo={juego.nuevo}
+                    PlystationPlus={juego.PlystationPlus}
+                    stock={juego.stock}
+                    language={juego.Lenguaje}
+                  />
+                ))}
+              </div>
+            </div>
+          ) : (
+            <GaleriaFotos key={gameKey} fotos={currentFotos} />
+          )}
           <DescripcionComponente descripcion={selectedGame.descripcionContenido} />
           
           {selectedGiftGameForDisplay && (

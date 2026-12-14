@@ -102,4 +102,54 @@
   justify-content: center;
   align-items: center;
   margin-top: 20px;
+}
+
+/* ============================================================
+   COMBOS: portada y cards de los juegos incluidos
+   ============================================================ */
+.combo-portada {
+  display: flex;
+  background-color: #000;
+}
+
+.combo-portada .combo-portada-img {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+}
+
+.combo-juegos {
+  width: 100%;
+}
+
+.combo-juegos-titulo {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+  margin: 0 0 1rem;
+}
+
+.combo-juegos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  align-items: start;
+  justify-items: center;
+}
+
+@media (max-width: 768px) {
+  .combo-portada {
+    height: 260px;
+  }
+
+  .combo-juegos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .combo-juegos-titulo {
+    font-size: 1.2rem;
+  }
 } 
