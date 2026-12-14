@@ -72,6 +72,9 @@ const OfertasSlider = () => {
 
   // Inicializa Swiper
   useEffect(() => {
+    // Sin ofertas no se renderiza el slider, así que no hay nada que inicializar
+    if (filteredGames.length === 0) return;
+
     const swiper = new Swiper(".ofertas-slide-content", {
       slidesPerView: 2,
       spaceBetween: 25,
@@ -136,6 +139,9 @@ const OfertasSlider = () => {
   const handleMasOfertasClick = () => {
     navigate('/ResultSearch?sortBy=conDescuento');
   };
+
+  // Si no hay ofertas activas no se muestra la sección
+  if (filteredGames.length === 0) return null;
 
   return (
     <div className={`ofertas-slider-background ${isVisible ? 'animate-visible' : ''}`} ref={sectionRef}>

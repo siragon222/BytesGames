@@ -26,7 +26,7 @@ export const games = [
     trailerId: "ssrNcwxALS4",
     Lenguaje: "Ingles",
     platforms: "PS4, PS5",
-    price: "$16",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -57,12 +57,12 @@ export const games = [
     licensePrices: {
       PlayStation: {},
       PS4: {
-        Principal: { price: 16, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'yes' },
-        Secundaria: { price: 7.50, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'yes' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'yes' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'yes' },
       },
       PS5: {
-        Principal: { price: 18, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'yes' },
-        Secundaria: { price: 7.50, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'yes' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'yes' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'yes' },
 
       },
       
@@ -84,7 +84,7 @@ export const games = [
     trailerId: "QpnY1G3vt_0",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$16",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -111,12 +111,12 @@ export const games = [
     licensePrices: {
       PlayStation: {},
       PS4: {
-        Principal: { price: 16, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 7.50, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 18, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 7.50, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -136,7 +136,7 @@ export const games = [
     trailerId: "gOqWdznjzy0",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$9.50",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -163,12 +163,12 @@ export const games = [
     "licensePrices": {
       PlayStation: {},
       PS4: {
-        Principal: { price: 9.50, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'yes' },
-        Secundaria: { price: 6.50, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'yes' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 13, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 6.50, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -188,7 +188,7 @@ export const games = [
     trailerId: "AWv07fouYvs",
     Lenguaje: "Español",
     platforms: "PS3, PS4, PS5",
-    price: "$19",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -219,12 +219,12 @@ export const games = [
         Principal: { price: 1, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS4: {
-        Principal: { price: 19, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 10, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 25, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 10, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -244,7 +244,7 @@ export const games = [
     trailerId: "P9fK77eE7fs",
     Lenguaje: "Español",
     platforms: "PS3, PS4, PS5",
-    price: "$5",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -271,9 +271,11 @@ export const games = [
         Premium: { price: 1.5, description: 'Incluye el juego base + contenido adicional + DLCs para PS3.', discount: 'yes' },
       },
       PS4: {
-        Premium: { price: 6.5, description: 'Incluye el juego base + contenido adicional + DLCs para PS4.', discount: 'yes' },        
+        Ocultar: "si",
+        Premium: { price: 6.5, description: 'Incluye el juego base + contenido adicional + DLCs para PS4.', discount: 'yes' },
       },
       PS5: {
+        Ocultar: "si",
         Premium: { price: 7.5, description: 'Incluye el juego base + contenido adicional + DLCs para PS5.', discount: 'yes' },
       }
     },
@@ -283,12 +285,12 @@ export const games = [
         Valor: { price: 1, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS4: {
-        Principal: { price: 5, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 2.5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 6, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 2.5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -308,7 +310,7 @@ export const games = [
     trailerId: "u83VdXAVq08",
     Lenguaje: "Español",
     platforms: "PS5",
-    price: "$52",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -337,12 +339,12 @@ export const games = [
       PS4: {},
       PS5: {
         Principal: {
-          price: 52,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 30,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -365,7 +367,7 @@ export const games = [
     trailerId: "oBI0MU73nlc",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$21",
+    price: "$6",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -394,24 +396,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 20,
+          price: 6,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 4,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 21,
+          price: 7,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 4,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -433,7 +435,7 @@ export const games = [
     trailerId: "2iBqy2uUOz0",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$18",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -462,24 +464,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 16,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 6,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 18,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 6,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -502,7 +504,7 @@ export const games = [
     trailerId: "JnUbg-9v_bE",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$19",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -530,24 +532,24 @@ export const games = [
       PlayStation: {},
       PS4: {
         Principal: {
-          price: 17,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 8,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 19,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 8,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -570,7 +572,7 @@ export const games = [
     trailerId: "O5CzC1aFVAw",
     Lenguaje: "Español",
     platforms: "PS5",
-    price: "$55",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -597,12 +599,12 @@ export const games = [
       PlayStation: {},
       PS5: {
         Principal: {
-          price: 55,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 30,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -625,7 +627,7 @@ export const games = [
     trailerId: "yYjD78X1d9Q",
     Lenguaje: "Español",
     platforms: "PS3, PS4, PS5",
-    price: "$5",
+    price: "$3",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -661,24 +663,24 @@ export const games = [
       },
       PS4: {
         Principal: {
-          price: 5,
+          price: 3,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 2.5,
+          price: 1,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 5,
+          price: 3,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 2.5,
+          price: 1,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -701,7 +703,7 @@ export const games = [
     trailerId: "l1FJfr_spJQ",
     Lenguaje: "Español",
     platforms: "PS3, PS4, PS5",
-    price: "$6",
+    price: "$4",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -737,24 +739,24 @@ export const games = [
       },
       PS4: {
         Principal: {
-          price: 6,
+          price: 4,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 3,
+          price: 2,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 6,
+          price: 4,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 3,
+          price: 2,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -777,7 +779,7 @@ export const games = [
     trailerId: "9E4HMgh7ZsE",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$7",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -806,24 +808,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 7,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 4,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 7,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 4,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -846,7 +848,7 @@ export const games = [
     trailerId: "tuLAn9adQpI",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$8.5",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -875,24 +877,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 8.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 4.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 8.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 4.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -915,7 +917,7 @@ export const games = [
     trailerId: "o1igaMv46SY",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$9.5",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -944,24 +946,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 9.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 9.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -984,7 +986,7 @@ export const games = [
     trailerId: "o3V-GvvzjE4",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$10",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -1013,24 +1015,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 10,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 10,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -1053,7 +1055,7 @@ export const games = [
     trailerId: "K0u_kAWLJOA",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$14.5",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -1082,24 +1084,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 14,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 6,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 14.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 6,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -1122,7 +1124,7 @@ export const games = [
     trailerId: "hfJ4Km46A-0",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$35",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -1150,24 +1152,24 @@ export const games = [
       PlayStation: {},
       PS4: {
         Principal: {
-          price: 30,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 17,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 35,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 17,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -1190,7 +1192,7 @@ export const games = [
     trailerId: "yH_54BxfNiE",
     Lenguaje: "Español",
     platforms: "PS3",
-    price: "$1",
+    price: "$0",
     stock: "no",
     nuevo: "no",
     Oculto: "no",
@@ -1240,7 +1242,7 @@ export const games = [
     trailerId: "BeUST8hMKBs",
     Lenguaje: "Español",
     platforms: "PS3, PS4, PS5",
-    price: "$8.5",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -1275,24 +1277,24 @@ export const games = [
       },
       PS4: {
         Principal: {
-          price: 8.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 4,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 8.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 4,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -1315,7 +1317,7 @@ export const games = [
     trailerId: "EhWIhN-QMVw",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$9.5",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -1344,24 +1346,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 9.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 9.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -1384,7 +1386,7 @@ export const games = [
     trailerId: "QbjC_WZy_jo",
     Lenguaje: "Español",
     platforms: "PS3, PS4, PS5",
-    price: "$17",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -1424,24 +1426,24 @@ export const games = [
       },
       PS4: {
         Principal: {
-          price: 15,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 8,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 17,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 8,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -1465,7 +1467,7 @@ export const games = [
     trailerId: "IjxFtFwY6jk",
     Lenguaje: "Español",
     platforms: "PS3, PS4, PS5",
-    price: "$17",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -1505,24 +1507,24 @@ export const games = [
       },
       PS4: {
         Principal: {
-          price: 15,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 8,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 17,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 8,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -1546,7 +1548,7 @@ export const games = [
     trailerId: "u3wS-Q2KBpk",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$25",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -1574,24 +1576,24 @@ export const games = [
       PlayStation: {},
       PS4: {
         Principal: {
-          price: 20,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 25,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -1614,7 +1616,7 @@ export const games = [
     trailerId: "xNjGFUaorYc",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$25",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -1642,24 +1644,24 @@ export const games = [
       PlayStation: {},
       PS4: {
         Principal: {
-          price: 20,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 25,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -1682,7 +1684,7 @@ export const games = [
     trailerId: "E69tKrfEQag",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$28.5",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -1710,24 +1712,24 @@ export const games = [
       PlayStation: {},
       PS4: {
         Principal: {
-          price: 27,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 14,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 28.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 14,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -1750,7 +1752,7 @@ export const games = [
     trailerId: "RgYqQsbKn6w",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$16",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -1778,24 +1780,24 @@ export const games = [
       PlayStation: {},
       PS4: {
         Principal: {
-          price: 13,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 7,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 16,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 7,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -1818,7 +1820,7 @@ export const games = [
     trailerId: "5oL-ChwWHn8",
     Lenguaje: "Español",
     platforms: "PS3, PS4, PS5",
-    price: "$14",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -1854,24 +1856,24 @@ export const games = [
       },
       PS4: {
         Principal: {
-          price: 13,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 7,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 14,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 7,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -1894,7 +1896,7 @@ export const games = [
     trailerId: "CNpIfP4vtrE",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$28",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -1923,24 +1925,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 22,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 12,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 28,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 12,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -1963,7 +1965,7 @@ export const games = [
     trailerId: "iGvWEVHKVho",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$8",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -1991,24 +1993,24 @@ export const games = [
       PlayStation: {},
       PS4: {
         Principal: {
-          price: 8,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 4,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 8,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 4,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -2031,7 +2033,7 @@ export const games = [
     trailerId: "da41-R_4Azs",
     Lenguaje: "Español",
     platforms: "PS3, PS4, PS5",
-    price: "$8.5",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -2066,24 +2068,24 @@ export const games = [
       },
       PS4: {
         Principal: {
-          price: 7.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 4.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 8.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 4.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -2106,7 +2108,7 @@ export const games = [
     trailerId: "NYzxYzM3Rj8",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$10",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -2135,24 +2137,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 10,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 10,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -2175,7 +2177,7 @@ export const games = [
     trailerId: "-vL01jbgENE",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$13.5",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -2204,24 +2206,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 13,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 6,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 13.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 6,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -2244,14 +2246,14 @@ export const games = [
     trailerId: "G203e1HhixY",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$27",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
     type: "game",
     PlystationPlus: "si",
-    discount: "50%",
-    discountDate: "2025-07-25",
+    discount: "",
+    discountDate: "",
     ListadaDlcPs4: "Todos los DLCs",
     ListadaDlcPs5: "Todos los DLCs",
     JuegosdeRegaloPs4: "",
@@ -2272,24 +2274,24 @@ export const games = [
       PlayStation: {},
       PS4: {
         Principal: {
-          price: 25,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 12,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
       },
       PS5: {
         Principal: {
-          price: 27,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 12,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
@@ -2312,7 +2314,7 @@ export const games = [
     trailerId: "gjLQ2Uj4OPw",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$20",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -2341,24 +2343,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 19,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 20,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -2381,7 +2383,7 @@ export const games = [
     trailerId: "BS6U6iU3jPk",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$10",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -2410,24 +2412,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 9,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 10,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -2450,14 +2452,14 @@ export const games = [
     trailerId: "qAUYNIDEJ6o",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$20",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
     type: "game",
     PlystationPlus: "no",
-    discount: "30%",
-    discountDate: "2025-07-29",
+    discount: "",
+    discountDate: "",
     ListadaDlcPs4: "",
     ListadaDlcPs5: "",
     JuegosdeRegaloPs4: "",
@@ -2479,24 +2481,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 20,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 10,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
       },
       PS5: {
         Principal: {
-          price: 20,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 10,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
@@ -2519,7 +2521,7 @@ export const games = [
     trailerId: "ENkfuzeBdRE",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$14",
+    price: "$10",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -2548,24 +2550,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 14,
+          price: 10,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 8,
+          price: 6,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 14,
+          price: 12,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 8,
+          price: 6,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -2588,7 +2590,7 @@ export const games = [
     trailerId: "OQ1CwPhE8KQ",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$8",
+    price: "$0",
     stock: "no",
     nuevo: "no",
     Oculto: "no",
@@ -2617,24 +2619,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 8,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 8,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -2657,7 +2659,7 @@ export const games = [
     trailerId: "oSmEYtaORaA",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$20",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -2687,24 +2689,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 20,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 20,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -2727,7 +2729,7 @@ export const games = [
     trailerId: "375dqL15O9E",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$30",
+    price: "$12",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -2756,24 +2758,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 30,
+          price: 12,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 15,
+          price: 9,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 30,
+          price: 13,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 15,
+          price: 9,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -2796,7 +2798,7 @@ export const games = [
     trailerId: "4fbO2-egZ3U",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$20",
+    price: "$5",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -2825,24 +2827,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 20,
+          price: 5,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 3,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 20,
+          price: 6,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 3,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -2865,7 +2867,7 @@ export const games = [
     trailerId: "dr2BCMRk_xc",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$20",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -2894,24 +2896,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 20,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 20,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -2934,14 +2936,14 @@ export const games = [
     trailerId: "OgfXeUldLt4",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$15",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
     type: "game",
     PlystationPlus: "no",
-    discount: "30%",
-    discountDate: "2025-07-29",
+    discount: "",
+    discountDate: "",
     ListadaDlcPs4: "",
     ListadaDlcPs5: "",
     JuegosdeRegaloPs4: "",
@@ -2963,24 +2965,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 15,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 8,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
       },
       PS5: {
         Principal: {
-          price: 15,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 8,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
@@ -3003,7 +3005,7 @@ export const games = [
     trailerId: "SgSrpnW0EmU",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$15",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -3032,24 +3034,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 15,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 8,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 15,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 8,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -3072,7 +3074,7 @@ export const games = [
     trailerId: "BIi97G6JqVo",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$15",
+    price: "$0",
     stock: "no",
     nuevo: "no",
     Oculto: "no",
@@ -3111,24 +3113,24 @@ export const games = [
         PS3: {},
         PS4: {
             Principal: {
-                price: 14,
+                price: 0,
                 description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
                 discount: "no"
               },
               Secundaria: {
-                  price: 7,
+                  price: 0,
                   description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
                   discount: "no"
               }
         },
         PS5: {
             Principal: {
-                price: 15,
+                price: 0,
                 description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
                 discount: "no"
             },
             Secundaria: {
-                price: 7,
+                price: 0,
                 description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
                 discount: "no"
             }
@@ -3151,14 +3153,14 @@ export const games = [
     trailerId: "CWX6DbAMTR4",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$11",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
     type: "game",
     PlystationPlus: "no",
-    discount: "30%",
-    discountDate: "2025-07-29",
+    discount: "",
+    discountDate: "",
     ListadaDlcPs4: "",
     ListadaDlcPs5: "",
     JuegosdeRegaloPs4: "",
@@ -3180,24 +3182,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 10,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
       },
       PS5: {
         Principal: {
-          price: 11,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
@@ -3220,14 +3222,14 @@ export const games = [
     trailerId: "pBM2xyco_Kg",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$38",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
     type: "game",
     PlystationPlus: "no",
-    discount: "50%",
-    discountDate: "2025-07-29",
+    discount: "",
+    discountDate: "",
     ListadaDlcPs4: "",
     ListadaDlcPs5: "",
     JuegosdeRegaloPs4: "",
@@ -3249,24 +3251,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 35,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 25,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
       },
       PS5: {
         Principal: {
-          price: 38,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 25,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
@@ -3289,14 +3291,14 @@ export const games = [
     trailerId: "H2qITQHud2I",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$13",
+    price: "$4",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
     type: "game",
     PlystationPlus: "no",
-    discount: "30%",
-    discountDate: "2025-07-29",
+    discount: "",
+    discountDate: "",
     ListadaDlcPs4: "Todos los DLCs",
     ListadaDlcPs5: "Todos los DLCs",
     JuegosdeRegaloPs4: "",
@@ -3311,10 +3313,12 @@ export const games = [
       Ocultar: "no",
       PlayStation: {},
       PS4: {
-        Estándar: { price: 13, description: 'Incluye el juego base para PS3.', discount: 'yes' },     
+        Ocultar: "si",
+        Estándar: { price: 13, description: 'Incluye el juego base para PS3.', discount: 'yes' },
       },
       PS5: {
-        Estándar: { price: 14, description: 'Incluye el juego base para PS3.', discount: 'yes' },   
+        Ocultar: "si",
+        Estándar: { price: 14, description: 'Incluye el juego base para PS3.', discount: 'yes' },
       }
 
     },
@@ -3323,24 +3327,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 12,
+          price: 4,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 6,
+          price: 2,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
       },
       PS5: {
         Principal: {
-          price: 13,
+          price: 4,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 6,
+          price: 2,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
@@ -3363,7 +3367,7 @@ export const games = [
     trailerId: "f7JbFBq4NAo",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$20",
+    price: "$5",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -3392,24 +3396,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 18,
+          price: 5,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 3,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 20,
+          price: 5,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 3,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -3432,7 +3436,7 @@ export const games = [
     trailerId: "7mwn5U2PNvk",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$15",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -3461,24 +3465,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 15,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 8,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 15,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 8,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -3501,7 +3505,7 @@ export const games = [
     trailerId: "dvWGLcdI8o8",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$6.5",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -3523,10 +3527,12 @@ export const games = [
       Ocultar: "no",
       PlayStation: {},
       PS4: {
+        Ocultar: "si",
         Estandar: 6,
         Premium: 9.3
       },
       PS5: {
+        Ocultar: "si",
         Estandar: 6.5,
         Premium: 9.5
       }
@@ -3536,24 +3542,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 6,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 3.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 6.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 3.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -3576,7 +3582,7 @@ export const games = [
     trailerId: "UW_VWFVTMFQ",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$4",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -3605,24 +3611,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 3.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 3,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 4,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 3,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -3645,7 +3651,7 @@ export const games = [
     trailerId: "hvoD7ehZPcM",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$18",
+    price: "$11",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -3668,6 +3674,7 @@ export const games = [
       PlayStation: {},
       PS4: {Ocultar: "si"},
       PS5: {
+        Ocultar: "si",
         Estandar: 18,
         Premium: 10
       }
@@ -3677,24 +3684,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 15,
+          price: 11,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 6,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 18,
+          price: 11,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 6,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -3746,24 +3753,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 4,
+          price: 5,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 2.3,
+          price: 2,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 5,
+          price: 6,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 2.3,
+          price: 2,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -3786,14 +3793,14 @@ export const games = [
     trailerId: "l27-3NJqpiA",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$7.5",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
     type: "game",
     PlystationPlus: "no",
-    discount: "30%",
-    discountDate: "2025-07-29",
+    discount: "",
+    discountDate: "",
     ListadaDlcPs4: "Todos los DLCs",
     ListadaDlcPs5: "Todos los DLCs",
     JuegosdeRegaloPs4: "",
@@ -3815,24 +3822,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 7,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 3.9,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
       },
       PS5: {
         Principal: {
-          price: 7.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 3.9,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
@@ -3855,14 +3862,14 @@ export const games = [
     trailerId: "oDav-JfidL0",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$7.5",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
     type: "game",
     PlystationPlus: "no",
-    discount: "30%",
-    discountDate: "2025-07-29",
+    discount: "",
+    discountDate: "",
     ListadaDlcPs4: "",
     ListadaDlcPs5: "",
     JuegosdeRegaloPs4: "45",
@@ -3884,24 +3891,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 7,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 3.9,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
       },
       PS5: {
         Principal: {
-          price: 7.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 3.9,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
@@ -3924,14 +3931,14 @@ export const games = [
     trailerId: "LpKy31RzDBA",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$25",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
     type: "game",
     PlystationPlus: "no",
-    discount: "30%",
-    discountDate: "2025-07-29",
+    discount: "",
+    discountDate: "",
     ListadaDlcPs4: "",
     ListadaDlcPs5: "",
     JuegosdeRegaloPs4: "",
@@ -3953,24 +3960,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 25,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 13,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
       },
       PS5: {
         Principal: {
-          price: 25,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 13,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\\\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
@@ -3993,7 +4000,7 @@ export const games = [
     trailerId: "L1nF4XfnJMs",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$4.5",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -4022,24 +4029,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 4,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 2.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 4.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 2.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -4062,14 +4069,14 @@ export const games = [
     trailerId: "9Vm4m15r2Xc",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$16",
+    price: "$5",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
     type: "game",
     PlystationPlus: "no",
-    discount: "30%",
-    discountDate: "2025-07-29",
+    discount: "",
+    discountDate: "",
     ListadaDlcPs4: "",
     ListadaDlcPs5: "",
     JuegosdeRegaloPs4: "",
@@ -4091,24 +4098,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 15,
+          price: 5,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 8,
+          price: 3,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
       },
       PS5: {
         Principal: {
-          price: 16,
+          price: 6,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 8,
+          price: 3,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
@@ -4131,7 +4138,7 @@ export const games = [
     trailerId: "_fuPbLWKtNE",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$25",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -4160,24 +4167,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 25,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 25,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 10,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -4200,14 +4207,14 @@ export const games = [
     trailerId: "79QsNYEJxLs",
     Lenguaje: "Español",
     platforms: "PS3, PS4, PS5",
-    price: "$14",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
     type: "game",
     PlystationPlus: "no",
-    discount: "30%",
-    discountDate: "2025-07-29",
+    discount: "",
+    discountDate: "",
     ListadaDlcPs4: "",
     ListadaDlcPs5: "",
     JuegosdeRegaloPs4: "",
@@ -4236,24 +4243,24 @@ export const games = [
       },
       PS4: {
         Principal: {
-          price: 13,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 6,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
       },
       PS5: {
         Principal: {
-          price: 14,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 6,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
@@ -4276,7 +4283,7 @@ export const games = [
     trailerId: "uKA-IA4locM",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$12",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -4305,24 +4312,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 10,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 12,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -4345,7 +4352,7 @@ export const games = [
     trailerId: "MKrUZ36IVAY",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$7.5",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -4374,24 +4381,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 7,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 4,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 7.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 4,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -4414,7 +4421,7 @@ export const games = [
     trailerId: "Eiq3s4MfNVo",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$11",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -4443,24 +4450,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 10,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 11,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -4483,7 +4490,7 @@ export const games = [
     trailerId: "eaW0tYpxyp0",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$11",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -4512,24 +4519,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 10,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 11,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -4552,8 +4559,8 @@ export const games = [
     trailerId: "qiYiddjc6cU",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$6",
-    stock: "si",
+    price: "$0",
+    stock: "no",
     nuevo: "no",
     Oculto: "no",
     type: "game",
@@ -4581,24 +4588,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 3,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 6,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 3,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -4621,7 +4628,7 @@ export const games = [
     trailerId: "pdZQ98mWeto",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$14",
+    price: "$6",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -4650,24 +4657,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 13,
+          price: 6,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 6,
+          price: 4,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 14,
+          price: 6,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 6,
+          price: 4,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -4690,7 +4697,7 @@ export const games = [
     trailerId: "ziCFMjPA6O0",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$9",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -4719,24 +4726,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 7.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 4.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 9,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 4.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -4759,7 +4766,7 @@ export const games = [
     trailerId: "nsHcLZGQ81s",
     Lenguaje: "Español",
     platforms: "PS3, PS4, PS5",
-    price: "$7",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -4795,24 +4802,24 @@ export const games = [
       },
       PS4: {
         Principal: {
-          price: 6.5,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 3.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 7,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 3.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -4835,14 +4842,14 @@ export const games = [
     trailerId: "kKLCwDg2JLA",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$25",
+    price: "$5",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
     type: "game",
     PlystationPlus: "no",
-    discount: "60%",
-    discountDate: "2025-07-29",
+    discount: "",
+    discountDate: "",
     ListadaDlcPs4: "",
     ListadaDlcPs5: "",
     JuegosdeRegaloPs4: "",
@@ -4864,24 +4871,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 25,
+          price: 5,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 10,
+          price: 4,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
       },
       PS5: {
         Principal: {
-          price: 25,
+          price: 5,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         },
         Secundaria: {
-          price: 10,
+          price: 4,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "si"
         }
@@ -4904,7 +4911,7 @@ export const games = [
     trailerId: "-mH2SVyBMAQ",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$14",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -4933,24 +4940,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 13,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 6.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 14,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 6.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -4973,7 +4980,7 @@ export const games = [
     trailerId: "JOMScEpwaFI",
     Lenguaje: "español",
     platforms: "PS4, PS5",
-    price: "$25",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -5002,24 +5009,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 25,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 12.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 25,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 12.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -5042,7 +5049,7 @@ export const games = [
     trailerId: "98KbiRYXmkQ",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$9",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -5071,24 +5078,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 8,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 4.2,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 9,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 4.2,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -5111,7 +5118,7 @@ export const games = [
     trailerId: "ko2tnLLfA70",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$3",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -5140,24 +5147,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 3,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 1.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 3,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 1.5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -5180,7 +5187,7 @@ export const games = [
     trailerId: "c4mATyW2-ZA",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$18",
+    price: "$0",
     stock: "no",
     nuevo: "no",
     Oculto: "no",
@@ -5209,14 +5216,14 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 16,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 18,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -5239,7 +5246,7 @@ export const games = [
     trailerId: "mNP3ztvNBFI",
     Lenguaje: "Español",
     platforms: "PS5",
-    price: "$30",
+    price: "$0",
     stock: "no",
     nuevo: "no",
     Oculto: "no",
@@ -5269,7 +5276,7 @@ export const games = [
       PS4: {},
       PS5: {
         Principal: {
-          price: 30,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -5292,7 +5299,7 @@ export const games = [
     trailerId: "fAMgoMimSvQ",
     Lenguaje: "Español",
     platforms: "PS5",
-    price: "$30",
+    price: "$0",
     stock: "no",
     nuevo: "no",
     Oculto: "no",
@@ -5321,7 +5328,7 @@ export const games = [
       PS4: {},
       PS5: {
         Principal: {
-          price: 30,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -5344,7 +5351,7 @@ export const games = [
     trailerId: "m1lZWAwC5Bw",
     Lenguaje: "Ingles",
     platforms: "PS4, PS5",
-    price: "$10",
+    price: "$0",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -5373,24 +5380,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 9,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 10,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 5,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -5413,7 +5420,7 @@ export const games = [
     trailerId: "OlmuIckOX0c",
     Lenguaje: "Ingles",
     platforms: "PS4, PS5",
-    price: "$15",
+    price: "$0",
     stock: "no",
     nuevo: "no",
     Oculto: "no",
@@ -5437,24 +5444,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 14,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 7,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 15,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 8,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -5477,7 +5484,7 @@ export const games = [
     trailerId: "fb1MR85XFOc",
     Lenguaje: "Español",
     platforms: "PS4",
-    price: "$12",
+    price: "$0",
     stock: "no",
     nuevo: "no",
     Oculto: "no",
@@ -5501,12 +5508,12 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 12,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 6,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -5530,7 +5537,7 @@ export const games = [
     trailerId: "UoTams2yc0s",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$14",
+    price: "$0",
     stock: "no",
     nuevo: "no",
     Oculto: "no",
@@ -5554,24 +5561,24 @@ export const games = [
       PS3: {},
       PS4: {
         Principal: {
-          price: 13,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 7,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 14,
+          price: 0,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 8,
+          price: 0,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -5594,7 +5601,7 @@ export const games = [
     trailerId: "s2lGEhSlOTY",
     Lenguaje: "Español",
     platforms: "PS4",
-    price: "$13",
+    price: "$0",
     stock: "no",
     nuevo: "no",
     Oculto: "no",
@@ -5636,7 +5643,7 @@ export const games = [
   trailerId: "ohClxMmNLQQ",
   Lenguaje: "Español",
   platforms: "PS4, PS5",
-  price: "$18",
+  price: "$0",
   stock: "no",
   nuevo: "no",
   Oculto: "no",
@@ -5667,24 +5674,24 @@ export const games = [
     PS3: {},
     PS4: {
       Principal: {
-        price: 14,
+        price: 0,
         description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
         discount: "no"
       },
       Secundaria: {
-        price: 7,
+        price: 0,
         description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
         discount: "no"
       }
     },
     PS5: {
       Principal: {
-        price: 15,
+        price: 0,
         description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
         discount: "no"
       },
       Secundaria: {
-        price: 7,
+        price: 0,
         description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
         discount: "no"
       }
@@ -5707,7 +5714,7 @@ export const games = [
   trailerId: "TSi0iJYSQ24",
   Lenguaje: "Español",
   platforms: "PS4, PS5",
-  price: "18$",
+  price: "$0",
   stock: "si",
   nuevo: "no",
   Oculto: "no",
@@ -5742,24 +5749,24 @@ export const games = [
     PS3: {},
     PS4: {
       Principal: {
-        price: 38,
+        price: 0,
         description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
         discount: "no"
       },
       Secundaria: {
-        price: 25,
+        price: 0,
         description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
         discount: "no"
       }
     },
     PS5: {
       Principal: {
-        price: 44,
+        price: 0,
         description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
         discount: "no"
       },
       Secundaria: {
-        price: 25,
+        price: 0,
         description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
         discount: "no"
       }
@@ -5782,7 +5789,7 @@ export const games = [
     trailerId: "sFu5qXMuaJU",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$12",
+    price: "$10",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -5814,11 +5821,11 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 12, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 10, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
         Secundaria: { price: 6, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 14, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 12, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
         Secundaria: { price: 6, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
@@ -5839,7 +5846,7 @@ export const games = [
     trailerId: "c7nRTF2SowQ",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$12",
+    price: "$3",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -5871,12 +5878,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 12, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 6, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 3, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 2, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 14, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 6, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 4, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 2, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -5896,7 +5903,7 @@ export const games = [
     trailerId: "BI9fgQY0d5I",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$10",
+    price: "$6",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -5928,12 +5935,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 10, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 6, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 4, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 12, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 7, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 4, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -5953,7 +5960,7 @@ export const games = [
     trailerId: "CRLglREYEDs",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$14",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -5985,12 +5992,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 14, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 7, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 16, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 7, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6010,7 +6017,7 @@ export const games = [
     trailerId: "WdJub3Kz2wI",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$16",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6042,12 +6049,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 16, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 8, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 18, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 8, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6067,7 +6074,7 @@ export const games = [
     trailerId: "zX0AV6yxyrQ",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$12",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6099,12 +6106,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 12, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 6, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 14, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 6, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6124,7 +6131,7 @@ export const games = [
     trailerId: "q4GdJVvdxss",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$18",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6156,12 +6163,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 18, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 9, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 20, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 9, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6181,7 +6188,7 @@ export const games = [
     trailerId: "T03PxxuCfDA",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$22",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6213,12 +6220,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 22, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 11, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 24, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 11, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6238,7 +6245,7 @@ export const games = [
     trailerId: "nq1M_Wc4FIc",
     Lenguaje: "Español",
     platforms: "PS5",
-    price: "$37",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6269,8 +6276,8 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS5: {
-        Principal: { price: 37, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 17.5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6290,7 +6297,7 @@ export const games = [
     trailerId: "VSz815Srub0",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$12",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6322,12 +6329,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 12, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 6, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 14, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 6, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6347,7 +6354,7 @@ export const games = [
     trailerId: "aOadxZBsPiA",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$10",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6379,12 +6386,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 10, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 12, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6404,7 +6411,7 @@ export const games = [
     trailerId: "LDBojdBAjXU",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$14",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6436,12 +6443,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 14, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 7, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 16, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 7, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6461,7 +6468,7 @@ export const games = [
     trailerId: "n8i53TtQ6IQ",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$18",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6493,12 +6500,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 18, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 9, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 20, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 9, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6518,7 +6525,7 @@ export const games = [
     trailerId: "jrAjYUeEMQc",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$16",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6550,12 +6557,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 16, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 8, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 18, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 8, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6575,7 +6582,7 @@ export const games = [
     trailerId: "HwtU5HtFJ80",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$8",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6607,12 +6614,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 8, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 10, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6632,7 +6639,7 @@ export const games = [
     trailerId: "vhII1qlcZ4E",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$25",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6664,12 +6671,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 25, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 12.5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 27, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 12.5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6689,7 +6696,7 @@ export const games = [
     trailerId: "P20ASB1MdnI",
     Lenguaje: "Español",
     platforms: "PS5",
-    price: "$17",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6720,8 +6727,8 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS5: {
-        Principal: { price: 17, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 7.5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6741,7 +6748,7 @@ export const games = [
     trailerId: "jSi2LDkyKmI",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$12",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6773,12 +6780,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 12, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 6, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 14, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 6, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6798,7 +6805,7 @@ export const games = [
     trailerId: "9ewiJJe_nYI",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$16",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6830,12 +6837,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 16, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 8, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 18, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 8, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6855,7 +6862,7 @@ export const games = [
     trailerId: "FYH9n37B7Yw",
     Lenguaje: "Español",
     platforms: "PS5",
-    price: "$32",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6886,8 +6893,8 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS5: {
-        Principal: { price: 32, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 15, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6907,7 +6914,7 @@ export const games = [
     trailerId: "wHMNQzLG_Jg",
     Lenguaje: "Español",
     platforms: "PS5",
-    price: "$32",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6938,8 +6945,8 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS5: {
-        Principal: { price: 32, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 15, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -6959,7 +6966,7 @@ export const games = [
     trailerId: "MOclJJ7IpSY",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$45",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -6991,12 +6998,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 45, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 22.5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 47, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 22.5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -7016,7 +7023,7 @@ export const games = [
     trailerId: "so2SeY_UaeM",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$16",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -7048,12 +7055,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 16, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 8, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 18, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 8, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -7073,7 +7080,7 @@ export const games = [
     trailerId: "cK4iAjzAoas",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$14",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -7105,12 +7112,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 14, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 7, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 16, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 7, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -7130,7 +7137,7 @@ export const games = [
     trailerId: "WYn48RgcxXA",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$15",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -7162,12 +7169,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 15, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 7.5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 17, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 7.5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -7187,7 +7194,7 @@ export const games = [
     trailerId: "V1Gfv157EtE",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$45",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -7219,12 +7226,12 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS4: {
-        Principal: { price: 45, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 22.5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: { price: 47, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 22.5, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
@@ -7244,7 +7251,7 @@ export const games = [
     trailerId: "rz1B4B2yBZY",
     Lenguaje: "Español",
     platforms: "PS5",
-    price: "$72",
+    price: "$0",
     stock: "si",
     nuevo: "si",
     Oculto: "no",
@@ -7275,8 +7282,8 @@ export const games = [
       PlayStation: {},
       PS3: {},
       PS5: {
-        Principal: { price: 72, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
-        Secundaria: { price: 35, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
     },
     fotos: [
