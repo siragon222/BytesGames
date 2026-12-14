@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import HeroSection from './HeroSection';
-import heroImage2 from '../assets/hero-image-2.jpg';
 import heroImage3 from '../assets/hero-image-3.jpg';
 import heroGta from '../assets/hero-gta6.webp'; // Imagen del hero de GTA VI
 import gtavi from '../assets/gtavi.svg'; // Logo de GTA VI
+import heroFc27 from '../assets/hero-fc27.webp'; // Imagen del hero de EA SPORTS FC 27
+import fc27 from '../assets/fc27.svg'; // Logo de EA SPORTS FC 27
 import playstationPlusLogo from '../assets/playstation-plus.svg'; // Import the SVG
 
 const slides = [
@@ -25,17 +26,18 @@ const slides = [
   },
   {
     id: 2,
-    title: 'Legacy of Kain 1 & 2',
-    description: 'Forja tu propio camino en el gótico y devastado mundo de Nosgoth. En Blood Omen, asume el papel de Kain, un noble asesinado y resucitado como vampiro.',
-    buttonText: '¡OBTENLO YA!',
-    backgroundImage: heroImage2,
-    backgroundPositionMobile: '80% -50%', // Example: adjust as needed, using previous mobile position
-    svgWidth: '350px', // Define width for the SVG
+    title: '¡El fútbol nunca fue tan real!',
+    description: 'EA SPORTS FC 27 llega a BytesGames con nueva física de balón, inteligencia artificial renovada, ligas y equipos oficiales y los modos Carrera y Ultimate Team. Disponible para PS4 y PS5.',
+    buttonText: '¡VER EL JUEGO!',
+    backgroundImage: heroFc27,
+    backgroundPositionMobile: '70% center', // El jugador (Mbappé) queda visible en pantallas verticales
+    svgImage: fc27, // Logo de EA SPORTS FC 27
+    svgWidth: '300px', // Logo ancho y bajo (relación aprox. 4:1)
     svgHeight: 'auto', // Define height for the SVG
-    overlayColor: 'rgba(4, 30, 27, 0.9)', // Slightly transparent black overlay
+    overlayColor: 'rgba(5, 14, 34, 0.85)', // Azul oscuro a juego con la portada, garantiza contraste del texto
     titleColor: '#ffffff', // White color for title
     descriptionColor: '#ffffff', // White color for description
-    path: '/ver-detalles?q=Legacy-of-Kain-1-%26-2', // Retain explicit path
+    path: '/ver-detalles?q=FIFA-27', // Ficha de EA SPORTS FC 27 (listado como FIFA 27)
   },
     {
     id: 3,
