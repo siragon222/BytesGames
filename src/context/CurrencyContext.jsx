@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect } from 'react';
+import { TASAS_DOLAR } from '../config/tasasDolar';
 
 export const CurrencyContext = createContext();
 
@@ -11,6 +12,11 @@ export const CurrencyProvider = ({ children }) => {
     const monedasEliminadas = ['CLP', 'PEN'];
     if (parsed && monedasEliminadas.includes(parsed.code)) {
       return { name: 'United States Dollar', code: 'USD', symbol: '$ ', factor: 1 };
+    }
+    // Si la moneda guardada tiene una tasa configurada, se usa la tasa
+    // actual aunque el usuario ya la hubiera elegido antes.
+    if (parsed && TASAS_DOLAR[parsed.code]) {
+      return { ...parsed, factor: TASAS_DOLAR[parsed.code] };
     }
     return parsed || { name: 'United States Dollar', code: 'USD', symbol: '$ ', factor: 1 };
   });
@@ -25,11 +31,11 @@ export const CurrencyProvider = ({ children }) => {
     switch (currency.code) {
       case 'BS':
         symbol = 'Bs ';
-        factor = 195; // Placeholder: You need to set your actual conversion factor for BS
+        factor = TASAS_DOLAR.BS;
         break;
       case 'COP':
         symbol = 'COP ';
-        factor = 4000; // Placeholder: You need to set your actual conversion factor for COP
+        factor = TASAS_DOLAR.COP;
         break;
       case 'USD':
         symbol = '$ ';
