@@ -204,7 +204,9 @@
 }
 
 @media (max-width: 1200px) {
+  /* El desplegable también debe funcionar en pantallas medianas:
+     el modo modal solo se usa por debajo de 768px (ver Divisas.jsx). */
   .currency-dropdown {
-    display: none;
+    right: 0;
   }
 }
