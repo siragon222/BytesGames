@@ -32,8 +32,17 @@
   margin-right: 12px;
 }
 
+.logo-container a {
+  display: flex;
+  align-items: center;
+  line-height: 0;
+}
+
 .logo-container img {
-  height: 16px;
+  height: 36px;
+  width: auto;
+  max-width: 100%;
+  display: block;
 }
 
 .nav-links {
@@ -121,17 +130,17 @@
 /* Mobile Styles */
 @media (max-width: 1200px) {
   .logo-container img.logo-mobil {
-    height: 10px;
+    height: 42px;
     width: auto;
   }
 
   .header2-container {
-    padding: 0 25px;
+    padding: 0 20px;
     display: flex;
     justify-content: space-between;
     flex-wrap: nowrap;
     align-items: center;
-    gap: 5px;
+    gap: 12px;
   }
 
   .logo-container {
@@ -139,13 +148,13 @@
     flex-grow: 0;
     flex-basis: auto;
     min-width: 0;
-    margin-right: 12px;
+    margin: 0 auto;
   }
 
   nav {
     flex-basis: auto;
-    flex-grow: 1;
-    flex-shrink: 1;
+    flex-grow: 0;
+    flex-shrink: 0;
     min-width: 0;
     display: flex;
     justify-content: flex-end;
@@ -188,39 +197,40 @@
   }
 
   .header-actions {
-    flex-shrink: 1;
-    flex-grow: 1;
-    gap: 5px;
+    flex-shrink: 0;
+    flex-grow: 0;
+    gap: 8px;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     margin-top: 0;
     min-width: 0;
   }
 
   .header-actions .divisas-container {
-    margin-left: auto;
+    margin-left: 0;
   }
 
   .search-container {
-    flex-grow: 1;
+    flex-grow: 0;
     flex-basis: auto;
-    width: auto;
+    width: 40px;
     min-width: 0;
   }
 
   .search-container .search-input {
-    width: 100%;
+    width: 0;
+    padding: 0;
     margin-right: 0;
     box-sizing: border-box;
   }
 
   .search-container.is-expanded .search-input {
-    width: 100%;
+    width: calc(100% - 60px);
   }
 
   .search-container .search-button {
     width: 40px;
-    position: static;
+    position: absolute;
   }
 
   .nav-links {
@@ -273,5 +283,11 @@
       gap: 10px;
       margin-left: auto;
       margin-right: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-container img.logo-mobil {
+    height: 38px;
   }
 }

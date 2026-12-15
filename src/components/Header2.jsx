@@ -64,7 +64,7 @@ const Header2 = () => {
         ) : (
           <div className="logo-container">
             <Link to="/">
-              <img src={Logo} alt="Logo" className={isMobile ? "logo-mobil" : ""} />
+              <img src={Logo} alt="BytesGames" className="logo-desktop" />
             </Link>
           </div>
         )}
@@ -72,7 +72,7 @@ const Header2 = () => {
         {isMobile ? (
           <div className="logo-container">
             <Link to="/">
-              <img src={Logo} alt="Logo" className={isMobile ? "logo-mobil" : ""} />
+              <img src={LogoMobil} alt="BytesGames" className="logo-mobil" />
             </Link>
           </div>
         ) : (
