@@ -70,6 +70,26 @@
   color: #e3241e;
 }
 
+/* Botón destacado "WEB DE STREAMING" */
+.nav-links li a.nav-streaming-link {
+  background: linear-gradient(135deg, #e3241e, #b91d1a);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 9px 16px;
+  border-radius: 20px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.nav-links li a.nav-streaming-link:hover {
+  color: #fff;
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
 .mobile-menu-icon {
   display: none;
   font-size: 1.5rem;
@@ -257,8 +277,14 @@
 
   .nav-links.active {
     display: flex;
-    max-height: 200px;
+    max-height: 300px;
     opacity: 1;
+  }
+
+  .nav-links li a.nav-streaming-link {
+    font-size: 0.9rem;
+    padding: 10px 22px;
+    margin-top: 4px;
   }
 
   .nav-links li {

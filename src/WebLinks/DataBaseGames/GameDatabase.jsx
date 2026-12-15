@@ -1124,7 +1124,7 @@ export const games = [
     trailerId: "hfJ4Km46A-0",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    price: "$0",
+    price: "$14",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
@@ -1152,24 +1152,24 @@ export const games = [
       PlayStation: {},
       PS4: {
         Principal: {
-          price: 0,
+          price: 14,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 0,
+          price: 7,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 0,
+          price: 14,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 0,
+          price: 7,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }

@@ -91,8 +91,8 @@ const combosBase = [
   {
     id: 902,
     type: 'combo',
-    title: 'Resident Evil (7 Biohazard, Village)',
-    comboGames: ['Resident Evil 7: Biohazard', 'Resident Evil Village'],
+    title: 'Resident Evil (0 y 1 Remaster)',
+    comboGames: ['Resident Evil 0 HD Remaster', 'Resident Evil 1 HD Remaster'],
     Lenguaje: 'Español',
     platforms: 'PS4, PS5',
     price: "$0",
@@ -112,7 +112,7 @@ const combosBase = [
     developer: 'Capcom',
     publisher: 'Capcom',
     descripcionContenido:
-      'Dos entregas de terror de la saga Resident Evil en un solo producto. Sobrevive a la casa de los Baker en Resident Evil 7 Biohazard y viaja al pueblo de Resident Evil Village para enfrentarte a nuevas pesadillas. Terror en primera persona, puzzles y acción.',
+      'Los dos primeros Resident Evil remasterizados en un solo producto. Descubre el origen de la saga con Resident Evil 0 HD Remaster y vuelve a la mansión Spencer con Resident Evil 1 HD Remaster. Terror clásico, puzzles y una atmósfera inquietante.',
     releaseDate: '12 de diciembre de 2026',
     languages: [
       { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },

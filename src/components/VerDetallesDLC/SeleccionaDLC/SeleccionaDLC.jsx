@@ -10,6 +10,7 @@ import Countdown from '../../Countdown';
 import { useNavigate } from 'react-router-dom';
 import TrailerModal from '../../TrailerModal/TrailerModal'; // Reproductor flotante de trailers
 import ValoracionEstrellas from '../../ValoracionEstrellas/ValoracionEstrellas'; // Valoración con estrellas
+import { MOSTRAR_VALORACIONES } from '../../../config/valoraciones'; // Interruptor de valoraciones
 
 const SeleccionaDLC = ({ game }) => {
   const [selectedPlatform, setSelectedPlatform] = useState(null);
@@ -204,8 +205,8 @@ const SeleccionaDLC = ({ game }) => {
         />
       )}
 
-      {/* Valoración en estrellas del DLC */}
-      {game && <ValoracionEstrellas juegoId={game.id} titulo={game.title} />}
+      {/* Valoración en estrellas del DLC (oculta por el momento) */}
+      {game && MOSTRAR_VALORACIONES && <ValoracionEstrellas juegoId={game.id} titulo={game.title} />}
 
       {game && game.PlystationPlus === 'si' && ( // Apply conditional rendering for PlayStation Plus button
         <button

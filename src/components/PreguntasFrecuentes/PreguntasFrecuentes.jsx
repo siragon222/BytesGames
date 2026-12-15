@@ -63,7 +63,7 @@ const PreguntasFrecuentes = () => {
       question: "¡Qué es PlayStation Plus?",
       answer: (
         <>
-          PlayStation Plus es un servicio de suscripción de pago de Sony Interactive Entertainment que te da acceso a juegos mensuales gratuitos, multijugador online, descuentos exclusivos en la PlayStation Store, y almacenamiento en la nube para tus partidas guardadas.
+          PlayStation Plus es un servicio de suscripción de pago te da acceso a mas de 500 juegos, multijugador online y almacenamiento en la nube para tus partidas guardadas.
         </>
       ),
     },

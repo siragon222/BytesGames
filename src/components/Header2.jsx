@@ -6,6 +6,7 @@ import Divisas from './Divisas/Divisas';
 import MenuUsuario from './MenuUsuario/MenuUsuario';
 import './Header2.css';
 import { Link } from 'react-router-dom';
+import { WEB_STREAMING_URL } from '../config/enlaces';
 
 const Header2 = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -59,6 +60,20 @@ const Header2 = () => {
                 <Link to="/ResultSearch" onClick={closeMenu}>Juegos</Link>
               </li>
               <li><Link to="/preguntasfrecuentes" onClick={closeMenu}>Ayuda</Link></li>
+              <li>
+                <a
+                  href={WEB_STREAMING_URL || '#'}
+                  className="nav-streaming-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => {
+                    closeMenu();
+                    if (!WEB_STREAMING_URL) e.preventDefault();
+                  }}
+                >
+                  WEB DE STREAMING
+                </a>
+              </li>
             </ul>
           </nav>
         ) : (
@@ -87,6 +102,20 @@ const Header2 = () => {
                 <Link to="/ResultSearch" onClick={closeMenu}>Juegos</Link>
               </li>
               <li><Link to="/preguntasfrecuentes" onClick={closeMenu}>Ayuda</Link></li>
+              <li>
+                <a
+                  href={WEB_STREAMING_URL || '#'}
+                  className="nav-streaming-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => {
+                    closeMenu();
+                    if (!WEB_STREAMING_URL) e.preventDefault();
+                  }}
+                >
+                  WEB DE STREAMING
+                </a>
+              </li>
             </ul>
           </nav>
         )}
