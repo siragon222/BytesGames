@@ -1,6 +1,6 @@
 /* ============================================================
    APARTADO "COMPRAS 1 Y LLEVAS 2" (8$) · LANDING DE BIENVENIDA
-   Solo texto: el título invita a ver los juegos que están a 8$.
+   Paleta: solo ROJO (#e50914), BLANCO y NEGRO. Sin azules.
    ============================================================ */
 
 .compras-1-llevas-2 {
@@ -8,11 +8,11 @@
   overflow: hidden;
   padding: 56px 24px;
   background:
-    radial-gradient(800px 400px at 15% 10%, rgba(0, 112, 209, 0.25), transparent 60%),
-    radial-gradient(700px 420px at 90% 90%, rgba(190, 40, 40, 0.22), transparent 65%),
-    linear-gradient(135deg, #0c1220 0%, #111a2c 55%, #0a0f1a 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    radial-gradient(800px 400px at 15% 10%, rgba(229, 9, 20, 0.32), transparent 60%),
+    radial-gradient(700px 420px at 90% 90%, rgba(255, 255, 255, 0.06), transparent 65%),
+    linear-gradient(135deg, #000000 0%, #121212 55%, #000000 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(229, 9, 20, 0.55);
   text-align: center;
 }
 
@@ -27,7 +27,7 @@
   position: absolute;
   font-weight: 900;
   line-height: 1;
-  color: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.05);
   user-select: none;
 }
 
@@ -41,14 +41,14 @@
   bottom: -50px;
   right: 6%;
   font-size: 260px;
-  color: rgba(45, 156, 255, 0.07);
+  color: rgba(229, 9, 20, 0.14);
 }
 
 .compras-forma.f3 {
   top: 40%;
   left: 48%;
   font-size: 46px;
-  color: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.08);
 }
 
 .compras-contenido {
@@ -68,28 +68,27 @@
   font-weight: 800;
   letter-spacing: 2.2px;
   text-transform: uppercase;
-  color: #ffd166;
-  background: rgba(255, 209, 102, 0.1);
-  border: 1px solid rgba(255, 209, 102, 0.4);
+  color: #ffffff;
+  background: rgba(229, 9, 20, 0.18);
+  border: 1px solid rgba(229, 9, 20, 0.7);
   border-radius: 999px;
   padding: 6px 14px;
   margin-bottom: 16px;
 }
 
-.compras-texto h2,
 .compras-contenido h2 {
   margin: 0 0 14px;
   font-size: clamp(2rem, 5vw, 3.4rem);
   font-weight: 900;
   letter-spacing: -1px;
   line-height: 1.05;
-  color: #fff;
+  color: #ffffff;
   text-transform: uppercase;
 }
 
 .compras-contenido h2 em {
   font-style: normal;
-  background: linear-gradient(120deg, #ffd166, #ff8a3c);
+  background: linear-gradient(120deg, #ff4b4b, #e50914);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -100,37 +99,38 @@
   align-items: baseline;
   gap: 8px;
   font-size: 1.15rem;
-  font-weight: 700;
-  color: #cfe0f5;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-weight: 800;
+  color: #ffffff;
+  background: #e50914;
+  border: 1px solid #e50914;
   border-radius: 999px;
-  padding: 8px 20px;
+  padding: 8px 22px;
   margin-bottom: 18px;
+  box-shadow: 0 10px 26px rgba(229, 9, 20, 0.35);
 }
 
 .compras-precio strong {
   font-size: 1.9rem;
   font-weight: 900;
-  color: #ffd166;
+  color: #ffffff;
   letter-spacing: -1px;
 }
 
 .compras-descripcion {
   margin: 0 0 18px;
   max-width: 720px;
-  color: #e7eefb;
+  color: #e6e6e6;
   font-size: clamp(0.98rem, 1.7vw, 1.18rem);
   font-weight: 600;
   line-height: 1.55;
 }
 
 .compras-descripcion strong {
-  color: #fff;
+  color: #ffffff;
 }
 
 .compras-mas {
-  color: #ffd166;
+  color: #ff4b4b;
   font-weight: 900;
 }
 
@@ -147,35 +147,35 @@
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  color: #aebdd2;
+  color: #b3b3b3;
   font-size: 0.92rem;
   line-height: 1.5;
 }
 
 .compras-lista li span {
-  color: #4cd07d;
+  color: #e50914;
   font-weight: 900;
 }
 
 .compras-boton {
   padding: 15px 34px;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 999px;
-  background: linear-gradient(135deg, #ffd166, #ff8a3c);
-  color: #241300;
+  background: #e50914;
+  color: #ffffff;
   font-family: inherit;
   font-size: 0.98rem;
   font-weight: 900;
   letter-spacing: 0.5px;
   cursor: pointer;
-  box-shadow: 0 12px 30px rgba(255, 138, 60, 0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 12px 30px rgba(229, 9, 20, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .compras-boton:hover {
   transform: translateY(-2px);
-  filter: brightness(1.06);
-  box-shadow: 0 16px 36px rgba(255, 138, 60, 0.45);
+  background: #ff1f2b;
+  box-shadow: 0 16px 36px rgba(229, 9, 20, 0.55);
 }
 
 /* ---------- Responsive ---------- */
