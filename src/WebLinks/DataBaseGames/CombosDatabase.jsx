@@ -187,11 +187,9 @@ const combosBase = [
       PS3: {},
       PS4: {
         Principal: { price: 8, description: descripcionLicenciaPrincipal, discount: 'no' },
-        Secundaria: { price: 8, description: descripcionLicenciaSecundaria, discount: 'no' },
       },
       PS5: {
         Principal: { price: 8, description: descripcionLicenciaPrincipal, discount: 'no' },
-        Secundaria: { price: 8, description: descripcionLicenciaSecundaria, discount: 'no' },
       },
     },
     fotos: [],
@@ -238,11 +236,9 @@ const combosBase = [
       PS3: {},
       PS4: {
         Principal: { price: 8, description: descripcionLicenciaPrincipal, discount: 'no' },
-        Secundaria: { price: 8, description: descripcionLicenciaSecundaria, discount: 'no' },
       },
       PS5: {
         Principal: { price: 8, description: descripcionLicenciaPrincipal, discount: 'no' },
-        Secundaria: { price: 8, description: descripcionLicenciaSecundaria, discount: 'no' },
       },
     },
     fotos: [],
@@ -289,11 +285,9 @@ const combosBase = [
       PS3: {},
       PS4: {
         Principal: { price: 8, description: descripcionLicenciaPrincipal, discount: 'no' },
-        Secundaria: { price: 8, description: descripcionLicenciaSecundaria, discount: 'no' },
       },
       PS5: {
         Principal: { price: 8, description: descripcionLicenciaPrincipal, discount: 'no' },
-        Secundaria: { price: 8, description: descripcionLicenciaSecundaria, discount: 'no' },
       },
     },
     fotos: [],
@@ -343,11 +337,9 @@ const combosBase = [
       PS3: {},
       PS4: {
         Principal: { price: 8, description: descripcionLicenciaPrincipal, discount: 'no' },
-        Secundaria: { price: 8, description: descripcionLicenciaSecundaria, discount: 'no' },
       },
       PS5: {
         Principal: { price: 8, description: descripcionLicenciaPrincipal, discount: 'no' },
-        Secundaria: { price: 8, description: descripcionLicenciaSecundaria, discount: 'no' },
       },
     },
     fotos: [],

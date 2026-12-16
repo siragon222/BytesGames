@@ -4,8 +4,9 @@ import './ComprasUnoLlevasDos.css';
 
 // ============================================================
 //  APARTADO "COMPRAS 1 Y LLEVAS 2" (8$) en la landing.
-//  El título invita a ver los juegos que están a 8$ y el
-//  botón abre la tienda filtrada por los combos de 8$.
+//  Copy de venta: sin contar cuántos combos hay (el stock
+//  varía) y con curiosidad para entrar. El botón usa la
+//  misma estética que el .hero-button de la web.
 // ============================================================
 
 const ComprasUnoLlevasDos = () => {
@@ -25,27 +26,31 @@ const ComprasUnoLlevasDos = () => {
       </div>
 
       <div className="compras-contenido">
-        <span className="compras-eyebrow">OFERTA EXCLUSIVA DE LA WEB</span>
+        <span className="compras-eyebrow">OFERTA EXCLUSIVA · SOLO EN LA WEB</span>
         <h2>
-          COMPRAS <em>1</em> Y LLEVAS <em>2</em>
+          PAGA <em>1</em>, LLÉVATE <em>2</em>
         </h2>
         <div className="compras-precio">
           por <strong>8$</strong>
         </div>
         <p className="compras-descripcion">
-          Mira <strong>todos los juegos</strong> que están a{' '}
-          <span className="compras-mas">8$</span> ahora mismo: cada combo incluye{' '}
-          <strong>2 juegos</strong> con licencia principal y secundaria para PS4 y PS5.
+          Sagas completas, trilogías y mundos abiertos a un precio que no verás
+          en ningún otro sitio: cada combo junta <strong>2 juegos enteros</strong>{' '}
+          con todos sus DLC bajo una sola licencia para PS4 y PS5.{' '}
+          <span className="compras-mas">Cuando se acaba el stock, se acabó.</span>
         </p>
         <ul className="compras-lista">
           <li>
-            <span aria-hidden="true">✓</span> 4 combos disponibles · 8 juegos en total
+            <span aria-hidden="true">✓</span> Los combos rotan según el stock:
+            nunca sabes cuáles te van a tocar
           </li>
           <li>
-            <span aria-hidden="true">✓</span> Compras 1 y llevas 2 en cada combo
+            <span aria-hidden="true">✓</span> Cada combo: 2 juegos completos con
+            todo su contenido descargable
           </li>
           <li>
-            <span aria-hidden="true">✓</span> Licencia principal y secundaria para PS4 y PS5
+            <span aria-hidden="true">✓</span> Licencia Principal para PS4 y PS5 ·
+            activación inmediata
           </li>
         </ul>
         <button type="button" className="compras-boton" onClick={verCombos8}>
