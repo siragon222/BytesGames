@@ -8,6 +8,9 @@ import { CurrencyContext } from '../../../context/CurrencyContext';
 
 const ResultSearch = () => {
   const [searchTerm, setSearchTerm] = useState('');
+  // Filtros que llegan por URL (ej: /ResultSearch?tipo=combo&precio=8)
+  const [filtroTipo, setFiltroTipo] = useState('');
+  const [filtroPrecio, setFiltroPrecio] = useState(null);
   const { selectedCurrency } = useContext(CurrencyContext); // Get selectedCurrency from context
   const [filters, setFilters] = useState({
     consoles: [],
@@ -30,8 +33,13 @@ const ResultSearch = () => {
     const queryParams = new URLSearchParams(location.search);
     const term = queryParams.get('q') || '';
     const sortByParam = queryParams.get('sortBy');
+    const tipoParam = queryParams.get('tipo') || '';
+    const precioParam = queryParams.get('precio');
+    const precioNum = precioParam !== null ? parseFloat(precioParam) : NaN;
 
     setSearchTerm(term);
+    setFiltroTipo(tipoParam);
+    setFiltroPrecio(Number.isNaN(precioNum) ? null : precioNum);
 
     setFilters(prevFilters => {
       let newSortBy = prevFilters.sortBy;
@@ -91,6 +99,11 @@ const ResultSearch = () => {
 
     const matchesPrice = gamePriceConverted >= filters.priceRange.min && gamePriceConverted <= filters.priceRange.max;
 
+    // Filtros que llegan por la URL (tipo=combo, precio=8)
+    const matchesTipo = !filtroTipo || game.type === filtroTipo;
+    const matchesPrecioURL =
+      filtroPrecio === null || parseFloat(game.price.replace('$', '')) === filtroPrecio;
+
     const matchesSortBy = filters.sortBy.length === 0 || filters.sortBy.every(sortOption => {
       if (sortOption === 'stock') {
         return game.stock === 'si';
@@ -114,7 +127,7 @@ const ResultSearch = () => {
       return true;
     });
 
-    return matchesSearchTerm && matchesConsole && matchesGenre && matchesPrice && matchesSortBy;
+    return matchesSearchTerm && matchesConsole && matchesGenre && matchesPrice && matchesSortBy && matchesTipo && matchesPrecioURL;
   });
 
   // Sorting logic based on price, if selected
