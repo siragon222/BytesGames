@@ -327,7 +327,7 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
         <button
           className="playstation-plus-button"
           onClick={() => {
-            navigate('/PreguntasFrecuentes#playstation-plus');
+            navigate('/playstation-plus');
           }}
         >
           <img src={PlayStationPlusIcon} alt="PlayStation Plus" />

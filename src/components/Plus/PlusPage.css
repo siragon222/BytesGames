@@ -1,0 +1,306 @@
+/* ============================================================
+   PÁGINA COMPLETA DE PLAYSTATION PLUS
+   ============================================================ */
+
+.plus-page {
+  --plus-azul: #2d9cff;
+  --plus-azul-oscuro: #0070d1;
+  background: #070b14;
+  color: #e9f1fc;
+  font-family: 'Poppins', sans-serif;
+}
+
+.plus-page h1,
+.plus-page h2,
+.plus-page h3 {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Al bajar con los botones del hero, dejamos espacio para el header. */
+#catalogo-plus,
+#membresias-plus {
+  scroll-margin-top: 92px;
+}
+
+/* ---------- Pasos ---------- */
+.plus-pasos {
+  padding: 68px 24px;
+  background:
+    radial-gradient(700px 380px at 50% 0%, rgba(0, 112, 209, 0.14), transparent 65%),
+    #080d18;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.plus-pasos-contenido {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.plus-pasos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.plus-paso {
+  position: relative;
+  padding: 26px 22px 24px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(22, 34, 54, 0.88), rgba(12, 19, 33, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  text-align: left;
+}
+
+.plus-paso-numero {
+  display: inline-block;
+  font-size: 1.9rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 12px;
+  background: linear-gradient(120deg, #5cc0ff, #2d9cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.plus-paso h3 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.plus-paso p {
+  margin: 0;
+  color: #93a6be;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.plus-paso::after {
+  content: '';
+  position: absolute;
+  right: -36px;
+  bottom: -36px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(45, 156, 255, 0.16), transparent 70%);
+}
+
+/* ---------- Comprar vs suscribirse ---------- */
+.plus-elegir {
+  padding: 64px 24px 72px;
+  background:
+    radial-gradient(800px 420px at 100% 50%, rgba(107, 85, 201, 0.14), transparent 65%),
+    #070b14;
+}
+
+.plus-elegir-contenido {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.plus-elegir-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.plus-elegir-card {
+  position: relative;
+  padding: 28px 26px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(22, 34, 54, 0.9), rgba(11, 18, 31, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.plus-elegir-card.suscribirse {
+  border-color: rgba(45, 156, 255, 0.5);
+  background:
+    radial-gradient(420px 240px at 90% 0%, rgba(0, 112, 209, 0.28), transparent 70%),
+    linear-gradient(180deg, rgba(24, 44, 76, 0.95), rgba(11, 18, 32, 0.98));
+}
+
+.plus-elegir-card h3 {
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: 1.22rem;
+  font-weight: 800;
+}
+
+.plus-elegir-card ul {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  flex: 1;
+}
+
+.plus-elegir-card li {
+  position: relative;
+  padding-left: 20px;
+  color: #b6c5d8;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.plus-elegir-card li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2d9cff;
+  box-shadow: 0 0 10px rgba(45, 156, 255, 0.6);
+}
+
+.plus-elegir-card.comprar li::before {
+  background: #8fa3bd;
+  box-shadow: none;
+}
+
+.plus-elegir-sello {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font-size: 0.56rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #fff;
+  background: linear-gradient(135deg, #2d9cff, #0057b8);
+  padding: 5px 9px;
+  border-radius: 999px;
+}
+
+.plus-elegir-boton {
+  align-self: flex-start;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(45, 156, 255, 0.5);
+  background: rgba(45, 156, 255, 0.1);
+  color: #cfe5ff;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.plus-elegir-boton:hover {
+  background: #2d9cff;
+  color: #fff;
+}
+
+.plus-elegir-card.suscribirse .plus-elegir-boton {
+  background: linear-gradient(135deg, #2d9cff, #0070d1);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* ---------- FAQ con tema Plus ---------- */
+.plus-faq {
+  padding: 0 24px 72px;
+  background: #070b14;
+}
+
+.plus-page .faq-plus-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 0 0;
+  color: #e9f1fc;
+}
+
+.plus-page .faq-plus-container h1 {
+  color: #fff;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  letter-spacing: -0.5px;
+}
+
+.plus-page .faq-plus-list {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.plus-page .faq-plus-item {
+  border: 1px solid rgba(45, 156, 255, 0.24);
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.plus-page .faq-plus-question {
+  background: transparent;
+  color: #e9f1fc;
+  font-weight: 600;
+}
+
+.plus-page .faq-plus-question:hover {
+  background: rgba(45, 156, 255, 0.08);
+}
+
+.plus-page .arrow-plus {
+  border-top-color: #7cc7ff;
+}
+
+.plus-page .faq-plus-answer {
+  background: rgba(45, 156, 255, 0.055);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: #b8c6d9;
+}
+
+.plus-page .faq-plus-answer p {
+  color: #b8c6d9;
+  margin: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .plus-pasos-grid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .plus-elegir-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .plus-pasos {
+    padding: 52px 16px;
+  }
+
+  .plus-elegir {
+    padding: 48px 16px 56px;
+  }
+
+  .plus-elegir-card {
+    padding: 24px 20px;
+  }
+
+  .plus-elegir-sello {
+    position: static;
+    display: inline-block;
+    align-self: flex-start;
+    margin-bottom: 12px;
+  }
+
+  .plus-faq {
+    padding: 0 16px 52px;
+  }
+
+  .plus-page .faq-plus-container {
+    padding-top: 44px;
+  }
+}

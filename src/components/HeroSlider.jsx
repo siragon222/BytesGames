@@ -53,7 +53,7 @@ const slides = [
     titleColor: '#000000', // Black color for title
     descriptionColor: '#333333', // Dark grey for description
     textShadow: 'none', // Texto oscuro sobre fondo claro: sin sombra
-    path: '/mantenimiento', // Retain explicit path
+    path: '/playstation-plus', // Página del catálogo y membresías de PS Plus
   },
   
 ];

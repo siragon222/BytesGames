@@ -5,6 +5,7 @@ import Separator from '../../components/Separator';
 import SliderLogos from '../../components/SliderLogos/SliderLogos';
 import OfertasGames from '../../components/Ofertas/OfertasGames';
 import SliderNoticias from '../../components/SliderNoticias/SliderNoticias';
+import ComprasUnoLlevasDos from './ComprasUnoLlevasDos';
 
 const Homecontenido = () => {
   return (
@@ -13,6 +14,7 @@ const Homecontenido = () => {
       <Separator />
       <SliderNoticias />
       <SliderLogos />
+      <ComprasUnoLlevasDos />
       <OfertasGames />
     </>
   );

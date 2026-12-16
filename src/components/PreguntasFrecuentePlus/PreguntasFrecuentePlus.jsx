@@ -7,27 +7,43 @@ const PreguntasFrecuentePlus = () => {
   const faqs = [
     {
       question: '¿Qué es PlayStation Plus?',
-      answer: 'PlayStation Plus es un servicio de suscripción que mejora tu experiencia de juego en PlayStation, ofreciendo una variedad de beneficios como juegos mensuales, multijugador online, descuentos exclusivos y acceso a catálogos de juegos.',
+      answer:
+        'PlayStation Plus es el servicio de suscripción de PlayStation: te da acceso a un catálogo de juegos que rota mes a mes, multijugador online, descuentos exclusivos y almacenamiento en la nube para tus partidas guardadas.',
     },
     {
-      question: '¿Cuáles son los diferentes niveles de suscripción de PlayStation Plus?',
-      answer: 'Actualmente, PlayStation Plus ofrece tres niveles de suscripción: Essential, Extra y Premium/Deluxe, cada uno con diferentes beneficios y catálogos de juegos.',
+      question: '¿Cuánto cuesta PlayStation Plus en BytesGames?',
+      answer:
+        'Tenemos tres precios: PS4 por $9, PS5 por $14 y la licencia secundaria para PS4 y PS5 por $7. Los precios están en dólares y se convierten a la moneda que elijas en el header de la web.',
     },
     {
-      question: '¿Qué juegos se incluyen con mi suscripción a PlayStation Plus?',
-      answer: 'Los juegos incluidos varían según el nivel de suscripción y se actualizan regularmente. Los suscriptores de Essential obtienen juegos mensuales, mientras que Extra y Premium/Deluxe acceden a catálogos más extensos.',
+      question: '¿Cuál es la diferencia entre licencia principal y secundaria?',
+      answer:
+        'La licencia principal se activa en tu consola y tu cuenta como cuenta principal. La licencia secundaria está pensada para una segunda consola o para compartir con otra cuenta: es la opción más económica y también funciona en PS4 y PS5.',
+    },
+    {
+      question: '¿Cómo compro mi membresía del Plus?',
+      answer:
+        'Elige el plan en esta página y pulsa «Añadir al carrito». La membresía entra al mismo carrito de BytesGames: completas tus datos, eliges el método de pago y envías la factura por WhatsApp, igual que con cualquier juego.',
+    },
+    {
+      question: '¿Los 500 juegos del catálogo son para siempre?',
+      answer:
+        'No. El catálogo de PlayStation Plus rota mes a mes: unos juegos entran y otros salen. La lista de esta página es una referencia de los títulos del catálogo y puede cambiar sin previo aviso.',
     },
     {
       question: '¿Puedo jugar online sin PlayStation Plus?',
-      answer: 'Para la mayoría de los juegos multijugador online en consolas PlayStation, se requiere una suscripción activa a PlayStation Plus.',
+      answer:
+        'Para la mayoría de los juegos multijugador online en consolas PlayStation se necesita una suscripción activa a PlayStation Plus. Los juegos free-to-play son la excepción más común.',
     },
     {
-      question: '¿Cómo puedo gestionar o cancelar mi suscripción?',
-      answer: 'Puedes gestionar o cancelar tu suscripción a PlayStation Plus directamente desde la configuración de tu cuenta en tu consola PlayStation o a través del sitio web de PlayStation.',
+      question: '¿Qué pasa si un juego está en el Plus y también en la tienda?',
+      answer:
+        'Lo marcamos con «EN BYTESGAMES + PLUS». Puedes comprarlo en la tienda para tener acceso a su licencia sin depender de la suscripción, o jugarlo con tu membresía del Plus mientras esté en el catálogo.',
     },
     {
-      question: '¿Qué sucede con mis juegos si cancelo mi suscripción?',
-      answer: 'Si cancelas tu suscripción, perderás el acceso a los juegos que hayas descargado a través de los catálogos de juegos de PlayStation Plus (Extra y Premium/Deluxe). Sin embargo, los juegos mensuales de Essential que hayas reclamado permanecerán accesibles mientras tengas una suscripción activa.',
+      question: '¿Qué sucede con los juegos si cancelo mi suscripción?',
+      answer:
+        'Si cancelas la suscripción pierdes el acceso a los juegos descargados desde los catálogos del Plus (Extra y Premium). Los juegos que hayas comprado por separado en BytesGames siguen siendo tuyos.',
     },
   ];
 
