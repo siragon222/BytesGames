@@ -125,6 +125,7 @@ const GameCatalog = ({ games }) => {
                 PlystationPlus={game.PlystationPlus}
                 stock={game.stock}
                 language={game.Lenguaje} /* Pass the language prop */
+                regalo={game.regalo}
                 onButtonClick={() => console.log(`Ver detalles del juego con ID: ${game.id}`)}
               />
             ))}

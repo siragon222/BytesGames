@@ -146,6 +146,7 @@ const combosBase = [
   {
     id: 903,
     type: 'combo',
+    regalo: 'si',
     title: 'Tomb Raider + BioShock',
     comboGames: [
       'Tomb Raider: Definitive Survivor Trilogy',
@@ -170,7 +171,7 @@ const combosBase = [
     developer: 'Crystal Dynamics, Eidos-Montreal, 2K',
     publisher: 'Crystal Dynamics / 2K',
     descripcionContenido:
-      'COMPRAS 1 Y LLEVAS 2 por 8$: llévate la trilogía completa Tomb Raider: Definitive Survivor Trilogy (Tomb Raider, Rise of the Tomb Raider y Shadow of the Tomb Raider con todos sus DLC) junto a BioShock 2 Remastered. Dos productos, un solo precio: exploración con Lara Croft y el terror de Rapture en un mismo combo.',
+      'La trilogía completa Tomb Raider: Definitive Survivor Trilogy (Tomb Raider, Rise of the Tomb Raider y Shadow of the Tomb Raider con todos sus DLC) junto a BioShock 2 Remastered: exploración con Lara Croft y el terror de Rapture en un solo regalo, con licencia Principal para PS4 y PS5.',
     releaseDate: '15 de diciembre de 2026',
     languages: [
       { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
@@ -198,6 +199,7 @@ const combosBase = [
   {
     id: 904,
     type: 'combo',
+    regalo: 'si',
     title: 'Far Cry (5 y New Dawn)',
     comboGames: ['Far Cry 5', 'Far Cry New Dawn'],
     Lenguaje: 'Español',
@@ -247,6 +249,7 @@ const combosBase = [
   {
     id: 905,
     type: 'combo',
+    regalo: 'si',
     title: 'Unravel (1 y 2)',
     comboGames: ['Unravel', 'Unravel Two'],
     Lenguaje: 'Español',
@@ -296,6 +299,7 @@ const combosBase = [
   {
     id: 906,
     type: 'combo',
+    regalo: 'si',
     title: 'Life is Strange 2 + Ghost Recon Breakpoint',
     comboGames: [
       'Life is Strange 2',

@@ -12,6 +12,7 @@ import PS3 from '../assets/ConsolaCards/PS3_clasi.svg';
 import XBOX from '../assets/ConsolaCards/XBOX_Clasif.svg';
 import PlaystationPlusLogo from '../assets/playstation-plus-logo.svg';
 import IdiomaIngles from '../assets/idioma-ingles.svg';
+import LazoRegalo from '../assets/Moñoregalo.webp';
 
 // Mapeo de plataformas a SVG
 const platformIcons = {
@@ -22,7 +23,7 @@ const platformIcons = {
   'Xbox': XBOX,
 };
 
-const Card = ({ id, image, images, title, platforms, discount, nuevo, badge, PlystationPlus, stock, onButtonClick, language }) => {
+const Card = ({ id, image, images, title, platforms, discount, nuevo, badge, PlystationPlus, stock, onButtonClick, language, regalo }) => {
   const [isHovered, setIsHovered] = useState(false);
   const navigate = useNavigate(); // Hook para la navegación
   const { setSelectedGame } = useContext(GameContext); // Obtener setSelectedGame del contexto
@@ -74,6 +75,12 @@ const Card = ({ id, image, images, title, platforms, discount, nuevo, badge, Ply
             ))
           ) : (
             <img src={image} alt={title} />
+          )}
+          {regalo === 'si' && (
+            <>
+              <img src={LazoRegalo} alt="" className="card-gift-ribbon" aria-hidden="true" />
+              <div className="card-gift-label">REGALO</div>
+            </>
           )}
           {PlystationPlus === 'si' && (
             <div className="square-overlay">
