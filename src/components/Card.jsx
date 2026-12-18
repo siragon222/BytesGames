@@ -24,7 +24,7 @@ const platformIcons = {
   'Xbox': XBOX,
 };
 
-const Card = ({ id, image, images, title, platforms, discount, nuevo, badge, PlystationPlus, stock, onButtonClick, language, regalo, enCombo = false }) => {
+const Card = ({ id, image, images, title, platforms, price, discount, nuevo, badge, PlystationPlus, stock, onButtonClick, language, regalo, enCombo = false }) => {
   const [isHovered, setIsHovered] = useState(false);
   const navigate = useNavigate(); // Hook para la navegación
   const { setSelectedGame } = useContext(GameContext); // Obtener setSelectedGame del contexto
