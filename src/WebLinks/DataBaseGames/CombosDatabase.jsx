@@ -23,11 +23,9 @@ const construirCombo = (combo) => {
     comboObjects: juegosIncluidos,
     comboImages: juegosIncluidos.map((game) => game.image),
     image: juegosIncluidos.length > 0 ? juegosIncluidos[0].image : '',
-    // Los combos marcados como regalo se distinguen del resto de cards
-    badge:
-      combo.regalo === 'si'
-        ? 'OFERTA DE REGALO'
-        : `COMBO ${juegosIncluidos.length} EN 1`,
+    // Los combos marcados como regalo no llevan badge: se distinguen
+    // por el lazo y la etiqueta "lléva uno de regalo" de la card
+    badge: combo.regalo === 'si' ? '' : `COMBO ${juegosIncluidos.length} EN 1`,
   };
 };
 
