@@ -1,7 +1,6 @@
 import React from 'react';
 import Card from '../../components/Card';
 import ImageData from '../../assets/Banco de imagenes/ImageData';
-import { todasPreciosEnCero } from '../../utils/stock';
 
 // Devuelve la imagen del banco por su nombre. Si todavía no existe el
 // archivo, muestra un marcador con el nombre exacto que hay que agregar
@@ -7847,12 +7846,6 @@ export const games = [
 
 
 
-
-// Regla automática de stock: si todas las licencias/ediciones de un
-// producto están en $0, el producto queda marcado como agotado.
-games.forEach((game) => {
-  if (todasPreciosEnCero(game)) game.stock = 'no';
-});
 
 const GameDatabase = () => {
   const handleClick = (id) => {

@@ -1,5 +1,4 @@
 import { games } from './GameDatabase';
-import { todasPreciosEnCero } from '../../utils/stock';
 
 // ============================================================
 //  COMBOS / PACKS
@@ -21,8 +20,6 @@ const construirCombo = (combo) => {
 
   return {
     ...combo,
-    // Si todas las licencias/ediciones están en $0, el combo queda agotado
-    stock: combo.stock === 'no' || todasPreciosEnCero(combo) ? 'no' : combo.stock,
     comboObjects: juegosIncluidos,
     comboImages: juegosIncluidos.map((game) => game.image),
     image: juegosIncluidos.length > 0 ? juegosIncluidos[0].image : '',
