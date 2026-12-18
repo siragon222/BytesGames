@@ -591,10 +591,11 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
           ============================================================ */}
       {esRegalo8 && showGiftPicker && (
         <div className="gift8-picker">
-          <h3 className="section-title">Elige tu regalo de 8$</h3>
+          <h3 className="section-title">Elige tu regalo</h3>
           <p className="gift8-picker-info">
-            Este producto incluye un regalo: elige uno de los juegos de 8$
-            disponibles. Los regalos de 8$ solo se pueden canjear entre sí.
+            Este producto incluye un regalo: elige uno de los juegos
+            disponibles. Los regalos de esta promoción solo se pueden
+            canjear entre sí.
           </p>
           <div className="gift8-picker-list">
             {candidatosRegalo8.map((candidato) => (

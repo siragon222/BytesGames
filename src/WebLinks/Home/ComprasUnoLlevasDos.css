@@ -1,21 +1,24 @@
 /* ============================================================
-   APARTADO DE REGALOS (8$) · LANDING DE BIENVENIDA
+   APARTADO DE REGALOS · LANDING DE BIENVENIDA
    Paleta: solo ROJO (#e50914), BLANCO y NEGRO. Sin azules.
+   Diseño en dos columnas: info + cajas de regalo flotando.
    ============================================================ */
 
 .compras-1-llevas-2 {
   position: relative;
   overflow: hidden;
-  padding: 56px 24px;
+  padding: 70px 24px;
   background:
-    radial-gradient(800px 400px at 15% 10%, rgba(229, 9, 20, 0.32), transparent 60%),
-    radial-gradient(700px 420px at 90% 90%, rgba(255, 255, 255, 0.06), transparent 65%),
-    linear-gradient(135deg, #000000 0%, #121212 55%, #000000 100%);
+    radial-gradient(900px 500px at 12% 20%, rgba(229, 9, 20, 0.35), transparent 62%),
+    radial-gradient(700px 450px at 88% 80%, rgba(229, 9, 20, 0.22), transparent 65%),
+    radial-gradient(500px 300px at 70% 10%, rgba(255, 255, 255, 0.05), transparent 70%),
+    linear-gradient(135deg, #000000 0%, #141414 55%, #000000 100%);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   border-bottom: 1px solid rgba(229, 9, 20, 0.55);
-  text-align: center;
+  text-align: left;
 }
 
+/* ---------- Chispas de fondo ---------- */
 .compras-fondo {
   position: absolute;
   inset: 0;
@@ -23,42 +26,40 @@
   overflow: hidden;
 }
 
-.compras-forma {
+.compras-chispa {
   position: absolute;
-  font-weight: 900;
-  line-height: 1;
-  color: rgba(255, 255, 255, 0.05);
-  user-select: none;
+  color: rgba(255, 255, 255, 0.16);
+  font-size: 26px;
+  animation: compras-parpadeo 3.4s ease-in-out infinite;
 }
 
-.compras-forma.f1 {
-  top: -30px;
-  left: 3%;
-  font-size: 220px;
+.compras-chispa.c1 { top: 14%; left: 6%; animation-delay: 0s; }
+.compras-chispa.c2 { top: 68%; left: 14%; font-size: 18px; animation-delay: 1.1s; color: rgba(229, 9, 20, 0.5); }
+.compras-chispa.c3 { top: 8%; right: 12%; font-size: 20px; animation-delay: 0.6s; }
+.compras-chispa.c4 { bottom: 12%; right: 6%; animation-delay: 1.7s; color: rgba(229, 9, 20, 0.45); }
+.compras-chispa.c5 { top: 44%; left: 46%; font-size: 15px; animation-delay: 2.3s; }
+
+@keyframes compras-parpadeo {
+  0%, 100% { opacity: 0.25; transform: scale(0.9) rotate(0deg); }
+  50% { opacity: 0.9; transform: scale(1.15) rotate(18deg); }
 }
 
-.compras-forma.f2 {
-  bottom: -50px;
-  right: 6%;
-  font-size: 260px;
-  color: rgba(229, 9, 20, 0.14);
-}
-
-.compras-forma.f3 {
-  top: 40%;
-  left: 48%;
-  font-size: 46px;
-  color: rgba(255, 255, 255, 0.08);
-}
-
+/* ---------- Contenido en dos columnas ---------- */
 .compras-contenido {
   position: relative;
   z-index: 2;
-  max-width: 860px;
+  max-width: 1120px;
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.compras-texto {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 }
 
 /* ---------- Texto ---------- */
@@ -78,7 +79,7 @@
 
 .compras-contenido h2 {
   margin: 0 0 14px;
-  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-size: clamp(2rem, 4.6vw, 3.3rem);
   font-weight: 900;
   letter-spacing: -1px;
   line-height: 1.05;
@@ -94,35 +95,13 @@
   color: transparent;
 }
 
-.compras-precio {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #ffffff;
-  background: #e50914;
-  border: 1px solid #e50914;
-  border-radius: 999px;
-  padding: 8px 22px;
-  margin-bottom: 18px;
-  box-shadow: 0 10px 26px rgba(229, 9, 20, 0.35);
-}
-
-.compras-precio strong {
-  font-size: 1.9rem;
-  font-weight: 900;
-  color: #ffffff;
-  letter-spacing: -1px;
-}
-
 .compras-descripcion {
   margin: 0 0 18px;
-  max-width: 720px;
+  max-width: 620px;
   color: #e6e6e6;
-  font-size: clamp(0.98rem, 1.7vw, 1.18rem);
+  font-size: clamp(0.98rem, 1.7vw, 1.15rem);
   font-weight: 600;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .compras-descripcion strong {
@@ -139,16 +118,16 @@
   margin: 0 0 28px;
   padding: 0;
   display: grid;
-  gap: 9px;
+  gap: 10px;
   text-align: left;
 }
 
 .compras-lista li {
   display: flex;
   align-items: flex-start;
-  gap: 9px;
+  gap: 10px;
   color: #b3b3b3;
-  font-size: 0.92rem;
+  font-size: 0.93rem;
   line-height: 1.5;
 }
 
@@ -159,8 +138,8 @@
 
 /* ---------- Botón: misma estética que .hero-button ("MAS OFERTAS") ---------- */
 .compras-boton {
-  padding: 12px 25px;
-  font-size: clamp(1rem, 2vw, 1.3rem);
+  padding: 13px 30px;
+  font-size: clamp(1rem, 2vw, 1.25rem);
   background: linear-gradient(45deg, #ff0000, #cc0000);
   color: #ffffff;
   border: none;
@@ -202,31 +181,197 @@
   transform: translateY(-1px);
 }
 
+/* ============================================================
+   CAJAS DE REGALO FLOTANDO (columna derecha)
+   ============================================================ */
+.compras-regalos {
+  position: relative;
+  height: 380px;
+  width: 100%;
+}
+
+.regalo-caja {
+  position: absolute;
+  background:
+    linear-gradient(160deg, #ff2a2a 0%, #e50914 45%, #9c0009 100%);
+  border-radius: 12px;
+  box-shadow:
+    0 24px 45px rgba(0, 0, 0, 0.65),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -14px 26px rgba(0, 0, 0, 0.35);
+  animation: regalo-flotar 5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Tapa de la caja */
+.regalo-tapa {
+  position: absolute;
+  top: -16px;
+  left: -7%;
+  width: 114%;
+  height: 26px;
+  background: linear-gradient(180deg, #ff3b3b, #c40009);
+  border-radius: 8px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* Cintas */
+.regalo-cinta {
+  position: absolute;
+  background: linear-gradient(90deg, #ffffff, #f0f0f0 50%, #ffffff);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+.regalo-cinta.cinta-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 16px;
+  transform: translateX(-50%);
+}
+
+.regalo-cinta.cinta-h {
+  left: 0;
+  right: 0;
+  top: 54%;
+  height: 14px;
+  transform: translateY(-50%);
+}
+
+/* Moño encima de la caja */
+.regalo-moño {
+  position: absolute;
+  top: -46px;
+  left: 50%;
+  width: 78px;
+  height: auto;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+  z-index: 3;
+}
+
+/* Tamaños y posiciones */
+.regalo-caja.grande {
+  width: 210px;
+  height: 165px;
+  right: 8%;
+  top: 30px;
+  animation-duration: 5.5s;
+}
+
+.regalo-caja.mediana {
+  width: 150px;
+  height: 120px;
+  left: 2%;
+  top: 175px;
+  animation-duration: 4.6s;
+  animation-delay: 0.8s;
+}
+
+.regalo-caja.pequena {
+  width: 112px;
+  height: 90px;
+  right: 20%;
+  bottom: -6px;
+  animation-duration: 6.2s;
+  animation-delay: 1.5s;
+}
+
+.regalo-caja.grande .regalo-moño { width: 92px; top: -52px; }
+.regalo-caja.pequena .regalo-moño { width: 62px; top: -38px; }
+.regalo-caja.mediana .regalo-cinta.cinta-v { width: 13px; }
+.regalo-caja.pequena .regalo-cinta.cinta-v { width: 11px; }
+.regalo-caja.pequena .regalo-cinta.cinta-h { height: 11px; }
+
+@keyframes regalo-flotar {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-18px) rotate(2deg); }
+}
+
+/* Destellos alrededor de las cajas */
+.regalo-destello {
+  position: absolute;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(229, 9, 20, 0.9);
+  animation: compras-parpadeo 2.8s ease-in-out infinite;
+}
+
+.regalo-destello.d1 { top: 8px; left: 34%; font-size: 22px; }
+.regalo-destello.d2 { top: 46%; right: 4%; font-size: 17px; animation-delay: 0.9s; color: #ff5a5a; }
+.regalo-destello.d3 { bottom: 60px; left: 10%; font-size: 19px; animation-delay: 1.6s; }
+
 /* ---------- Responsive ---------- */
-@media (max-width: 900px) {
+@media (max-width: 980px) {
+  .compras-contenido {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .compras-texto {
+    align-items: center;
+  }
+
+  .compras-descripcion {
+    max-width: 720px;
+  }
+
   .compras-lista {
     text-align: left;
+    max-width: 560px;
   }
+
+  .compras-regalos {
+    height: 320px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .regalo-caja.grande { right: 12%; }
+  .regalo-caja.mediana { left: 6%; top: 150px; }
 }
 
 @media (max-width: 560px) {
   .compras-1-llevas-2 {
-    padding: 42px 16px;
-  }
-
-  .compras-precio {
-    padding: 7px 16px;
+    padding: 46px 16px;
   }
 
   .compras-boton {
     width: 100%;
   }
 
-  .compras-forma.f1 {
-    font-size: 150px;
+  .compras-regalos {
+    height: 270px;
   }
 
-  .compras-forma.f2 {
-    font-size: 170px;
+  .regalo-caja.grande {
+    width: 160px;
+    height: 126px;
+    right: 6%;
+    top: 20px;
+  }
+
+  .regalo-caja.mediana {
+    width: 120px;
+    height: 95px;
+    top: 140px;
+  }
+
+  .regalo-caja.pequena {
+    width: 90px;
+    height: 72px;
+    right: 16%;
+  }
+
+  .regalo-moño { width: 62px; top: -38px; }
+  .regalo-caja.grande .regalo-moño { width: 74px; top: -44px; }
+  .regalo-caja.pequena .regalo-moño { width: 52px; top: -32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .regalo-caja,
+  .compras-chispa,
+  .regalo-destello {
+    animation: none;
   }
 }
