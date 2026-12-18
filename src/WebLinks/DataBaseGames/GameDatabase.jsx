@@ -7241,7 +7241,7 @@ export const games = [
   // ==========================================================
   {
     id: 113,
-    image: img("Mortal Kombat: Legacy Kollection cover"),
+    image: img("Mortal Kombat Legacy Kollection cover"),
     title: "Mortal Kombat: Legacy Kollection",
     trailer: "https://www.youtube.com/results?search_query=Mortal+Kombat+Legacy+Kollection+trailer",
     trailerId: "BiKcvGLfkLE",
@@ -7285,13 +7285,13 @@ export const games = [
       },
     },
     fotos: [
-      img("Mortal Kombat: Legacy Kollection 1"),
-      img("Mortal Kombat: Legacy Kollection 2"),
-      img("Mortal Kombat: Legacy Kollection 3"),
-      img("Mortal Kombat: Legacy Kollection 4"),
-      img("Mortal Kombat: Legacy Kollection 5"),
+      img("Mortal Kombat Legacy Kollection 1"),
+      img("Mortal Kombat Legacy Kollection 2"),
+      img("Mortal Kombat Legacy Kollection 3"),
+      img("Mortal Kombat Legacy Kollection 4"),
+      img("Mortal Kombat Legacy Kollection 5"),
     ],
-    portadaUrl: img("Mortal Kombat: Legacy Kollection Portada"),
+    portadaUrl: img("Mortal Kombat Legacy Kollection Portada"),
   },
   {
     id: 114,
@@ -7466,7 +7466,7 @@ export const games = [
   // ==========================================================
   {
     id: 117,
-    image: img("Tomb Raider: Definitive Survivor Trilogy cover"),
+    image: img("Tomb Raider Definitive Survivor Trilogy cover"),
     title: "Tomb Raider: Definitive Survivor Trilogy",
     trailer: "https://www.youtube.com/results?search_query=Tomb+Raider+Definitive+Survivor+Trilogy+trailer",
     trailerId: "JNJk3kGgrAE",
@@ -7511,13 +7511,13 @@ export const games = [
       },
     },
     fotos: [
-      img("Tomb Raider: Definitive Survivor Trilogy 1"),
-      img("Tomb Raider: Definitive Survivor Trilogy 2"),
-      img("Tomb Raider: Definitive Survivor Trilogy 3"),
-      img("Tomb Raider: Definitive Survivor Trilogy 4"),
-      img("Tomb Raider: Definitive Survivor Trilogy 5"),
+      img("Tomb Raider Definitive Survivor Trilogy 1"),
+      img("Tomb Raider Definitive Survivor Trilogy 2"),
+      img("Tomb Raider Definitive Survivor Trilogy 3"),
+      img("Tomb Raider Definitive Survivor Trilogy 4"),
+      img("Tomb Raider Definitive Survivor Trilogy 5"),
     ],
-    portadaUrl: img("Tomb Raider: Definitive Survivor Trilogy Portada"),
+    portadaUrl: img("Tomb Raider Definitive Survivor Trilogy Portada"),
   },
   {
     id: 118,
