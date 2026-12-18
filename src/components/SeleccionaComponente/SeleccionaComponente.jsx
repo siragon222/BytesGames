@@ -685,21 +685,46 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
             </div>
 
             <div className="gift8-picker-list">
-              {candidatosRegalo8.map((candidato) => (
-                <button
-                  key={candidato.id}
-                  type="button"
-                  className={`gift8-option ${giftElegido && giftElegido.id === candidato.id ? 'selected' : ''}`}
-                  onClick={() => setGiftElegido(candidato)}
-                  aria-pressed={Boolean(giftElegido && giftElegido.id === candidato.id)}
-                >
-                  <img src={candidato.image} alt="" className="gift8-option-image" />
-                  <span className="gift8-option-title">{candidato.title}</span>
-                  <span className="gift8-option-check" aria-hidden="true">
-                    {giftElegido && giftElegido.id === candidato.id ? '✓' : ''}
-                  </span>
-                </button>
-              ))}
+              {candidatosRegalo8.map((candidato) => {
+                const comboImages = Array.isArray(candidato.comboImages) ? candidato.comboImages : [];
+                const comboObjects = Array.isArray(candidato.comboObjects) ? candidato.comboObjects : [];
+                const comboCoverCount = comboObjects.length || comboImages.length;
+                const isSplitCombo = candidato.type === 'combo' && comboCoverCount > 1;
+                const coverImages = isSplitCombo
+                  ? Array.from({ length: comboCoverCount }, (_, index) => comboImages[index])
+                  : [candidato.image];
+
+                return (
+                  <button
+                    key={candidato.id}
+                    type="button"
+                    className={`gift8-option ${giftElegido && giftElegido.id === candidato.id ? 'selected' : ''}`}
+                    onClick={() => setGiftElegido(candidato)}
+                    aria-pressed={Boolean(giftElegido && giftElegido.id === candidato.id)}
+                  >
+                    <div className={`gift8-option-cover${isSplitCombo ? ' gift8-option-cover-split' : ''}`}>
+                      {coverImages.map((cover, index) => (
+                        <span className="gift8-option-cover-segment" key={`${candidato.id}-cover-${index}`}>
+                          {typeof cover === 'string' && cover.trim() && (
+                            <img
+                              src={cover}
+                              alt=""
+                              className="gift8-option-image"
+                              onError={(event) => {
+                                event.currentTarget.style.display = 'none';
+                              }}
+                            />
+                          )}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="gift8-option-title">{candidato.title}</span>
+                    <span className="gift8-option-check" aria-hidden="true">
+                      {giftElegido && giftElegido.id === candidato.id ? '✓' : ''}
+                    </span>
+                  </button>
+                );
+              })}
               {candidatosRegalo8.length === 0 && (
                 <p className="gift8-picker-empty">No hay juegos de regalo disponibles ahora mismo.</p>
               )}
