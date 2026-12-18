@@ -1,4 +1,5 @@
 import React, { useState, useContext, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import './SeleccionaComponente.css'; // Importar el archivo CSS para estilos
 import PlayStationIcon from '../../assets/playstation.svg';
 import XboxIcon from '../../assets/xbox.svg';
@@ -36,6 +37,24 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
 
   // Derived state to check if any specific console is selected
   const isSubConsoleSelected = selectedPlayStationConsole || selectedXboxConsole || selectedPcLauncher;
+
+  // Cierra el selector flotante con Escape y bloquea el scroll de fondo
+  useEffect(() => {
+    if (!showGiftPicker) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setShowGiftPicker(false);
+        setGiftElegido(null);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [showGiftPicker]);
 
   // Reset selected gift game and other selections when the game prop changes
   React.useEffect(() => {
@@ -589,59 +608,92 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
           usuario elige cada regalo individualmente y confirma.
           Solo se pueden canjear juegos de 8$ entre sí.
           ============================================================ */}
-      {esRegalo8 && showGiftPicker && (
-        <div className="gift8-picker">
-          <h3 className="section-title">Elige tu regalo</h3>
-          <p className="gift8-picker-info">
-            Este producto incluye un regalo: elige uno de los juegos
-            disponibles. Los regalos de esta promoción solo se pueden
-            canjear entre sí.
-          </p>
-          <div className="gift8-picker-list">
-            {candidatosRegalo8.map((candidato) => (
+      {esRegalo8 && showGiftPicker && createPortal(
+        <div
+          className="gift8-overlay"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) {
+              setShowGiftPicker(false);
+              setGiftElegido(null);
+            }
+          }}
+        >
+          <div
+            className="gift8-picker"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="gift8-picker-title"
+          >
+            <div className="gift8-picker-header">
+              <div>
+                <h3 id="gift8-picker-title" className="section-title">Elige tu regalo</h3>
+                <p className="gift8-picker-info">
+                  Este producto incluye un regalo: elige uno de los juegos
+                  disponibles. Los regalos de esta promoción solo se pueden
+                  canjear entre sí.
+                </p>
+              </div>
               <button
-                key={candidato.id}
                 type="button"
-                className={`gift8-option ${giftElegido && giftElegido.id === candidato.id ? 'selected' : ''}`}
-                onClick={() => setGiftElegido(candidato)}
-                aria-pressed={Boolean(giftElegido && giftElegido.id === candidato.id)}
+                className="gift8-close-button"
+                aria-label="Cerrar selector de regalo"
+                onClick={() => {
+                  setShowGiftPicker(false);
+                  setGiftElegido(null);
+                }}
               >
-                <img src={candidato.image} alt={candidato.title} className="gift8-option-image" />
-                <span className="gift8-option-title">{candidato.title}</span>
-                <span className="gift8-option-check" aria-hidden="true">
-                  {giftElegido && giftElegido.id === candidato.id ? '✓' : ''}
-                </span>
+                ×
               </button>
-            ))}
-            {candidatosRegalo8.length === 0 && (
-              <p className="gift8-picker-empty">No hay juegos de regalo disponibles ahora mismo.</p>
-            )}
+            </div>
+
+            <div className="gift8-picker-list">
+              {candidatosRegalo8.map((candidato) => (
+                <button
+                  key={candidato.id}
+                  type="button"
+                  className={`gift8-option ${giftElegido && giftElegido.id === candidato.id ? 'selected' : ''}`}
+                  onClick={() => setGiftElegido(candidato)}
+                  aria-pressed={Boolean(giftElegido && giftElegido.id === candidato.id)}
+                >
+                  <img src={candidato.image} alt={candidato.title} className="gift8-option-image" />
+                  <span className="gift8-option-title">{candidato.title}</span>
+                  <span className="gift8-option-check" aria-hidden="true">
+                    {giftElegido && giftElegido.id === candidato.id ? '✓' : ''}
+                  </span>
+                </button>
+              ))}
+              {candidatosRegalo8.length === 0 && (
+                <p className="gift8-picker-empty">No hay juegos de regalo disponibles ahora mismo.</p>
+              )}
+            </div>
+
+            <div className="gift8-picker-actions">
+              <button
+                type="button"
+                className="gift8-confirm-button"
+                disabled={!giftElegido}
+                onClick={() => {
+                  agregarAlCarrito(giftElegido.title);
+                  setShowGiftPicker(false);
+                  setGiftElegido(null);
+                }}
+              >
+                Confirmar regalo y añadir al carrito
+              </button>
+              <button
+                type="button"
+                className="gift8-cancel-button"
+                onClick={() => {
+                  setShowGiftPicker(false);
+                  setGiftElegido(null);
+                }}
+              >
+                Cancelar
+              </button>
+            </div>
           </div>
-          <div className="gift8-picker-actions">
-            <button
-              type="button"
-              className="gift8-confirm-button"
-              disabled={!giftElegido}
-              onClick={() => {
-                agregarAlCarrito(giftElegido.title);
-                setShowGiftPicker(false);
-                setGiftElegido(null);
-              }}
-            >
-              Confirmar regalo y añadir al carrito
-            </button>
-            <button
-              type="button"
-              className="gift8-cancel-button"
-              onClick={() => {
-                setShowGiftPicker(false);
-                setGiftElegido(null);
-              }}
-            >
-              Cancelar
-            </button>
-          </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Nuevo Dropdown para juegos de regalo */}

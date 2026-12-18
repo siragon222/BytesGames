@@ -5,19 +5,29 @@ import './ComprasUnoLlevasDos.css';
 
 // ============================================================
 //  APARTADO DE REGALOS en la landing.
-//  Copy de venta centrado en regalos/juegos de regalo (sin
+//  Copy compacto centrado en regalos/juegos de regalo (sin
 //  lenguaje de 2x1 o 1x2, sin contar cuántos hay y sin hacer
-//  hincapié en el precio). Diseño en dos columnas: info a la
-//  izquierda y cajas de regalo flotando a la derecha. El botón
-//  usa la estética del .hero-button y abre la tienda filtrada.
+//  hincapié en el precio). Diseño en tres columnas: cajas de
+//  regalo flotando en los laterales e info resumida en el
+//  centro. El botón usa la estética del .hero-button y abre la
+//  tienda filtrada por precio.
 // ============================================================
+
+const CajaRegalo = ({ clase }) => (
+  <div className={`regalo-caja ${clase}`}>
+    <span className="regalo-tapa" />
+    <span className="regalo-cinta cinta-v" />
+    <span className="regalo-cinta cinta-h" />
+    <img src={LazoRegalo} alt="" className="regalo-moño" />
+  </div>
+);
 
 const ComprasUnoLlevasDos = () => {
   const navigate = useNavigate();
 
   // Abre la tienda mostrando solo los productos de la promoción.
   const verRegalos = () => {
-    navigate('/ResultSearch?tipo=combo&precio=8');
+    navigate('/ResultSearch?precio=8');
   };
 
   return (
@@ -31,7 +41,15 @@ const ComprasUnoLlevasDos = () => {
       </div>
 
       <div className="compras-contenido">
-        {/* ---------- Columna izquierda: información ---------- */}
+        {/* ---------- Lateral izquierdo: cajas de regalo ---------- */}
+        <div className="compras-lado izquierda" aria-hidden="true">
+          <CajaRegalo clase="grande" />
+          <CajaRegalo clase="pequena" />
+          <span className="regalo-destello d1">★</span>
+          <span className="regalo-destello d2">✦</span>
+        </div>
+
+        {/* ---------- Centro: información resumida ---------- */}
         <div className="compras-texto">
           <span className="compras-eyebrow">REGALOS EXCLUSIVOS · SOLO EN LA WEB</span>
           <h2>
@@ -39,59 +57,33 @@ const ComprasUnoLlevasDos = () => {
           </h2>
           <p className="compras-descripcion">
             Elige un juego, añádelo al carrito y{' '}
-            <strong>escoge tú mismo tu regalo</strong> entre todos los
-            disponibles: sagas completas, trilogías y mundos abiertos con{' '}
-            <strong>todo su DLC</strong>, listos para estrenar en PS4 y PS5.{' '}
-            <span className="compras-mas">
-              Cuando se acaba el stock, se acabó.
-            </span>
+            <strong>escoge tú mismo tu regalo</strong> entre los disponibles:
+            sagas completas y mundos abiertos con <strong>todo su DLC</strong>{' '}
+            para PS4 y PS5.
           </p>
           <ul className="compras-lista">
             <li>
-              <span aria-hidden="true">✓</span> Tú seleccionas cada regalo
-              individualmente antes de confirmar la compra
+              <span aria-hidden="true">✓</span> Tú eliges cada regalo
             </li>
             <li>
-              <span aria-hidden="true">✓</span> Juegos 100% originales con
-              todo su contenido descargable
+              <span aria-hidden="true">✓</span> 100% originales con todo su DLC
             </li>
             <li>
-              <span aria-hidden="true">✓</span> Licencia Principal para PS4 y
-              PS5 · activación inmediata
-            </li>
-            <li>
-              <span aria-hidden="true">✓</span> Los regalos rotan según el
-              stock: nunca sabes cuáles te van a tocar
+              <span aria-hidden="true">✓</span> Licencia Principal PS4 y PS5
             </li>
           </ul>
           <button type="button" className="compras-boton" onClick={verRegalos}>
-            VER LOS REGALOS →
+            VER CATALOGO DE REGALOS
           </button>
+          <span className="compras-nota">Stock limitado · cuando se acaba, se acaba</span>
         </div>
 
-        {/* ---------- Columna derecha: cajas de regalo flotando ---------- */}
-        <div className="compras-regalos" aria-hidden="true">
-          <div className="regalo-caja grande">
-            <span className="regalo-tapa" />
-            <span className="regalo-cinta cinta-v" />
-            <span className="regalo-cinta cinta-h" />
-            <img src={LazoRegalo} alt="" className="regalo-moño" />
-          </div>
-          <div className="regalo-caja mediana">
-            <span className="regalo-tapa" />
-            <span className="regalo-cinta cinta-v" />
-            <span className="regalo-cinta cinta-h" />
-            <img src={LazoRegalo} alt="" className="regalo-moño" />
-          </div>
-          <div className="regalo-caja pequena">
-            <span className="regalo-tapa" />
-            <span className="regalo-cinta cinta-v" />
-            <span className="regalo-cinta cinta-h" />
-            <img src={LazoRegalo} alt="" className="regalo-moño" />
-          </div>
-          <span className="regalo-destello d1">★</span>
-          <span className="regalo-destello d2">✦</span>
+        {/* ---------- Lateral derecho: cajas de regalo ---------- */}
+        <div className="compras-lado derecha" aria-hidden="true">
+          <CajaRegalo clase="mediana" />
+          <CajaRegalo clase="mini" />
           <span className="regalo-destello d3">★</span>
+          <span className="regalo-destello d4">✦</span>
         </div>
       </div>
     </section>
