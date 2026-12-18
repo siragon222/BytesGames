@@ -21,3 +21,15 @@ export const bloqueAgotado = (bloque) => {
 // Un precio de $0 no marca agotado el producto completo.
 export const productoAgotado = (producto) =>
   Boolean(producto) && producto.stock === 'no';
+
+export const tarjetaAgotada = (stock, price) => {
+  if (stock !== 'no') return false;
+  if (price === undefined || price === null || price === '') return true;
+
+  const numericPrice =
+    typeof price === 'number'
+      ? price
+      : Number(String(price).replace(/[^\d.-]/g, ''));
+
+  return !Number.isFinite(numericPrice) || numericPrice !== 0;
+};

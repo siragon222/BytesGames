@@ -3,6 +3,7 @@ import './Card.css'; // Importar el archivo CSS
 import { useNavigate } from 'react-router-dom';
 import { GameContext } from '../context/GameContext'; // Importar el contexto
 import { CurrencyContext } from '../context/CurrencyContext'; // Import the CurrencyContext
+import { tarjetaAgotada } from '../utils/stock';
 
 // Importar los SVG de las plataformas
 import PC from '../assets/ConsolaCards/PC_Clasi.svg';
@@ -87,7 +88,7 @@ const Card = ({ id, image, images, title, platforms, discount, nuevo, badge, Ply
               <img src={PlaystationPlusLogo} alt="Playstation Plus" className="plus-logo" />
             </div>
           )}
-          {stock === 'no' && !enCombo && (
+          {tarjetaAgotada(stock, price) && !enCombo && (
             <div className="middle-square-overlay">AGOTADO</div>
           )}
         </div>
