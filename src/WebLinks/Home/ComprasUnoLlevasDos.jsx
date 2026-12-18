@@ -75,7 +75,6 @@ const ComprasUnoLlevasDos = () => {
           <button type="button" className="compras-boton" onClick={verRegalos}>
             VER CATALOGO DE REGALOS
           </button>
-          <span className="compras-nota">Stock limitado · cuando se acaba, se acaba</span>
         </div>
 
         {/* ---------- Lateral derecho: cajas de regalo ---------- */}

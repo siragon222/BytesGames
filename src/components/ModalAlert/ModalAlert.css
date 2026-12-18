@@ -8,7 +8,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000; /* Ensure it's on top of other content */
+  padding: 16px;
+  z-index: 9500; /* Por encima del header, carrito y demás flotantes */
 }
 
 .modal-content {

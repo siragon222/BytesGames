@@ -4,6 +4,8 @@ import { CartContext } from '../../context/CartContext';
 import { CurrencyContext } from '../../context/CurrencyContext';
 import { useAuth } from '../../context/AuthContext';
 import { guardarCompra } from '../../services/baseDatos';
+import { obtenerPortadaRegalo } from '../../utils/regalos';
+import { PAISES } from '../../data/paises';
 import './Carrito.css';
 
 // ============================================================
@@ -60,8 +62,8 @@ const CarritoCheckout = () => {
         (usuario.nombre || '').split(' ').slice(1).join(' ') ||
         '',
       correo: prev.correo || usuario.email || '',
-      telefono: prev.telefono || usuario.telefono || '',
-      pais: prev.pais || usuario.pais || '',
+      telefono: prev.telefono || String(usuario.telefono || '').replace(/\D/g, ''),
+      pais: prev.pais || (PAISES.includes(usuario.pais) ? usuario.pais : ''),
     }));
   }, [esGoogle, usuario]);
 
@@ -82,6 +84,7 @@ const CarritoCheckout = () => {
     if (!datos.apellido.trim()) errs.apellido = 'Obligatorio';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo)) errs.correo = 'Correo inválido';
     if (!datos.telefono.trim()) errs.telefono = 'Obligatorio';
+    else if (!/^\d+$/.test(datos.telefono)) errs.telefono = 'Solo números';
     if (!datos.pais.trim()) errs.pais = 'Obligatorio';
     setErrores(errs);
     return Object.keys(errs).length === 0;
@@ -228,9 +231,25 @@ const CarritoCheckout = () => {
             ) : (
               <>
                 <div className="checkout-lista">
-                  {items.map((item) => (
+                  {items.map((item) => {
+                    const portadaRegalo = item.regalo ? obtenerPortadaRegalo(item.regalo) : '';
+                    return (
                     <div className="carrito-item" key={item.key}>
-                      <img src={item.image} alt={item.title} className="carrito-item-img" />
+                      <div className="carrito-item-portadas">
+                        <img src={item.image} alt={item.title} className="carrito-item-img" />
+                        {item.regalo && (
+                          <div className="carrito-item-regalo">
+                            {portadaRegalo && (
+                              <img
+                                src={portadaRegalo}
+                                alt={`Regalo: ${item.regalo}`}
+                                className="carrito-item-img carrito-item-img-regalo"
+                              />
+                            )}
+                            <span className="carrito-regalo-texto">REGALO</span>
+                          </div>
+                        )}
+                      </div>
                       <div className="carrito-item-info">
                         <h3>{item.title}</h3>
                         <ul className="carrito-item-specs">
@@ -257,7 +276,8 @@ const CarritoCheckout = () => {
                         </button>
                       </div>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 <div className="carrito-total checkout-total">
@@ -328,9 +348,11 @@ const CarritoCheckout = () => {
                   <label>Teléfono *</label>
                   <input
                     type="tel"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
                     value={datos.telefono}
-                    onChange={(e) => cambiarDato('telefono', e.target.value)}
-                    placeholder="+58 414 000 0000"
+                    onChange={(e) => cambiarDato('telefono', e.target.value.replace(/\D/g, ''))}
+                    placeholder="Ej: 584140000000"
                   />
                   {errores.telefono && <span className="checkout-error">{errores.telefono}</span>}
                 </div>
@@ -338,12 +360,17 @@ const CarritoCheckout = () => {
 
               <div className="checkout-campo">
                 <label>País *</label>
-                <input
-                  type="text"
+                <select
                   value={datos.pais}
                   onChange={(e) => cambiarDato('pais', e.target.value)}
-                  placeholder="Ej: Venezuela"
-                />
+                >
+                  <option value="">Selecciona tu país</option>
+                  {PAISES.map((pais) => (
+                    <option key={pais} value={pais}>
+                      {pais}
+                    </option>
+                  ))}
+                </select>
                 {errores.pais && <span className="checkout-error">{errores.pais}</span>}
               </div>
 

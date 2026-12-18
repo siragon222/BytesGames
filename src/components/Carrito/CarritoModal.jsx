@@ -2,6 +2,7 @@ import React, { useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CartContext } from '../../context/CartContext';
 import { CurrencyContext } from '../../context/CurrencyContext';
+import { obtenerPortadaRegalo } from '../../utils/regalos';
 import './Carrito.css';
 
 // ============================================================
@@ -33,7 +34,7 @@ const CarritoModal = ({ onClose }) => {
       <div className="carrito-panel" onClick={(e) => e.stopPropagation()}>
         <div className="carrito-header">
           <h2>
-            🛒 Tu Carrito{' '}
+            Tu Carrito{' '}
             <span className="carrito-contador">{totalUnidades}</span>
           </h2>
           <button className="carrito-cerrar" onClick={onClose} aria-label="Cerrar">
@@ -48,9 +49,25 @@ const CarritoModal = ({ onClose }) => {
               <span>Agrega juegos con "Añadir al Carrito"</span>
             </div>
           ) : (
-            items.map((item) => (
+            items.map((item) => {
+              const portadaRegalo = item.regalo ? obtenerPortadaRegalo(item.regalo) : '';
+              return (
               <div className="carrito-item" key={item.key}>
-                <img src={item.image} alt={item.title} className="carrito-item-img" />
+                <div className="carrito-item-portadas">
+                  <img src={item.image} alt={item.title} className="carrito-item-img" />
+                  {item.regalo && (
+                    <div className="carrito-item-regalo">
+                      {portadaRegalo && (
+                        <img
+                          src={portadaRegalo}
+                          alt={`Regalo: ${item.regalo}`}
+                          className="carrito-item-img carrito-item-img-regalo"
+                        />
+                      )}
+                      <span className="carrito-regalo-texto">REGALO</span>
+                    </div>
+                  )}
+                </div>
 
                 <div className="carrito-item-info">
                   <h3>{item.title}</h3>
@@ -75,7 +92,8 @@ const CarritoModal = ({ onClose }) => {
                   </button>
                 </div>
               </div>
-            ))
+              );
+            })
           )}
         </div>
 

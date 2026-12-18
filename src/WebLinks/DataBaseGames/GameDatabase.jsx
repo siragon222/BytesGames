@@ -1,6 +1,7 @@
 import React from 'react';
 import Card from '../../components/Card';
 import ImageData from '../../assets/Banco de imagenes/ImageData';
+import { todasPreciosEnCero } from '../../utils/stock';
 
 // Devuelve la imagen del banco por su nombre. Si todavía no existe el
 // archivo, muestra un marcador con el nombre exacto que hay que agregar
@@ -4706,7 +4707,7 @@ export const games = [
     trailer: "https://www.youtube.com/results?search_query=Sniper%20Elite%203%20trailer",
     trailerId: "nsHcLZGQ81s",
     Lenguaje: "Español",
-    platforms: "PS3, PS4, PS5",
+    platforms: "PS4, PS5",
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -4728,39 +4729,31 @@ export const games = [
     editions: {
       Ocultar: "si",
       PlayStation: {},
-      PS3: {Ocultar: "si"},
       PS4: {Ocultar: "si"},
       PS5: {Ocultar: "si"}
     },
     licensePrices: {
       PlayStation: {},
-      PS3: {
-        Principal: {
-          price: 1,
-          description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        }
-      },
       PS4: {
         Principal: {
-          price: 0,
+          price: 6,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 0,
+          price: 3,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 0,
+          price: 6,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 0,
+          price: 3,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -7854,6 +7847,12 @@ export const games = [
 
 
 
+
+// Regla automática de stock: si todas las licencias/ediciones de un
+// producto están en $0, el producto queda marcado como agotado.
+games.forEach((game) => {
+  if (todasPreciosEnCero(game)) game.stock = 'no';
+});
 
 const GameDatabase = () => {
   const handleClick = (id) => {

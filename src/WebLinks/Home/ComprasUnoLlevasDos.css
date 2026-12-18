@@ -340,14 +340,6 @@
   transform: translateY(-1px);
 }
 
-.compras-nota {
-  margin-top: 10px;
-  color: #9a9a9a;
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.4px;
-}
-
 /* ---------- Responsive ---------- */
 @media (max-width: 760px) {
   .compras-contenido {

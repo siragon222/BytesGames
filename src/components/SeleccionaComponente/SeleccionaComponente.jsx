@@ -17,6 +17,7 @@ import { useCart } from '../../context/CartContext'; // Carrito de compras
 import TrailerModal from '../TrailerModal/TrailerModal'; // Reproductor flotante de trailers
 import ValoracionEstrellas from '../ValoracionEstrellas/ValoracionEstrellas'; // Valoración con estrellas
 import { MOSTRAR_VALORACIONES } from '../../config/valoraciones'; // Interruptor de valoraciones
+import { detalleAgotado, bloqueAgotado, productoAgotado } from '../../utils/stock';
 
 const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { // Recibir game como prop y add onConsoleSelect prop
   const [selectedPlatform, setSelectedPlatform] = useState(null);
@@ -286,6 +287,9 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
       return;
     }
 
+    // Licencia/edición en $0 = agotada: no se puede añadir al carrito
+    if (precioUSD <= 0) return;
+
     // Juego de regalo seleccionado (si existe)
     let regalo = regaloTitulo || '';
     if (!regalo && selectedGiftGame) {
@@ -351,6 +355,12 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
     agregarAlCarrito('');
   };
 
+  // Producto agotado: por stock manual o porque todas sus licencias están en $0
+  const agotado = productoAgotado(game);
+  const avisoDisponibilidadUrl = `https://wa.me/584140757350?text=${encodeURIComponent(
+    `Hola, quiero saber cuándo estará disponible nuevamente: ${game ? game.title : ''}`
+  )}`;
+
   return (
     <div className="selecciona-componente">
       <h1 className="game-title">{game ? game.title : 'Cargando...'}</h1> {/* Usar el título del juego */}
@@ -408,10 +418,18 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
         </div>
       )}
 
-      {game && game.stock === 'no' ? (
+      {agotado ? (
         <div className="out-of-stock-container">
           <img src={MandoFailSearch} alt="Producto Agotado" className="out-of-stock-image" />
           <p className="out-of-stock-message">¡Atención! Este producto está agotado. Revisa más tarde o contacta con SOPORTE para RESERVACIONES.</p>
+          <a
+            className="out-of-stock-aviso-button"
+            href={avisoDisponibilidadUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Saber cuándo estará disponible nuevamente
+          </a>
         </div>
       ) : (
         <>
@@ -451,45 +469,60 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
       {game.editions.PlayStation && (
         <div className="playstation-console-buttons" ref={playStationConsoleRef}>
           <h3 className="section-title">Selecciona tu Consola PlayStation</h3>
-          {game && ['PS3', 'PS4', 'PS5'].filter(consoleType => game.editions[consoleType]).map((consoleType) => (
-            <button
-              key={consoleType}
-              className={`platform-button ${selectedPlayStationConsole === consoleType ? 'active' : ''} ${isSubConsoleSelected ? 'sub-console-active' : ''}`}
-              onClick={() => handlePlayStationConsoleSelect(consoleType)}
-            >
-              <span>{consoleType}</span>
-            </button>
-          ))}
+          {game && ['PS3', 'PS4', 'PS5'].filter(consoleType => game.editions[consoleType]).map((consoleType) => {
+            const consolaAgotada = bloqueAgotado(game.licensePrices[consoleType]);
+            return (
+              <button
+                key={consoleType}
+                className={`platform-button ${selectedPlayStationConsole === consoleType ? 'active' : ''} ${isSubConsoleSelected ? 'sub-console-active' : ''} ${consolaAgotada ? 'agotado' : ''}`}
+                onClick={() => handlePlayStationConsoleSelect(consoleType)}
+                disabled={consolaAgotada}
+              >
+                <span>{consoleType}</span>
+                {consolaAgotada && <small className="console-stock-tag">AGOTADO</small>}
+              </button>
+            );
+          })}
         </div>
       )}
 
       {selectedPlatform === 'Xbox' && (
         <div className="xbox-console-buttons" ref={xboxConsoleRef}>
           <h3 className="section-title">Selecciona tu Consola Xbox</h3>
-          {game && ['Xbox 360', 'xbox One', 'xbox Series X'].filter(consoleType => game.editions[consoleType]).map((consoleType) => (
-            <button
-              key={consoleType}
-              className={`platform-button ${selectedXboxConsole === consoleType ? 'active' : ''} ${isSubConsoleSelected ? 'sub-console-active' : ''}`}
-              onClick={() => handleXboxConsoleSelect(consoleType)}
-            >
-              <span>{consoleType.replace('Xbox ', '')}</span>
-            </button>
-          ))}
+          {game && ['Xbox 360', 'xbox One', 'xbox Series X'].filter(consoleType => game.editions[consoleType]).map((consoleType) => {
+            const consolaAgotada = bloqueAgotado(game.licensePrices[consoleType]);
+            return (
+              <button
+                key={consoleType}
+                className={`platform-button ${selectedXboxConsole === consoleType ? 'active' : ''} ${isSubConsoleSelected ? 'sub-console-active' : ''} ${consolaAgotada ? 'agotado' : ''}`}
+                onClick={() => handleXboxConsoleSelect(consoleType)}
+                disabled={consolaAgotada}
+              >
+                <span>{consoleType.replace('Xbox ', '')}</span>
+                {consolaAgotada && <small className="console-stock-tag">AGOTADO</small>}
+              </button>
+            );
+          })}
         </div>
       )}
 
       {selectedPlatform === 'PC' && (
         <div className="pc-launcher-buttons" ref={pcLauncherRef}>
           <h3 className="section-title">Selecciona tu Launcher de PC</h3>
-          {game && ['Steam', 'Origin', 'Epic Games'].filter(launcher => game.editions.PC && game.editions.PC[launcher]).map((launcher) => (
-            <button
-              key={launcher}
-              className={`platform-button ${selectedPcLauncher === launcher ? 'active' : ''} ${isSubConsoleSelected ? 'sub-console-active' : ''}`}
-              onClick={() => handlePcLauncherSelect(launcher)}
-            >
-              <span>{launcher}</span>
-            </button>
-          ))}
+          {game && ['Steam', 'Origin', 'Epic Games'].filter(launcher => game.editions.PC && game.editions.PC[launcher]).map((launcher) => {
+            const launcherAgotado = bloqueAgotado(game.licensePrices.PC && game.licensePrices.PC[launcher]);
+            return (
+              <button
+                key={launcher}
+                className={`platform-button ${selectedPcLauncher === launcher ? 'active' : ''} ${isSubConsoleSelected ? 'sub-console-active' : ''} ${launcherAgotado ? 'agotado' : ''}`}
+                onClick={() => handlePcLauncherSelect(launcher)}
+                disabled={launcherAgotado}
+              >
+                <span>{launcher}</span>
+                {launcherAgotado && <small className="console-stock-tag">AGOTADO</small>}
+              </button>
+            );
+          })}
         </div>
       )}
 
@@ -504,22 +537,28 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
               if (!licenseDetail) return null; // Handle cases where licenseDetail might be undefined
 
               const prices = calculatePrice(licenseDetail.price, licenseDetail.discount);
+              const licenseAgotada = detalleAgotado(licenseDetail) || prices.discounted <= 0;
               return (
                 <button 
                   key={license}
-                  className={`license-button ${selectedLicense === license ? 'active' : ''}`}
+                  className={`license-button ${selectedLicense === license ? 'active' : ''} ${licenseAgotada ? 'agotado' : ''}`}
                   onClick={() => handleLicenseSelect(license)}
+                  disabled={licenseAgotada}
                 >
                   <div className="license-text">{license}</div>
-                  <span className="price-text">
-                    {prices.hasDiscount && 
-                      <span style={{ textDecoration: 'line-through', marginRight: '10px', fontWeight: 'medium', color: '#888' }}>
-                        {selectedCurrency.symbol}{(prices.original * selectedCurrency.factor).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
-                      </span>
-                    }
-                    {selectedCurrency.symbol}{(prices.discounted * selectedCurrency.factor).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
-                  </span>
-                  {selectedLicense === license && (
+                  {licenseAgotada ? (
+                    <span className="price-text license-agotado-text">AGOTADO</span>
+                  ) : (
+                    <span className="price-text">
+                      {prices.hasDiscount && 
+                        <span style={{ textDecoration: 'line-through', marginRight: '10px', fontWeight: 'medium', color: '#888' }}>
+                          {selectedCurrency.symbol}{(prices.original * selectedCurrency.factor).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                        </span>
+                      }
+                      {selectedCurrency.symbol}{(prices.discounted * selectedCurrency.factor).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                    </span>
+                  )}
+                  {selectedLicense === license && !licenseAgotada && (
                     <p 
                       className="license-description-in-button"
                       dangerouslySetInnerHTML={{ __html: licenseDetail.description }}
@@ -552,22 +591,28 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
           <div className="license-buttons">
             {Object.entries(editionPrices || {}).map(([edition, details]) => {
               const prices = calculatePrice(details.price, details.discount);
+              const editionAgotada = detalleAgotado(details) || prices.discounted <= 0;
               return (
                 <button 
                   key={edition}
-                  className={`license-button ${selectedEdition === edition ? 'active' : ''}`}
+                  className={`license-button ${selectedEdition === edition ? 'active' : ''} ${editionAgotada ? 'agotado' : ''}`}
                   onClick={() => handleEditionChange({ target: { value: edition } })}
+                  disabled={editionAgotada}
                 >
                   <div className="edition-text">{edition}</div>
-                  <span className="price-text">
-                    {prices.hasDiscount && 
-                      <span style={{ textDecoration: 'line-through', marginRight: '10px', fontWeight: 'medium', color: '#888' }}>
-                        {selectedCurrency.symbol}{(prices.original * selectedCurrency.factor).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
-                      </span>
-                    }
-                    {selectedCurrency.symbol}{(prices.discounted * selectedCurrency.factor).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
-                  </span>
-                  {selectedEdition === edition && (
+                  {editionAgotada ? (
+                    <span className="price-text license-agotado-text">AGOTADO</span>
+                  ) : (
+                    <span className="price-text">
+                      {prices.hasDiscount && 
+                        <span style={{ textDecoration: 'line-through', marginRight: '10px', fontWeight: 'medium', color: '#888' }}>
+                          {selectedCurrency.symbol}{(prices.original * selectedCurrency.factor).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                        </span>
+                      }
+                      {selectedCurrency.symbol}{(prices.discounted * selectedCurrency.factor).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                    </span>
+                  )}
+                  {selectedEdition === edition && !editionAgotada && (
                     <p className="edition-description-in-button">{details.description}</p>
                   )}
                 </button>
@@ -732,7 +777,7 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
       {/* Modal Alert: producto añadido al carrito */}
       {showCartAlert && (
         <ModalAlert
-          message="✅ ¡Añadido al carrito! Puedes ver tu carrito en el ícono de la parte superior."
+          message="Añadido al carrito"
           onClose={() => setShowCartAlert(false)}
         />
       )}

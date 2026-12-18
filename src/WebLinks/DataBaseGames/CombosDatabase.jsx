@@ -1,4 +1,5 @@
 import { games } from './GameDatabase';
+import { todasPreciosEnCero } from '../../utils/stock';
 
 // ============================================================
 //  COMBOS / PACKS
@@ -20,6 +21,8 @@ const construirCombo = (combo) => {
 
   return {
     ...combo,
+    // Si todas las licencias/ediciones están en $0, el combo queda agotado
+    stock: combo.stock === 'no' || todasPreciosEnCero(combo) ? 'no' : combo.stock,
     comboObjects: juegosIncluidos,
     comboImages: juegosIncluidos.map((game) => game.image),
     image: juegosIncluidos.length > 0 ? juegosIncluidos[0].image : '',
@@ -136,6 +139,62 @@ const combosBase = [
       PS5: {
         Principal: { price: 0, description: descripcionLicenciaPrincipal, discount: 'no' },
         Secundaria: { price: 0, description: descripcionLicenciaSecundaria, discount: 'no' },
+      },
+    },
+    fotos: [],
+    portadaUrl: '',
+  },
+  {
+    id: 907,
+    type: 'combo',
+    title: 'Dragon Ball Xenoverse 2, Ghost Recon Wildlands, Battlefield 4 y FIFA 17',
+    comboGames: [
+      'Dragon Ball Xenoverse 2',
+      "Tom Clancy's Ghost Recon Wildlands",
+      'Battlefield 4',
+      'FIFA 17',
+    ],
+    Lenguaje: 'Español',
+    platforms: 'PS4, PS5',
+    price: '$0',
+    stock: 'si',
+    nuevo: 'no',
+    Oculto: 'no',
+    PlystationPlus: 'no',
+    discount: '',
+    discountDate: '',
+    ListadaDlcPs3: '',
+    ListadaDlcPs4: '',
+    ListadaDlcPs5: '',
+    JuegosdeRegaloPs4: '',
+    JuegosdeRegaloPs5: '',
+    genre: 'Acción, Deportes, Mundo abierto',
+    pegiRating: 'PEGI 18',
+    developer: 'Varios',
+    publisher: 'Varios',
+    descripcionContenido:
+      'Cuatro juegos en un solo combo: pelea en Dragon Ball Xenoverse 2, explora Bolivia en Tom Clancy\'s Ghost Recon Wildlands, vive la guerra moderna en Battlefield 4 y disfruta del fútbol en FIFA 17. Acción, mundo abierto y deportes para PS4 y PS5.',
+    releaseDate: '18 de diciembre de 2026',
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: 'si',
+      PlayStation: {},
+      PS4: { Ocultar: 'si' },
+      PS5: { Ocultar: 'si' },
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {},
+      PS4: {
+        Principal: { price: 5, description: descripcionLicenciaPrincipal, discount: 'no' },
+        Secundaria: { price: 3, description: descripcionLicenciaSecundaria, discount: 'no' },
+      },
+      PS5: {
+        Principal: { price: 5, description: descripcionLicenciaPrincipal, discount: 'no' },
+        Secundaria: { price: 3, description: descripcionLicenciaSecundaria, discount: 'no' },
       },
     },
     fotos: [],
