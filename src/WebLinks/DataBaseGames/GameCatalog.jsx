@@ -16,8 +16,13 @@ const GameCatalog = ({ games }) => {
 
   // Calcular los juegos a mostrar cuando cambia la página o la lista de juegos
   useEffect(() => {
-    // Sort games by releaseDate in descending order (most recent first)
+    // Sort games: available first, sold out at the end; within each group
+    // sort by releaseDate in descending order (most recent first)
     const sortedGames = [...games].sort((a, b) => {
+      const agotadoA = a.stock === 'no' ? 1 : 0;
+      const agotadoB = b.stock === 'no' ? 1 : 0;
+      if (agotadoA !== agotadoB) return agotadoA - agotadoB;
+
       const parseDate = (dateString) => {
         const parts = dateString.replace(' de ', ' ').replace(' de ', ' ').split(' ');
         const monthNames = {

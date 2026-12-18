@@ -63,8 +63,8 @@ const ResultSearch = () => {
     setFilters(newFilters);
   };
 
-  // Juegos + combos disponibles en el catálogo
-  const allProducts = [...games, ...combos];
+  // Juegos + combos disponibles en el catálogo (excluye los ocultos)
+  const allProducts = [...games, ...combos].filter(producto => producto.Oculto !== 'si');
 
   // Filtrar los juegos basados en el término de búsqueda y los filtros aplicados
   const filteredGames = allProducts.filter(game => {

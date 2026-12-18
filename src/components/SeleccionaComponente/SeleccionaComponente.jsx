@@ -258,7 +258,11 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
   const candidatosRegalo8 = React.useMemo(() => {
     if (!esRegalo8) return [];
     return [...games, ...combos].filter(
-      (p) => p.price === '$8' && p.stock === 'si' && p.id !== game.id
+      (p) =>
+        p.Oculto !== 'si' &&
+        p.price === '$8' &&
+        p.stock === 'si' &&
+        p.id !== game.id
     );
   }, [esRegalo8, game]);
 

@@ -188,6 +188,7 @@ const VerDetallesComponente = () => {
                     PlystationPlus={juego.PlystationPlus}
                     stock={juego.stock}
                     language={juego.Lenguaje}
+                    enCombo
                   />
                 ))}
               </div>

@@ -15,7 +15,7 @@ const FeaturedGames = () => {
   const [touchEndX, setTouchEndX] = useState(0); // Estado para almacenar la posición final del toque
 
   const featuredGameIds = [1, 2, 3, 4, 5, 6, 7]; // Example IDs for featured games
-  const featuredGamesData = games.filter(game => featuredGameIds.includes(game.id));
+  const featuredGamesData = games.filter(game => featuredGameIds.includes(game.id) && game.Oculto !== 'si');
 
   // Función para detectar si el dispositivo es móvil
   const checkIfMobile = () => {

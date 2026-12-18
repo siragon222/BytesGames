@@ -10,7 +10,7 @@ const Footer = () => {
         <div className="legal-links">
           <a href="/terminos-y-condiciones">Términos y Condiciones</a>
         </div>
-        <p>© 2025 Bytesgames.</p>
+        <p>© 2027 Bytesgames.</p>
       </div>
     </footer>
   );

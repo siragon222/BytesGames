@@ -26,9 +26,9 @@ const construirCombo = (combo) => {
     comboObjects: juegosIncluidos,
     comboImages: juegosIncluidos.map((game) => game.image),
     image: juegosIncluidos.length > 0 ? juegosIncluidos[0].image : '',
-    // Los combos marcados como regalo no llevan badge: se distinguen
-    // por el lazo y la etiqueta "lléva uno de regalo" de la card
-    badge: combo.regalo === 'si' ? '' : `COMBO ${juegosIncluidos.length} EN 1`,
+    // Todos los combos muestran su etiqueta "COMBO N EN 1". Los combos
+    // marcados como regalo además llevan el lazo y la etiqueta de regalo.
+    badge: `COMBO ${juegosIncluidos.length} EN 1`,
   };
 };
 
@@ -195,6 +195,106 @@ const combosBase = [
       PS5: {
         Principal: { price: 5, description: descripcionLicenciaPrincipal, discount: 'no' },
         Secundaria: { price: 3, description: descripcionLicenciaSecundaria, discount: 'no' },
+      },
+    },
+    fotos: [],
+    portadaUrl: '',
+  },
+  {
+    id: 908,
+    type: 'combo',
+    title: 'Far Cry 5 + Far Cry New Dawn',
+    comboGames: ['Far Cry 5', 'Far Cry New Dawn'],
+    Lenguaje: 'Español',
+    platforms: 'PS4, PS5',
+    price: '$8',
+    stock: 'si',
+    nuevo: 'no',
+    Oculto: 'no',
+    regalo: 'si',
+    PlystationPlus: 'si',
+    discount: '',
+    discountDate: '',
+    ListadaDlcPs3: '',
+    ListadaDlcPs4: '',
+    ListadaDlcPs5: '',
+    JuegosdeRegaloPs4: '',
+    JuegosdeRegaloPs5: '',
+    genre: 'Acción, Shooter, Mundo abierto',
+    pegiRating: 'PEGI 18',
+    developer: 'Ubisoft Montreal',
+    publisher: 'Ubisoft',
+    descripcionContenido:
+      'Dos entregas de Far Cry en un solo combo: vive la resistencia contra el culto de Joseph Seed en Hope County, Montana, con Far Cry 5, y regresa 17 años después del apocalipsis para enfrentar a los Highwaymen en Far Cry New Dawn. Acción en primera persona, mundo abierto, cooperativo en línea y combate salvaje para PS4 y PS5.',
+    releaseDate: '18 de diciembre de 2026',
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: 'si',
+      PlayStation: {},
+      PS4: { Ocultar: 'si' },
+      PS5: { Ocultar: 'si' },
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {},
+      PS4: {
+        Principal: { price: 8, description: descripcionLicenciaPrincipal, discount: 'no' },
+      },
+      PS5: {
+        Principal: { price: 8, description: descripcionLicenciaPrincipal, discount: 'no' },
+      },
+    },
+    fotos: [],
+    portadaUrl: '',
+  },
+  {
+    id: 909,
+    type: 'combo',
+    title: 'Unravel 1 + Unravel 2',
+    comboGames: ['Unravel', 'Unravel Two'],
+    Lenguaje: 'Español',
+    platforms: 'PS4, PS5',
+    price: '$8',
+    stock: 'si',
+    nuevo: 'no',
+    Oculto: 'no',
+    regalo: 'si',
+    PlystationPlus: 'no',
+    discount: '',
+    discountDate: '',
+    ListadaDlcPs3: '',
+    ListadaDlcPs4: '',
+    ListadaDlcPs5: '',
+    JuegosdeRegaloPs4: '',
+    JuegosdeRegaloPs5: '',
+    genre: 'Puzzle, Plataformas, Aventura',
+    pegiRating: 'PEGI 3',
+    developer: 'Coldwood Interactive',
+    publisher: 'Electronic Arts',
+    descripcionContenido:
+      'Los dos juegos de Unravel en un solo combo: acompaña a Yarny, la pequeña criatura hecha de hilo rojo, por los paisajes escandinavos en Unravel, y juega con dos criaturas de hilo a la vez en Unravel Two. Plataformas, puzles y aventura con corazón para PS4 y PS5.',
+    releaseDate: '18 de diciembre de 2026',
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: 'si',
+      PlayStation: {},
+      PS4: { Ocultar: 'si' },
+      PS5: { Ocultar: 'si' },
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {},
+      PS4: {
+        Principal: { price: 8, description: descripcionLicenciaPrincipal, discount: 'no' },
+      },
+      PS5: {
+        Principal: { price: 8, description: descripcionLicenciaPrincipal, discount: 'no' },
       },
     },
     fotos: [],

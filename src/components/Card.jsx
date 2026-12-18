@@ -23,7 +23,7 @@ const platformIcons = {
   'Xbox': XBOX,
 };
 
-const Card = ({ id, image, images, title, platforms, discount, nuevo, badge, PlystationPlus, stock, onButtonClick, language, regalo }) => {
+const Card = ({ id, image, images, title, platforms, discount, nuevo, badge, PlystationPlus, stock, onButtonClick, language, regalo, enCombo = false }) => {
   const [isHovered, setIsHovered] = useState(false);
   const navigate = useNavigate(); // Hook para la navegación
   const { setSelectedGame } = useContext(GameContext); // Obtener setSelectedGame del contexto
@@ -87,7 +87,7 @@ const Card = ({ id, image, images, title, platforms, discount, nuevo, badge, Ply
               <img src={PlaystationPlusLogo} alt="Playstation Plus" className="plus-logo" />
             </div>
           )}
-          {stock === 'no' && (
+          {stock === 'no' && !enCombo && (
             <div className="middle-square-overlay">AGOTADO</div>
           )}
         </div>

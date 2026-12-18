@@ -53,7 +53,7 @@ const ComprasUnoLlevasDos = () => {
         <div className="compras-texto">
           <span className="compras-eyebrow">REGALOS EXCLUSIVOS · SOLO EN LA WEB</span>
           <h2>
-            REGALOS QUE NO VAS A QUERER <em>REGALAR</em>
+            ELIGE TU JUEGO Y LLÉVATE UN <em>REGALO</em>
           </h2>
           <p className="compras-descripcion">
             Elige un juego, añádelo al carrito y{' '}

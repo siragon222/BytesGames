@@ -24,6 +24,7 @@ const SliderRecomendados = ({ selectedGame }) => {
 
     const similarGames = games.filter(game => {
       if (game.id === selectedGame.id) return false; // Exclude the selected game itself
+      if (game.Oculto === 'si') return false; // Exclude hidden products
       if (!game.genre) return false;
 
       const gameGenres = game.genre.split(', ').map(g => g.trim().toLowerCase());
