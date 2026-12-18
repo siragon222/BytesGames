@@ -633,17 +633,6 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
                   canjear entre sí.
                 </p>
               </div>
-              <button
-                type="button"
-                className="gift8-close-button"
-                aria-label="Cerrar selector de regalo"
-                onClick={() => {
-                  setShowGiftPicker(false);
-                  setGiftElegido(null);
-                }}
-              >
-                ×
-              </button>
             </div>
 
             <div className="gift8-picker-list">
@@ -655,7 +644,7 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
                   onClick={() => setGiftElegido(candidato)}
                   aria-pressed={Boolean(giftElegido && giftElegido.id === candidato.id)}
                 >
-                  <img src={candidato.image} alt={candidato.title} className="gift8-option-image" />
+                  <img src={candidato.image} alt="" className="gift8-option-image" />
                   <span className="gift8-option-title">{candidato.title}</span>
                   <span className="gift8-option-check" aria-hidden="true">
                     {giftElegido && giftElegido.id === candidato.id ? '✓' : ''}
