@@ -80,7 +80,9 @@ const Card = ({ id, image, images, title, platforms, price, discount, nuevo, bad
           {regalo === 'si' && (
             <>
               <img src={LazoRegalo} alt="" className="card-gift-ribbon" aria-hidden="true" />
-              <div className="card-gift-label">lléva uno de regalo</div>
+              <div className="card-gift-label">
+                {isCombo ? 'Incluye juego de regalo' : 'lléva uno de regalo'}
+              </div>
             </>
           )}
           {PlystationPlus === 'si' && (
