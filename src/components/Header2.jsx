@@ -59,6 +59,11 @@ const Header2 = () => {
               <li>
                 <Link to="/ResultSearch" onClick={closeMenu}>Juegos</Link>
               </li>
+              <li>
+                <Link to="/playstation-plus" onClick={closeMenu} className="nav-plus-link">
+                  PS PLUS
+                </Link>
+              </li>
               <li><Link to="/preguntasfrecuentes" onClick={closeMenu}>Ayuda</Link></li>
               <li>
                 <a
@@ -71,7 +76,7 @@ const Header2 = () => {
                     if (!WEB_STREAMING_URL) e.preventDefault();
                   }}
                 >
-                  WEB DE STREAMING
+                  STREAMING
                 </a>
               </li>
             </ul>
@@ -101,6 +106,11 @@ const Header2 = () => {
               <li>
                 <Link to="/ResultSearch" onClick={closeMenu}>Juegos</Link>
               </li>
+              <li>
+                <Link to="/playstation-plus" onClick={closeMenu} className="nav-plus-link">
+                  PS PLUS
+                </Link>
+              </li>
               <li><Link to="/preguntasfrecuentes" onClick={closeMenu}>Ayuda</Link></li>
               <li>
                 <a
@@ -113,7 +123,7 @@ const Header2 = () => {
                     if (!WEB_STREAMING_URL) e.preventDefault();
                   }}
                 >
-                  WEB DE STREAMING
+                  STREAMING
                 </a>
               </li>
             </ul>

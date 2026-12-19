@@ -660,6 +660,121 @@
   padding-top: 8px;
 }
 
+/* ---------- Datos de pago (paso 3) ---------- */
+.checkout-pago-info {
+  background: #0d0d0d;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 18px;
+  text-align: left;
+  margin-bottom: 22px;
+}
+
+.checkout-pago-info h3 {
+  color: #fff;
+  margin: 0 0 6px;
+  text-align: center;
+}
+
+.checkout-pago-intro {
+  color: #aaa;
+  font-size: 0.85em;
+  line-height: 1.5;
+  margin: 0 0 16px;
+  text-align: center;
+}
+
+.checkout-pago-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.checkout-pago-grid.unico {
+  grid-template-columns: 1fr;
+}
+
+.checkout-pago-card {
+  background: #141414;
+  border: 1px solid #2f2f2f;
+  border-radius: 10px;
+  padding: 14px 16px;
+  min-width: 0;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.checkout-pago-card.seleccionado {
+  border-color: #e50914;
+  box-shadow: 0 0 0 1px rgba(229, 9, 20, 0.35);
+}
+
+.checkout-pago-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.checkout-pago-card-header h4 {
+  margin: 0;
+  color: #fff;
+  font-size: 0.98em;
+}
+
+.checkout-pago-etiqueta {
+  background: #e50914;
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.checkout-pago-bloque + .checkout-pago-bloque {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #2f2f2f;
+}
+
+.checkout-pago-bloque h5 {
+  margin: 0 0 6px;
+  color: #ffd75e;
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.checkout-pago-bloque dl {
+  margin: 0;
+}
+
+.checkout-pago-fila {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px 0;
+}
+
+.checkout-pago-fila dt {
+  color: #888;
+  font-size: 0.72em;
+}
+
+.checkout-pago-fila dd {
+  margin: 0;
+  color: #eee;
+  font-size: 0.88em;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 .checkout-boton-whatsapp {
   width: 100%;
   max-width: 420px;
@@ -698,6 +813,10 @@
 
   .checkout-seccion {
     padding: 16px;
+  }
+
+  .checkout-pago-grid {
+    grid-template-columns: 1fr;
   }
 
   .carrito-item {

@@ -23,9 +23,9 @@ const construirCombo = (combo) => {
     comboObjects: juegosIncluidos,
     comboImages: juegosIncluidos.map((game) => game.image),
     image: juegosIncluidos.length > 0 ? juegosIncluidos[0].image : '',
-    // Todos los combos muestran su etiqueta "COMBO N EN 1". Los combos
+    // Todos los combos muestran la etiqueta "COMBO". Los combos
     // marcados como regalo además llevan el lazo y la etiqueta de regalo.
-    badge: `COMBO ${juegosIncluidos.length} EN 1`,
+    badge: 'COMBO',
   };
 };
 
@@ -144,7 +144,7 @@ const combosBase = [
   {
     id: 907,
     type: 'combo',
-    title: 'Dragon Ball Xenoverse 2, Ghost Recon Wildlands, Battlefield 4 y FIFA 17',
+    title: 'Dragon Ball Xenoverse 2+ Ghost Recon Wildlands+ Battlefield 4+ FIFA 17',
     comboGames: [
       'Dragon Ball Xenoverse 2',
       "Tom Clancy's Ghost Recon Wildlands",
@@ -170,7 +170,7 @@ const combosBase = [
     developer: 'Varios',
     publisher: 'Varios',
     descripcionContenido:
-      'Cuatro juegos en un solo combo: pelea en Dragon Ball Xenoverse 2, explora Bolivia en Tom Clancy\'s Ghost Recon Wildlands, vive la guerra moderna en Battlefield 4 y disfruta del fútbol en FIFA 17. Acción, mundo abierto y deportes para PS4 y PS5.',
+      'Cuatro juegos en un solo combo: pelea en Dragon Ball Xenoverse 2, explora Bolivia en Tom Clancy\'s Ghost Recon Wildlands, vive la guerra moderna en Battlefield 4 y disfruta del fútbol en FIFA 17. Acción, mundo abierto y deportes para tu consola.',
     releaseDate: '18 de diciembre de 2026',
     languages: [
       { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
@@ -222,7 +222,7 @@ const combosBase = [
     developer: 'Ubisoft Montreal',
     publisher: 'Ubisoft',
     descripcionContenido:
-      'Dos entregas de Far Cry en un solo combo: vive la resistencia contra el culto de Joseph Seed en Hope County, Montana, con Far Cry 5, y regresa 17 años después del apocalipsis para enfrentar a los Highwaymen en Far Cry New Dawn. Acción en primera persona, mundo abierto, cooperativo en línea y combate salvaje para PS4 y PS5.',
+      'Dos entregas de Far Cry en un solo combo: vive la resistencia contra el culto de Joseph Seed en Hope County, Montana, con Far Cry 5, y regresa 17 años después del apocalipsis para enfrentar a los Highwaymen en Far Cry New Dawn. Acción en primera persona, mundo abierto, cooperativo en línea y combate salvaje para tu consola.',
     releaseDate: '18 de diciembre de 2026',
     languages: [
       { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
@@ -272,7 +272,7 @@ const combosBase = [
     developer: 'Coldwood Interactive',
     publisher: 'Electronic Arts',
     descripcionContenido:
-      'Los dos juegos de Unravel en un solo combo: acompaña a Yarny, la pequeña criatura hecha de hilo rojo, por los paisajes escandinavos en Unravel, y juega con dos criaturas de hilo a la vez en Unravel Two. Plataformas, puzles y aventura con corazón para PS4 y PS5.',
+      'Los dos juegos de Unravel en un solo combo: acompaña a Yarny, la pequeña criatura hecha de hilo rojo, por los paisajes escandinavos en Unravel, y juega con dos criaturas de hilo a la vez en Unravel Two. Plataformas, puzles y aventura con corazón para tu consola.',
     releaseDate: '18 de diciembre de 2026',
     languages: [
       { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },

@@ -58,18 +58,17 @@ const ComprasUnoLlevasDos = () => {
           <p className="compras-descripcion">
             Elige un juego, añádelo al carrito y{' '}
             <strong>escoge tú mismo tu regalo</strong> entre los disponibles:
-            sagas completas y mundos abiertos con <strong>todo su DLC</strong>{' '}
-            para PS4 y PS5.
+            sagas completas y mundos abiertos para tu consola.
           </p>
           <ul className="compras-lista">
             <li>
               <span aria-hidden="true">✓</span> Tú eliges cada regalo
             </li>
             <li>
-              <span aria-hidden="true">✓</span> 100% originales con todo su DLC
+              <span aria-hidden="true">✓</span> 100% originales
             </li>
             <li>
-              <span aria-hidden="true">✓</span> Licencia Principal PS4 y PS5
+              <span aria-hidden="true">✓</span> Licencia para tu consola
             </li>
           </ul>
           <button type="button" className="compras-boton" onClick={verRegalos}>

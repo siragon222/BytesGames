@@ -1551,24 +1551,24 @@ export const games = [
       PlayStation: {},
       PS4: {
         Principal: {
-          price: 0,
+          price: 11,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 0,
+          price: 5,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
       },
       PS5: {
         Principal: {
-          price: 0,
+          price: 10,
           description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         },
         Secundaria: {
-          price: 0,
+          price: 5,
           description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
           discount: "no"
         }
@@ -4706,7 +4706,7 @@ export const games = [
     trailer: "https://www.youtube.com/results?search_query=Sniper%20Elite%203%20trailer",
     trailerId: "nsHcLZGQ81s",
     Lenguaje: "Español",
-    platforms: "PS4, PS5",
+    platforms: "PS3, PS4, PS5",
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -4728,11 +4728,19 @@ export const games = [
     editions: {
       Ocultar: "si",
       PlayStation: {},
+      PS3: {Ocultar: "si"},
       PS4: {Ocultar: "si"},
       PS5: {Ocultar: "si"}
     },
     licensePrices: {
       PlayStation: {},
+      PS3: {
+        Principal: {
+          price: 0,
+          description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
+          discount: "no"
+        }
+      },
       PS4: {
         Principal: {
           price: 6,
@@ -6621,9 +6629,9 @@ export const games = [
   },
   {
     id: 102,
-    image: img("GTA V - Online (PS5) cover"),
-    title: "GTA V - Online (PS5)",
-    trailer: "https://www.youtube.com/results?search_query=GTA%20V%20-%20Online%20(PS5)%20trailer",
+    image: img("Grand Theft Auto V cover"),
+    title: "GTA V - Online",
+    trailer: "https://www.youtube.com/results?search_query=GTA%20V%20-%20Online%20trailer",
     trailerId: "P20ASB1MdnI",
     Lenguaje: "Español",
     platforms: "PS5",
@@ -6663,13 +6671,13 @@ export const games = [
       },
     },
     fotos: [
-      img("GTA V - Online (PS5) 1"),
-      img("GTA V - Online (PS5) 2"),
-      img("GTA V - Online (PS5) 3"),
-      img("GTA V - Online (PS5) 4"),
-      img("GTA V - Online (PS5) 5"),
+      img("Grand Theft Auto V 1"),
+      img("Grand Theft Auto V 2"),
+      img("Grand Theft Auto V 3"),
+      img("Grand Theft Auto V 4"),
+      img("Grand Theft Auto V 5"),
     ],
-    portadaUrl: img("GTA V - Online (PS5) Portada"),
+    portadaUrl: img("Grand Theft Auto V Portada"),
   },
   {
     id: 103,
@@ -7840,6 +7848,114 @@ export const games = [
       img("Tom Clancy's Ghost Recon Breakpoint 5"),
     ],
     portadaUrl: img("Tom Clancy's Ghost Recon Breakpoint Portada"),
+  },
+  {
+    id: 124,
+    image: img("Cyberpunk 2077 cover"),
+    title: "Cyberpunk 2077",
+    trailer: "https://www.youtube.com/results?search_query=Cyberpunk%202077%20trailer",
+    trailerId: "8X2kIfS6fb8",
+    Lenguaje: "Español",
+    platforms: "PS4, PS5",
+    price: "$0",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acción, RPG, Mundo abierto",
+    pegiRating: "PEGI 18",
+    developer: "CD Projekt Red",
+    publisher: "CD Projekt",
+    descripcionContenido: "Cyberpunk 2077 te sumerge en Night City, una megalópolis obsesionada con el poder, el glamour y la modificación corporal. Encarna a V, un mercenario en busca de un implante único que le permita alcanzar la inmortalidad, y decide cómo forjar tu leyenda entre facciones, implantes y decisiones que cambian la historia.",
+    releaseDate: "10 de diciembre de 2020",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS4: {Ocultar: "si"},
+      PS5: {Ocultar: "si"}
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS4: {
+        Principal: { price: 13, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 7, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+      PS5: {
+        Principal: { price: 12, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 7, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+    },
+    fotos: [
+      img("Cyberpunk 2077 1"),
+      img("Cyberpunk 2077 2"),
+      img("Cyberpunk 2077 3"),
+      img("Cyberpunk 2077 4"),
+      img("Cyberpunk 2077 5"),
+    ],
+    portadaUrl: img("Cyberpunk 2077 Portada"),
+  },
+  {
+    id: 125,
+    image: img("Astro Bot 2026 cover"),
+    title: "Astro Bot 2026",
+    trailer: "https://www.youtube.com/results?search_query=Astro%20Bot%202026%20trailer",
+    trailerId: "wHMNQzLG_Jg",
+    Lenguaje: "Español",
+    platforms: "PS5",
+    price: "$0",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Plataformas, Aventura",
+    pegiRating: "PEGI 7",
+    developer: "Team Asobi",
+    publisher: "Sony Interactive Entertainment",
+    descripcionContenido: "Astro Bot 2026 lleva al pequeño robot a una nueva aventura de plataformas llena de creatividad, niveles sorprendentes y homenajes a la historia de PlayStation. Acompaña a Astro en un viaje lleno de acción, secretos y diversión para toda la familia.",
+    releaseDate: "2026",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS5: {Ocultar: "si"}
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {},
+      PS5: {
+        Principal: { price: 45, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 20, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+    },
+    fotos: [
+      img("Astro Bot 2026 1"),
+      img("Astro Bot 2026 2"),
+      img("Astro Bot 2026 3"),
+      img("Astro Bot 2026 4"),
+      img("Astro Bot 2026 5"),
+    ],
+    portadaUrl: img("Astro Bot 2026 Portada"),
   },
 
 ];

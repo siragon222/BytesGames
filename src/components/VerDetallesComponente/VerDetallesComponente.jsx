@@ -8,6 +8,7 @@ import { GameContext } from '../../context/GameContext';
 import { games } from '../../WebLinks/DataBaseGames/GameDatabase';
 import { combos } from '../../WebLinks/DataBaseGames/CombosDatabase';
 import { dlcGames } from '../../WebLinks/DataBaseGames/DLCdatabase';
+import { productoAgotado } from '../../utils/stock';
 import Card from '../Card';
 import DLC_Card from '../DLC_Card/DLC_Card';
 import Regalos_Card from '../Regalos_Card/Regalos_Card';
@@ -164,9 +165,18 @@ const VerDetallesComponente = () => {
               className="portada-imagen combo-portada-img"
             />
           ))}
+          {productoAgotado(selectedGame) && (
+            <div className="portada-agotado-overlay">
+              <span>AGOTADO</span>
+            </div>
+          )}
         </div>
       ) : (
-        <PortadaComponente key={gameKey} imagenUrl={currentPortadaUrl} />
+        <PortadaComponente
+          key={gameKey}
+          imagenUrl={currentPortadaUrl}
+          agotado={productoAgotado(selectedGame)}
+        />
       )}
       <div className="contenedor-sobrepuesto">
         <div className="contenedor-izquierda">

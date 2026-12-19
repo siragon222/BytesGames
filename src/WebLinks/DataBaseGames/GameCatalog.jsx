@@ -24,14 +24,21 @@ const GameCatalog = ({ games }) => {
       if (agotadoA !== agotadoB) return agotadoA - agotadoB;
 
       const parseDate = (dateString) => {
-        const parts = dateString.replace(' de ', ' ').replace(' de ', ' ').split(' ');
+        if (!dateString) return new Date(0);
+        const text = String(dateString).replace(' de ', ' ').replace(' de ', ' ');
+        const parts = text.split(' ');
+        if (parts.length === 1) {
+          const soloAnio = parseInt(parts[0], 10);
+          return Number.isNaN(soloAnio) ? new Date(0) : new Date(soloAnio, 0, 1);
+        }
         const monthNames = {
           enero: 0, febrero: 1, marzo: 2, abril: 3, mayo: 4, junio: 5,
           julio: 6, agosto: 7, septiembre: 8, octubre: 9, noviembre: 10, diciembre: 11
         };
         const day = parseInt(parts[0], 10);
-        const month = monthNames[parts[1].toLowerCase()];
+        const month = monthNames[parts[1]?.toLowerCase()];
         const year = parseInt(parts[2], 10);
+        if (Number.isNaN(day) || month === undefined || Number.isNaN(year)) return new Date(0);
         return new Date(year, month, day);
       };
       return parseDate(b.releaseDate) - parseDate(a.releaseDate);

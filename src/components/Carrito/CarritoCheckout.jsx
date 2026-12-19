@@ -24,7 +24,57 @@ const METODOS_PAGO = [
   { id: 'zelle', label: 'Zelle' },
   { id: 'zinli', label: 'Zinli' },
   { id: 'binance', label: 'Binance ID' },
-  { id: 'pagomovil', label: 'Pago Móvil Venezuela' },
+  { id: 'pagomovil', label: 'Transferencia Venezuela / Pago Móvil' },
+  { id: 'bancolombia', label: 'Bancolombia / Llave Bre-b' },
+];
+
+// Datos de las cuentas para realizar el pago (se muestran en el paso 3)
+const CUENTAS_PAGO = [
+  {
+    id: 'pagomovil',
+    titulo: 'Transferencia Venezuela / Pago Móvil',
+    bloques: [
+      {
+        subtitulo: 'Transferencia bancaria',
+        campos: [
+          { etiqueta: 'Banco', valor: 'Banco Venezuela' },
+          { etiqueta: 'A nombre de', valor: 'Orlando Palencia' },
+          { etiqueta: 'C.I', valor: '21320750' },
+          { etiqueta: 'Cuenta de ahorro', valor: '0102 0157 8601 00025356' },
+        ],
+      },
+      {
+        subtitulo: 'Pago Móvil',
+        campos: [
+          { etiqueta: 'País', valor: 'Venezuela' },
+          { etiqueta: 'Número', valor: '04121024429' },
+          { etiqueta: 'C.I', valor: '21320750' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'binance',
+    titulo: 'Binance',
+    campos: [
+      { etiqueta: 'Email', valor: 'ochobytes11@gmail.com' },
+      { etiqueta: 'Pay ID', valor: '178818086' },
+      { etiqueta: 'TRC20', valor: 'TWrmaWGQHkubXs27wVgmEuPK4UtSXJiane' },
+    ],
+  },
+  {
+    id: 'zinli',
+    titulo: 'Zinli',
+    campos: [{ etiqueta: 'Correo', valor: 'premiumuser255@gmail.com' }],
+  },
+  {
+    id: 'zelle',
+    titulo: 'Zelle',
+    campos: [
+      { etiqueta: 'Correo', valor: 'Burusitaimca777@gmail.com' },
+      { etiqueta: 'A nombre de', valor: 'Antonny Rodriguez' },
+    ],
+  },
 ];
 
 const PASOS = ['Carrito', 'Tus datos', 'Listo'];
@@ -72,6 +122,12 @@ const CarritoCheckout = () => {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     })}`;
+
+  const cuentaPagoSeleccionada = CUENTAS_PAGO.find(
+    (cuenta) => cuenta.id === datos.metodoPago
+  );
+  const metodoPagoSeleccionado =
+    METODOS_PAGO.find((m) => m.id === datos.metodoPago)?.label || datos.metodoPago;
 
   const cambiarDato = (campo, valor) => {
     setDatos((prev) => ({ ...prev, [campo]: valor }));
@@ -451,6 +507,47 @@ const CarritoCheckout = () => {
                 <span>Total:</span>
                 <strong>{formatear(totalUSD)}</strong>
               </div>
+            </div>
+
+            <div className="checkout-pago-info">
+              <h3>Datos para realizar el pago</h3>
+              {cuentaPagoSeleccionada ? (
+                <>
+                  <p className="checkout-pago-intro">
+                    Paga con el método que seleccionaste usando los siguientes datos y envía tu
+                    comprobante junto con la factura.
+                  </p>
+                  <div className="checkout-pago-grid unico">
+                    <div className="checkout-pago-card seleccionado">
+                      <div className="checkout-pago-card-header">
+                        <h4>{cuentaPagoSeleccionada.titulo}</h4>
+                        <span className="checkout-pago-etiqueta">Seleccionado</span>
+                      </div>
+
+                      {(cuentaPagoSeleccionada.bloques || [
+                        { campos: cuentaPagoSeleccionada.campos },
+                      ]).map((bloque, iBloque) => (
+                        <div className="checkout-pago-bloque" key={bloque.subtitulo || iBloque}>
+                          {bloque.subtitulo && <h5>{bloque.subtitulo}</h5>}
+                          <dl>
+                            {bloque.campos.map((campo) => (
+                              <div className="checkout-pago-fila" key={campo.etiqueta}>
+                                <dt>{campo.etiqueta}</dt>
+                                <dd>{campo.valor}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <p className="checkout-pago-intro">
+                  Solicita los datos de pago de <strong>{metodoPagoSeleccionado}</strong> por
+                  WhatsApp al enviar tu factura.
+                </p>
+              )}
             </div>
 
             <button className="checkout-boton-whatsapp" onClick={enviarFactura}>
