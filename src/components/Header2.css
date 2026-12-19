@@ -186,17 +186,18 @@
     flex-direction: column;
     justify-content: center;
     gap: 6px;
-    width: 60px;
+    width: 30px;
     height: 30px;
     cursor: pointer;
     z-index: 1001;
     position: relative;
-    padding: 0;
+    padding: 7px;
+    box-sizing: content-box;
   }
 
   .mobile-menu-icon span {
     display: block;
-    width: 100%;
+    width: 30px;
     height: 3px;
     background: white;
     border-radius: 3px;
@@ -313,7 +314,31 @@
 }
 
 @media (max-width: 480px) {
+  .header2-container {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .logo-container {
+    flex: 1 1 0;
+    justify-content: center;
+    margin: 0;
+  }
+
   .logo-container img.logo-mobil {
     height: 38px;
+    max-width: 100%;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .header-actions .divisas-container {
+    padding-right: 0;
+  }
+
+  .menu-usuario {
+    flex-shrink: 0;
   }
 }
