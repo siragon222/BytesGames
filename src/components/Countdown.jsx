@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './Countdown.css'; // Import the CSS file
+import { parseDiscountEndDate } from '../utils/discountDate';
 
 const Countdown = ({ discountDate, onOfferEnd }) => {
   const [timeLeft, setTimeLeft] = useState(null);
@@ -19,11 +20,11 @@ const Countdown = ({ discountDate, onOfferEnd }) => {
 
     if (dates.length === 2) {
       startDate = new Date(dates[0]);
-      endDate = new Date(dates[1]);
+      endDate = parseDiscountEndDate(dates[1]);
       setDisplayEndDate(dates[1]);
     } else if (dates.length === 1) {
       // If only one date is provided, assume it's the end date for a simple countdown
-      endDate = new Date(dates[0]);
+      endDate = parseDiscountEndDate(dates[0]);
       setDisplayEndDate(dates[0]);
     } else {
       setTimeLeft(null);
@@ -31,7 +32,7 @@ const Countdown = ({ discountDate, onOfferEnd }) => {
       return;
     }
 
-    if (isNaN(endDate.getTime())) {
+    if (!endDate || isNaN(endDate.getTime())) {
       console.error('Invalid end date format:', discountDate);
       setTimeLeft(null);
       setOfferEnded(false);

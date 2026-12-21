@@ -11,6 +11,7 @@ import { useNavigate } from 'react-router-dom';
 import TrailerModal from '../../TrailerModal/TrailerModal'; // Reproductor flotante de trailers
 import ValoracionEstrellas from '../../ValoracionEstrellas/ValoracionEstrellas'; // Valoración con estrellas
 import { MOSTRAR_VALORACIONES } from '../../../config/valoraciones'; // Interruptor de valoraciones
+import { ofertaVigente } from '../../../utils/discountDate';
 
 const SeleccionaDLC = ({ game }) => {
   const [selectedPlatform, setSelectedPlatform] = useState(null);
@@ -38,7 +39,7 @@ const SeleccionaDLC = ({ game }) => {
       return { original: originalPrice, discounted: originalPrice, hasDiscount: false };
     }
 
-    if (dlcDiscount > 0 && itemDiscountAllowed === 'yes' && new Date() < new Date(dlcDiscountDate)) {
+    if (dlcDiscount > 0 && itemDiscountAllowed === 'yes' && ofertaVigente(dlcDiscountDate)) {
       const discounted = originalPrice * (1 - dlcDiscount);
       return { original: originalPrice, discounted: discounted, hasDiscount: true };
     }

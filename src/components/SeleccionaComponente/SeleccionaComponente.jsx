@@ -18,6 +18,7 @@ import TrailerModal from '../TrailerModal/TrailerModal'; // Reproductor flotante
 import ValoracionEstrellas from '../ValoracionEstrellas/ValoracionEstrellas'; // Valoración con estrellas
 import { MOSTRAR_VALORACIONES } from '../../config/valoraciones'; // Interruptor de valoraciones
 import { detalleAgotado, bloqueAgotado, productoAgotado } from '../../utils/stock';
+import { ofertaVigente } from '../../utils/discountDate';
 
 const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { // Recibir game como prop y add onConsoleSelect prop
   const [selectedPlatform, setSelectedPlatform] = useState(null);
@@ -99,7 +100,7 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
     }
 
     // If the offer has not ended, apply discount if conditions are met
-    if (gameDiscount > 0 && itemDiscountAllowed === 'si' && new Date() < new Date(gameDiscountDate)) {
+    if (gameDiscount > 0 && itemDiscountAllowed === 'si' && ofertaVigente(gameDiscountDate)) {
       const discounted = originalPrice * (1 - gameDiscount);
       return { original: originalPrice, discounted: discounted, hasDiscount: true };
     }

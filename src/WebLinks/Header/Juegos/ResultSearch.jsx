@@ -5,6 +5,7 @@ import { games } from '../../DataBaseGames/GameDatabase';
 import { combos } from '../../DataBaseGames/CombosDatabase';
 import FilterComponent from '../../../components/FilterComponentes/FilterComponent';
 import { CurrencyContext } from '../../../context/CurrencyContext';
+import { ofertaVigente } from '../../../utils/discountDate';
 
 const ResultSearch = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -87,10 +88,8 @@ const ResultSearch = () => {
     let effectiveGamePriceUSD = gamePriceUSD;
     if (game.discount && game.discount.length > 0 && game.discountDate) {
       const discountValue = parseFloat(game.discount.replace("%", "")) / 100;
-      const discountEndDate = new Date(game.discountDate);
-      const currentDate = new Date();
 
-      if (currentDate < discountEndDate) {
+      if (ofertaVigente(game.discountDate)) {
         effectiveGamePriceUSD = gamePriceUSD * (1 - discountValue);
       }
     }
@@ -137,9 +136,7 @@ const ResultSearch = () => {
       let effectivePriceUSD = priceUSD;
       if (gameObj.discount && gameObj.discount.length > 0 && gameObj.discountDate) {
         const discountValue = parseFloat(gameObj.discount.replace("%", "")) / 100;
-        const discountEndDate = new Date(gameObj.discountDate);
-        const currentDate = new Date();
-        if (currentDate < discountEndDate) {
+        if (ofertaVigente(gameObj.discountDate)) {
           effectivePriceUSD = priceUSD * (1 - discountValue);
         }
       }
