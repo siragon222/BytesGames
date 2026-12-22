@@ -353,8 +353,8 @@ const combosBase = [
   {
     id: 911,
     type: 'combo',
-    title: 'Astro Bot + Moss',
-    comboGames: ['Astro Bot', 'Moss'],
+    title: 'Astro Bot + Moss VR',
+    comboGames: ['Astro Bot', 'Moss VR'],
     Lenguaje: 'Español',
     platforms: 'PS4, PS5',
     price: '$7',
@@ -375,7 +375,7 @@ const combosBase = [
     developer: 'Team Asobi, Polyarc',
     publisher: 'Sony Interactive Entertainment',
     descripcionContenido:
-      'Dos aventuras de plataformas en un solo combo: acompaña a Astro Bot en su viaje por galaxias llenas de creatividad y homenajes a PlayStation, y vive la magia de Moss junto a Quill, una pequeña ratoncita que lucha por salvar su reino. Diversión para toda la familia.',
+      'Dos aventuras de plataformas en un solo combo: acompaña a Astro Bot en su viaje por galaxias llenas de creatividad y homenajes a PlayStation, y vive la magia de Moss VR junto a Quill, una pequeña ratoncita que lucha por salvar su reino. Diversión para toda la familia.',
     releaseDate: '21 de diciembre de 2026',
     languages: [
       { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
