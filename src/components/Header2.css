@@ -13,13 +13,12 @@
   margin: 0 auto;
   width: 100%;
   padding: 0 16px;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   max-width: 1200px;
   box-sizing: border-box;
-  gap: 5px;
+  gap: 12px;
 }
 
 .logo-container {
@@ -29,7 +28,8 @@
   flex-grow: 0;
   flex-basis: auto;
   min-width: 0;
-  margin-right: 12px;
+  margin-right: 0;
+  justify-self: start;
 }
 
 .logo-container a {
@@ -50,7 +50,10 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 2rem;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
 }
 
 .nav-links li {
@@ -61,6 +64,8 @@
   color: white;
   text-decoration: none;
   font-size: 1rem;
+  line-height: 1;
+  white-space: nowrap;
   display: flex;
   align-items: center;
   transition: color 0.3s ease;
@@ -70,40 +75,25 @@
   color: #e3241e;
 }
 
-/* Botón destacado "STREAMING" */
-.nav-links li a.nav-streaming-link {
+/* Botones destacados "STREAMING" y "PS PLUS" */
+.nav-links li a.nav-streaming-link,
+.nav-links li a.nav-plus-link {
   background: linear-gradient(135deg, #e3241e, #b91d1a);
   color: #fff;
-  font-size: 0.8rem;
+  font-family: inherit;
+  font-size: 1rem;
   font-weight: 700;
+  line-height: 1;
   letter-spacing: 0.5px;
-  padding: 9px 16px;
+  padding: 9px 18px;
   border-radius: 20px;
   white-space: nowrap;
+  box-sizing: border-box;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
   transition: filter 0.2s ease, transform 0.2s ease;
 }
 
-.nav-links li a.nav-streaming-link:hover {
-  color: #fff;
-  filter: brightness(1.12);
-  transform: translateY(-1px);
-}
-
-/* Botón destacado "PS PLUS" */
-.nav-links li a.nav-plus-link {
-  background: linear-gradient(135deg, #0070d1, #004a99);
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  padding: 9px 16px;
-  border-radius: 20px;
-  white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-  transition: filter 0.2s ease, transform 0.2s ease;
-}
-
+.nav-links li a.nav-streaming-link:hover,
 .nav-links li a.nav-plus-link:hover {
   color: #fff;
   filter: brightness(1.12);
@@ -165,6 +155,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  justify-self: end;
 }
 
 /* Mobile Styles */
@@ -304,7 +295,7 @@
 
   .nav-links li a.nav-streaming-link,
   .nav-links li a.nav-plus-link {
-    font-size: 0.9rem;
+    font-size: 1rem;
     padding: 10px 22px;
     margin-top: 4px;
   }

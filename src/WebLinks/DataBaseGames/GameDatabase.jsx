@@ -5579,14 +5579,14 @@ export const games = [
   trailerId: "ohClxMmNLQQ",
   Lenguaje: "Español",
   platforms: "PS4, PS5",
-  price: "$0",
-  stock: "no",
+  price: "$8",
+  stock: "si",
   nuevo: "no",
   Oculto: "no",
   type: "game",
   PlystationPlus: "no",
   discount: "",
-  discountDate: "",
+  discountDate: "2027-01-07",
   ListadaDlcPs4: "",
   ListadaDlcPs5: "",
   JuegosdeRegaloPs4List:"80, 81, 82, 83, 35",
@@ -5609,25 +5609,15 @@ export const games = [
     PlayStation: {},
     PS3: {},
     PS4: {
-      Principal: {
-        price: 0,
-        description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-        discount: "no"
-      },
       Secundaria: {
-        price: 0,
+        price: 8,
         description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
         discount: "no"
       }
     },
     PS5: {
-      Principal: {
-        price: 0,
-        description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-        discount: "no"
-      },
       Secundaria: {
-        price: 0,
+        price: 9,
         description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
         discount: "no"
       }
@@ -8465,6 +8455,468 @@ export const games = [
       img("Moss VR 5"),
     ],
     portadaUrl: img("Moss VR Portada"),
+  },
+
+  // ==========================================================
+  //  PRAGMATA · HASTA EL 7 DE ENERO DE 2027
+  //  Solo licencia Principal PS5.
+  // ==========================================================
+  {
+    id: 135,
+    image: img("PRAGMATA cover"),
+    title: "PRAGMATA",
+    trailer: "https://www.youtube.com/results?search_query=PRAGMATA+official+trailer",
+    trailerId: "oncaa_fMsyw",
+    Lenguaje: "Español",
+    platforms: "PS5",
+    price: "$40",
+    stock: "si",
+    nuevo: "si",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "2027-01-07",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acción, Ciencia ficción, Aventura",
+    pegiRating: "PEGI 16",
+    developer: "Capcom",
+    publisher: "Capcom",
+    descripcionContenido: "PRAGMATA es una aventura de acción y ciencia ficción ambientada en un futuro cercano. Hugh, un astronauta, y Diana, una androide con poderes especiales, deberán colaborar para sobrevivir en una estación espacial hostil, combinando combates, hackeo y puzles en una experiencia única.",
+    releaseDate: "24 de abril de 2026",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS5: {Ocultar: "si"}
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {},
+      PS4: {},
+      PS5: {
+        Principal: { price: 40, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+    },
+    fotos: [
+      img("PRAGMATA 1"),
+      img("PRAGMATA 2"),
+      img("PRAGMATA 3"),
+      img("PRAGMATA 4"),
+      img("PRAGMATA 5"),
+    ],
+    portadaUrl: img("PRAGMATA Portada"),
+  },
+
+  // ==========================================================
+  //  NBA 2K27 · HASTA EL 7 DE ENERO DE 2027
+  //  Solo licencia Principal PS5.
+  // ==========================================================
+  {
+    id: 136,
+    image: img("NBA 2K27 cover"),
+    title: "NBA 2K27",
+    trailer: "https://www.youtube.com/results?search_query=NBA+2K27+official+trailer",
+    trailerId: "vQ2jNNbh1TU",
+    Lenguaje: "Español",
+    platforms: "PS5",
+    price: "$30",
+    stock: "si",
+    nuevo: "si",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "2027-01-07",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Deportes, Simulación",
+    pegiRating: "PEGI 3",
+    developer: "Visual Concepts",
+    publisher: "2K Sports",
+    descripcionContenido: "NBA 2K27 continúa la saga de baloncesto más reconocida con gráficos de nueva generación, controles refinados y una simulación más realista. Disfruta de MyCAREER, MyTEAM y partidos online con las plantillas y estrellas de la temporada.",
+    releaseDate: "4 de septiembre de 2026",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS5: {Ocultar: "si"}
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {},
+      PS4: {},
+      PS5: {
+        Principal: { price: 30, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+    },
+    fotos: [
+      img("NBA 2K27 1"),
+      img("NBA 2K27 2"),
+      img("NBA 2K27 3"),
+      img("NBA 2K27 4"),
+      img("NBA 2K27 5"),
+    ],
+    portadaUrl: img("NBA 2K27 Portada"),
+  },
+
+  // ==========================================================
+  //  007 FIRST LIGHT · HASTA EL 7 DE ENERO DE 2027
+  //  Solo licencia Secundaria PS5.
+  // ==========================================================
+  {
+    id: 137,
+    image: img("007 First Light cover"),
+    title: "007 First Light",
+    trailer: "https://www.youtube.com/results?search_query=007+First+Light+official+trailer",
+    trailerId: "gDvbGANDH4E",
+    Lenguaje: "Español",
+    platforms: "PS5",
+    price: "$30",
+    stock: "si",
+    nuevo: "si",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "2027-01-07",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acción, Aventura, Espionaje",
+    pegiRating: "PEGI 16",
+    developer: "IO Interactive",
+    publisher: "IO Interactive",
+    descripcionContenido: "007 First Light narra los orígenes de James Bond como agente del MI6. Con una mezcla de acción, sigilo, conducción e investigación, encarna a un joven Bond en su primera gran misión para obtener el estatus de licencia para matar.",
+    releaseDate: "27 de marzo de 2026",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS5: {Ocultar: "si"}
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {},
+      PS4: {},
+      PS5: {
+        Secundaria: { price: 30, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+    },
+    fotos: [
+      img("007 First Light 1"),
+      img("007 First Light 2"),
+      img("007 First Light 3"),
+      img("007 First Light 4"),
+      img("007 First Light 5"),
+    ],
+    portadaUrl: img("007 First Light Portada"),
+  },
+
+  // ==========================================================
+  //  CALL OF DUTY: BLACK OPS 7 · HASTA EL 7 DE ENERO DE 2027
+  //  Solo licencia Secundaria PS4 y PS5.
+  // ==========================================================
+  {
+    id: 138,
+    image: img("Call of Duty Black Ops 7 cover"),
+    title: "Call of Duty: Black Ops 7",
+    trailer: "https://www.youtube.com/results?search_query=Call+of+Duty+Black+Ops+7+official+trailer",
+    trailerId: "9txkGBj_trg",
+    Lenguaje: "Español",
+    platforms: "PS4, PS5",
+    price: "$30",
+    stock: "si",
+    nuevo: "si",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "2027-01-07",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acción, Shooter, Primera persona",
+    pegiRating: "PEGI 18",
+    developer: "Treyarch",
+    publisher: "Activision",
+    descripcionContenido: "Call of Duty: Black Ops 7 lleva la subserie a una nueva era con una campaña cooperativa, multijugador de ritmo intenso y el regreso de Zombies. Combates de disparos modernos, personalización de armas y acción de primera persona.",
+    releaseDate: "14 de noviembre de 2025",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS4: {Ocultar: "si"},
+      PS5: {Ocultar: "si"}
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {},
+      PS4: {
+        Secundaria: { price: 30, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+      PS5: {
+        Secundaria: { price: 32, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+    },
+    fotos: [
+      img("Call of Duty Black Ops 7 1"),
+      img("Call of Duty Black Ops 7 2"),
+      img("Call of Duty Black Ops 7 3"),
+      img("Call of Duty Black Ops 7 4"),
+      img("Call of Duty Black Ops 7 5"),
+    ],
+    portadaUrl: img("Call of Duty Black Ops 7 Portada"),
+  },
+
+  // ==========================================================
+  //  GRAND THEFT AUTO: THE TRILOGY · HASTA EL 7 DE ENERO DE 2027
+  //  Solo licencia Secundaria PS4 y PS5.
+  // ==========================================================
+  {
+    id: 139,
+    image: img("Grand Theft Auto The Trilogy cover"),
+    title: "Grand Theft Auto: The Trilogy",
+    trailer: "https://www.youtube.com/results?search_query=Grand+Theft+Auto+The+Trilogy+official+trailer",
+    trailerId: "mtyOXKB0M5o",
+    Lenguaje: "Español",
+    platforms: "PS4, PS5",
+    price: "$16",
+    stock: "si",
+    nuevo: "si",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "2027-01-07",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acción, Aventura, Mundo Abierto",
+    pegiRating: "PEGI 18",
+    developer: "Grove Street Games",
+    publisher: "Rockstar Games",
+    descripcionContenido: "Grand Theft Auto: The Trilogy reúne Grand Theft Auto III, Vice City y San Andreas con mejoras visuales y de control. Tres clásicos de mundo abierto con sus historias, personajes y bandas sonoras inolvidables, ahora con controles actualizados.",
+    releaseDate: "11 de noviembre de 2021",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS4: {Ocultar: "si"},
+      PS5: {Ocultar: "si"}
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {},
+      PS4: {
+        Secundaria: { price: 16, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+      PS5: {
+        Secundaria: { price: 18, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+    },
+    fotos: [
+      img("Grand Theft Auto The Trilogy 1"),
+      img("Grand Theft Auto The Trilogy 2"),
+      img("Grand Theft Auto The Trilogy 3"),
+      img("Grand Theft Auto The Trilogy 4"),
+      img("Grand Theft Auto The Trilogy 5"),
+    ],
+    portadaUrl: img("Grand Theft Auto The Trilogy Portada"),
+  },
+
+  // ==========================================================
+  //  MORTAL KOMBAT 1 · CARD SIN OFERTA POR EL MOMENTO
+  // ==========================================================
+  {
+    id: 140,
+    image: img("Mortal Kombat 1 cover"),
+    title: "Mortal Kombat 1",
+    trailer: "https://www.youtube.com/results?search_query=Mortal+Kombat+1+official+trailer",
+    trailerId: "UZ6eFEjFfJ0",
+    Lenguaje: "Español",
+    platforms: "PS5",
+    price: "$0",
+    stock: "no",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Lucha, Acción",
+    pegiRating: "PEGI 18",
+    developer: "NetherRealm Studios",
+    publisher: "Warner Bros. Games",
+    descripcionContenido: "Mortal Kombat 1 reinventa la saga con un nuevo universo, un sistema de lucha remodelado y el modo Invasiones. Elige entre un amplio plantel de luchadores y disfruta de fatalities, brutalities y una historia cinematográfica.",
+    releaseDate: "19 de septiembre de 2023",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS5: {Ocultar: "si"}
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {},
+      PS4: {},
+      PS5: {
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+    },
+    fotos: [
+      img("Mortal Kombat 1 1"),
+      img("Mortal Kombat 1 2"),
+      img("Mortal Kombat 1 3"),
+      img("Mortal Kombat 1 4"),
+      img("Mortal Kombat 1 5"),
+    ],
+    portadaUrl: img("Mortal Kombat 1 Portada"),
+  },
+
+  // ==========================================================
+  //  BORDERLANDS 4 · CARD SIN OFERTA POR EL MOMENTO
+  // ==========================================================
+  {
+    id: 141,
+    image: img("Borderlands 4 cover"),
+    title: "Borderlands 4",
+    trailer: "https://www.youtube.com/results?search_query=Borderlands+4+official+trailer",
+    trailerId: "NtSRtcXcCnk",
+    Lenguaje: "Español",
+    platforms: "PS5",
+    price: "$0",
+    stock: "no",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acción, Shooter, Rol",
+    pegiRating: "PEGI 18",
+    developer: "Gearbox Software",
+    publisher: "2K Games",
+    descripcionContenido: "Borderlands 4 te lleva a Kairos, un mundo peligroso gobernado por un tirano. Disfruta de los clásicos disparos con botín, millones de armas generadas y cooperación para hasta cuatro jugadores en una nueva aventura de la saga.",
+    releaseDate: "12 de septiembre de 2025",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS5: {Ocultar: "si"}
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {},
+      PS4: {},
+      PS5: {
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+    },
+    fotos: [
+      img("Borderlands 4 1"),
+      img("Borderlands 4 2"),
+      img("Borderlands 4 3"),
+      img("Borderlands 4 4"),
+      img("Borderlands 4 5"),
+    ],
+    portadaUrl: img("Borderlands 4 Portada"),
+  },
+
+  // ==========================================================
+  //  SILENT HILL 2 · CARD SIN OFERTA POR EL MOMENTO
+  // ==========================================================
+  {
+    id: 142,
+    image: img("Silent Hill 2 cover"),
+    title: "Silent Hill 2",
+    trailer: "https://www.youtube.com/results?search_query=Silent+Hill+2+official+trailer",
+    trailerId: "M_WNxWctGsk",
+    Lenguaje: "Español",
+    platforms: "PS5",
+    price: "$0",
+    stock: "no",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Terror, Supervivencia, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "Bloober Team",
+    publisher: "Konami",
+    descripcionContenido: "Remake del clásico de terror psicológico. James Sunderland regresa a Silent Hill tras recibir una carta de su esposa fallecida. Explora la niebla, resuelve puzles y enfrenta criaturas inquietantes en una historia de culpa y redención.",
+    releaseDate: "8 de octubre de 2024",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS5: {Ocultar: "si"}
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {},
+      PS4: {},
+      PS5: {
+        Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Secundaria: { price: 0, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+    },
+    fotos: [
+      img("Silent Hill 2 1"),
+      img("Silent Hill 2 2"),
+      img("Silent Hill 2 3"),
+      img("Silent Hill 2 4"),
+      img("Silent Hill 2 5"),
+    ],
+    portadaUrl: img("Silent Hill 2 Portada"),
   },
 ];
 

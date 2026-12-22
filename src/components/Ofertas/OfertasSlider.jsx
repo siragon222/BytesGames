@@ -7,15 +7,18 @@ import 'swiper/swiper-bundle.css'; // Import Swiper styles
 import { games } from '../../WebLinks/DataBaseGames/GameDatabase'; // Import the games list
 import { useNavigate } from 'react-router-dom'; // Import useNavigate
 import HeroButton from '../HeroButton/HeroButton'; // Import HeroButton
+import { ofertaVigente } from '../../utils/discountDate';
 
 const OfertasSlider = () => {
-  // Filtra la lista de juegos basándote en que el campo discount NO esté vacío
-  const gamesWithDiscount = games.filter(game => game.discount !== "");
+  // Filtra las ofertas con porcentaje o vigentes por fecha de finalización
+  const gamesWithDiscount = games.filter(
+    game => game.discount !== "" || ofertaVigente(game.discountDate)
+  );
 
   // Parsea el descuento a un número y ordena de mayor a menor, luego toma los primeros 8
   const filteredGames = gamesWithDiscount.sort((a, b) => {
-    const discountA = parseFloat(a.discount.replace("%", ""));
-    const discountB = parseFloat(b.discount.replace("%", ""));
+    const discountA = parseFloat((a.discount || "0").replace("%", "")) || 0;
+    const discountB = parseFloat((b.discount || "0").replace("%", "")) || 0;
     return discountB - discountA; // Sort in descending order
   }).slice(0, 8);
 

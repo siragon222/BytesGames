@@ -59,12 +59,12 @@ const Header2 = () => {
               <li>
                 <Link to="/ResultSearch" onClick={closeMenu}>Juegos</Link>
               </li>
+              <li><Link to="/preguntasfrecuentes" onClick={closeMenu}>Ayuda</Link></li>
               <li>
                 <Link to="/playstation-plus" onClick={closeMenu} className="nav-plus-link">
                   PS PLUS
                 </Link>
               </li>
-              <li><Link to="/preguntasfrecuentes" onClick={closeMenu}>Ayuda</Link></li>
               <li>
                 <a
                   href={WEB_STREAMING_URL || '#'}
@@ -106,12 +106,12 @@ const Header2 = () => {
               <li>
                 <Link to="/ResultSearch" onClick={closeMenu}>Juegos</Link>
               </li>
+              <li><Link to="/preguntasfrecuentes" onClick={closeMenu}>Ayuda</Link></li>
               <li>
                 <Link to="/playstation-plus" onClick={closeMenu} className="nav-plus-link">
                   PS PLUS
                 </Link>
               </li>
-              <li><Link to="/preguntasfrecuentes" onClick={closeMenu}>Ayuda</Link></li>
               <li>
                 <a
                   href={WEB_STREAMING_URL || '#'}

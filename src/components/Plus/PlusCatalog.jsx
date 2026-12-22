@@ -1,11 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { games } from '../../WebLinks/DataBaseGames/GameDatabase';
 import { plusCatalog } from '../../WebLinks/DataBaseGames/PlusCatalog';
-import { construirCatalogo, iniciales, normalizar, rutaDetalles } from './plusUtils';
+import { construirCatalogo, normalizar, rutaDetalles } from './plusUtils';
 import './PlusCatalog.css';
-
-const POR_PAGINA = 60;
 
 const FILTROS_PLATAFORMA = [
   { id: 'todas', label: 'Todas' },
@@ -24,7 +22,6 @@ const PlusCatalog = () => {
   const [busqueda, setBusqueda] = useState('');
   const [plataforma, setPlataforma] = useState('todas');
   const [disponibilidad, setDisponibilidad] = useState('todos');
-  const [visibles, setVisibles] = useState(POR_PAGINA);
 
   const catalogo = useMemo(() => construirCatalogo(games, plusCatalog), []);
 
@@ -58,12 +55,8 @@ const PlusCatalog = () => {
     });
   }, [catalogo, busqueda, plataforma, disponibilidad]);
 
-  // Al cambiar la búsqueda o los filtros volvemos a la primera tanda.
-  useEffect(() => {
-    setVisibles(POR_PAGINA);
-  }, [busqueda, plataforma, disponibilidad]);
-
-  const visiblesLista = filtrados.slice(0, visibles);
+  const enTiendaLista = useMemo(() => filtrados.filter((juego) => juego.enTienda), [filtrados]);
+  const soloPlusLista = useMemo(() => filtrados.filter((juego) => !juego.enTienda), [filtrados]);
 
   return (
     <section className="plus-catalogo" id="catalogo-plus">
@@ -221,66 +214,69 @@ const PlusCatalog = () => {
             {filtrados.length} {filtrados.length === 1 ? 'juego encontrado' : 'juegos encontrados'}
           </span>
           <span>
-            Mostrando {Math.min(visibles, filtrados.length)} de {filtrados.length}
+            {enTiendaLista.length} en BytesGames · {soloPlusLista.length} solo en Plus
           </span>
         </div>
 
-        {visiblesLista.length > 0 ? (
-          <div className="plus-grid">
-            {visiblesLista.map((juego) => {
-              const enTienda = juego.enTienda;
-              return (
-                <article
-                  key={juego.id}
-                  className={`plus-juego ${enTienda ? 'en-tienda' : 'solo-plus'}`}
-                >
-                  {enTienda ? (
-                    <button
-                      type="button"
-                      className="plus-juego-arte"
-                      onClick={() => navigate(rutaDetalles(enTienda.title))}
-                      aria-label={`Ver ${juego.title} en la tienda`}
-                    >
-                      <img src={enTienda.image} alt={juego.title} loading="lazy" />
-                    </button>
-                  ) : (
-                    <div className="plus-juego-arte plus-juego-arte-falso" aria-hidden="true">
-                      <span className="plus-arte-forma arriba">△</span>
-                      <span className="plus-arte-mono">{iniciales(juego.title)}</span>
-                      <span className="plus-arte-forma abajo">○</span>
-                    </div>
-                  )}
-
-                  <span className={`plus-juego-badge ${enTienda ? 'tienda' : 'plus'}`}>
-                    {enTienda ? 'EN BYTESGAMES + PLUS' : 'SOLO EN PLUS'}
-                  </span>
-
-                  {juego.destacado && <span className="plus-juego-estrella">★</span>}
-
-                  <div className="plus-juego-info">
-                    <h3>{juego.title}</h3>
-                    <div className="plus-juego-plataformas">
-                      {juego.platforms.map((p) => (
-                        <span key={p}>{p}</span>
-                      ))}
-                    </div>
-
-                    {enTienda ? (
+        {filtrados.length > 0 ? (
+          <>
+            {enTiendaLista.length > 0 && (
+              <div className="plus-grid">
+                {enTiendaLista.map((juego) => {
+                  const enTienda = juego.enTienda;
+                  return (
+                    <article key={juego.id} className="plus-juego en-tienda">
                       <button
                         type="button"
-                        className="plus-juego-boton"
+                        className="plus-juego-arte"
                         onClick={() => navigate(rutaDetalles(enTienda.title))}
+                        aria-label={`Ver ${juego.title} en la tienda`}
                       >
-                        Ver en la tienda
+                        <img src={enTienda.image} alt={juego.title} loading="lazy" />
                       </button>
-                    ) : (
-                      <p className="plus-juego-nota">Incluido con tu suscripción</p>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+
+                      <span className="plus-juego-badge tienda">EN BYTESGAMES + PLUS</span>
+
+                      {juego.destacado && <span className="plus-juego-estrella">★</span>}
+
+                      <div className="plus-juego-info">
+                        <h3>{juego.title}</h3>
+                        <div className="plus-juego-plataformas">
+                          {juego.platforms.map((p) => (
+                            <span key={p}>{p}</span>
+                          ))}
+                        </div>
+
+                        <button
+                          type="button"
+                          className="plus-juego-boton"
+                          onClick={() => navigate(rutaDetalles(enTienda.title))}
+                        >
+                          Ver en la tienda
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+
+            {soloPlusLista.length > 0 && (
+              <div className="plus-solo-texto">
+                <h3>
+                  Solo disponibles con Plus <span>({soloPlusLista.length})</span>
+                </h3>
+                <p className="plus-solo-texto-lista">
+                  {soloPlusLista.map((juego, index) => (
+                    <React.Fragment key={juego.id}>
+                      {juego.title}
+                      {index < soloPlusLista.length - 1 ? ' · ' : ''}
+                    </React.Fragment>
+                  ))}
+                </p>
+              </div>
+            )}
+          </>
         ) : (
           <div className="plus-vacio">
             <span>🎮</span>
@@ -299,18 +295,6 @@ const PlusCatalog = () => {
               }}
             >
               Ver los 500+ juegos
-            </button>
-          </div>
-        )}
-
-        {visibles < filtrados.length && (
-          <div className="plus-cargar-wrap">
-            <button
-              type="button"
-              className="plus-cargar"
-              onClick={() => setVisibles((v) => v + POR_PAGINA)}
-            >
-              Mostrar más juegos ({filtrados.length - visibles} restantes)
             </button>
           </div>
         )}

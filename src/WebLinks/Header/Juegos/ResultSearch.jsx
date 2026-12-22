@@ -121,7 +121,7 @@ const ResultSearch = () => {
         return ['PEGI 16', 'PEGI 18'].includes(game.pegiRating);
       }
       if (sortOption === 'conDescuento') {
-        return game.discount !== ''; // Filter if discount is not empty
+        return game.discount !== '' || ofertaVigente(game.discountDate);
       }
       return true;
     });
