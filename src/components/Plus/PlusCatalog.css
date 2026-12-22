@@ -544,34 +544,294 @@
   line-height: 1.3;
 }
 
-/* ---------- Lista simple de juegos solo disponibles en Plus ---------- */
-.plus-solo-texto {
-  margin-top: 26px;
-  padding: 18px 20px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.025);
+/* ---------- Botones ver más / ocultar ---------- */
+.plus-grid-toggle-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
 }
 
-.plus-solo-texto h3 {
-  margin: 0 0 10px;
-  color: #cfe5ff;
-  font-size: 0.86rem;
+.plus-ver-mas {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(45, 156, 255, 0.5);
+  background: linear-gradient(135deg, rgba(45, 156, 255, 0.2), rgba(0, 112, 209, 0.1));
+  color: #d7ecff;
+  font-family: inherit;
+  font-size: 0.8rem;
   font-weight: 800;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.plus-solo-texto h3 span {
+.plus-ver-mas:hover {
+  background: #2d9cff;
+  border-color: #2d9cff;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(0, 112, 209, 0.35);
+}
+
+.plus-ver-mas svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  transition: transform 0.25s ease;
+}
+
+.plus-ver-mas[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.plus-ver-mas.secundario {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: #b9c9dd;
+}
+
+.plus-ver-mas.secundario:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  box-shadow: none;
+}
+
+.plus-ver-mas-resto {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #8bcbff;
+  font-style: normal;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.plus-ver-mas:hover .plus-ver-mas-resto {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+/* ---------- Lista desplegable de juegos solo disponibles en Plus ---------- */
+.plus-solo-texto {
+  margin-top: 30px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(180deg, rgba(18, 28, 46, 0.75), rgba(10, 16, 28, 0.85));
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+
+.plus-solo-texto.abierto {
+  border-color: rgba(45, 156, 255, 0.32);
+}
+
+.plus-solo-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 20px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.plus-solo-cabecera:hover {
+  background: rgba(45, 156, 255, 0.06);
+}
+
+.plus-solo-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.plus-solo-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2d9cff, #0070d1);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(0, 112, 209, 0.35);
+}
+
+.plus-solo-icono svg {
+  width: 20px;
+  height: 20px;
+}
+
+.plus-solo-textos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.plus-solo-textos strong {
+  color: #eaf3ff;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.plus-solo-textos em {
+  margin-left: 6px;
   color: #7f92aa;
+  font-style: normal;
   font-weight: 600;
 }
 
-.plus-solo-texto-lista {
+.plus-solo-textos small {
+  color: #7c90a9;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.plus-solo-accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(45, 156, 255, 0.42);
+  background: rgba(45, 156, 255, 0.13);
+  color: #9bd4ff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.plus-solo-cabecera:hover .plus-solo-accion {
+  background: #2d9cff;
+  color: #fff;
+}
+
+.plus-solo-accion svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s ease;
+}
+
+.plus-solo-cabecera[aria-expanded='true'] .plus-solo-accion svg {
+  transform: rotate(180deg);
+}
+
+.plus-solo-preview {
   margin: 0;
-  color: #9db1c9;
+  padding: 0 20px 18px 70px;
+  color: #899db6;
   font-size: 0.78rem;
-  line-height: 1.9;
+  line-height: 1.75;
   word-break: break-word;
+}
+
+.plus-solo-preview-mas {
+  color: #8bcbff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.plus-solo-desplegada {
+  padding: 16px 20px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.plus-solo-lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plus-solo-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.plus-solo-item:hover {
+  background: rgba(45, 156, 255, 0.1);
+  border-color: rgba(45, 156, 255, 0.32);
+}
+
+.plus-solo-num {
+  flex: 0 0 auto;
+  min-width: 24px;
+  color: #5f7793;
+  font-size: 0.62rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.plus-solo-nombre {
+  flex: 1;
+  min-width: 0;
+  color: #c7d8ec;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.plus-solo-plat {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.055);
+  color: #8ea4be;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.plus-solo-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.09);
+}
+
+.plus-solo-contador {
+  color: #8498b1;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.plus-solo-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 /* ---------- Vacío / cargar más ---------- */
@@ -641,6 +901,10 @@
   .plus-stats {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .plus-solo-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
@@ -675,6 +939,41 @@
 
   .plus-destacado {
     flex-basis: 108px;
+  }
+
+  .plus-solo-cabecera {
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+
+  .plus-solo-accion {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .plus-solo-preview {
+    padding: 0 14px 14px;
+  }
+
+  .plus-solo-desplegada {
+    padding: 12px 14px 16px;
+  }
+
+  .plus-solo-lista {
+    grid-template-columns: 1fr;
+  }
+
+  .plus-solo-pie {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .plus-solo-acciones {
+    width: 100%;
+  }
+
+  .plus-solo-acciones .plus-ver-mas {
+    flex: 1;
   }
 }
 

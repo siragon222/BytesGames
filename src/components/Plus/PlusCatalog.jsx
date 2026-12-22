@@ -17,11 +17,18 @@ const FILTROS_DISPONIBILIDAD = [
   { id: 'plus', label: 'Solo en Plus' },
 ];
 
+const LIMITE_TIENDA = 8;
+const LIMITE_PREVIEW_SOLO = 6;
+const PASO_SOLO = 60;
+
 const PlusCatalog = () => {
   const navigate = useNavigate();
   const [busqueda, setBusqueda] = useState('');
   const [plataforma, setPlataforma] = useState('todas');
   const [disponibilidad, setDisponibilidad] = useState('todos');
+  const [tiendaExpandida, setTiendaExpandida] = useState(false);
+  const [soloExpandido, setSoloExpandido] = useState(false);
+  const [limiteSolo, setLimiteSolo] = useState(PASO_SOLO);
 
   const catalogo = useMemo(() => construirCatalogo(games, plusCatalog), []);
 
@@ -57,6 +64,19 @@ const PlusCatalog = () => {
 
   const enTiendaLista = useMemo(() => filtrados.filter((juego) => juego.enTienda), [filtrados]);
   const soloPlusLista = useMemo(() => filtrados.filter((juego) => !juego.enTienda), [filtrados]);
+
+  const tiendaVisibles = tiendaExpandida
+    ? enTiendaLista
+    : enTiendaLista.slice(0, LIMITE_TIENDA);
+  const restantesTienda = enTiendaLista.length - tiendaVisibles.length;
+
+  const soloVisibles = soloExpandido ? soloPlusLista.slice(0, limiteSolo) : [];
+  const restantesSolo = soloPlusLista.length - soloVisibles.length;
+
+  const toggleSolo = () => {
+    setSoloExpandido((abierto) => !abierto);
+    setLimiteSolo(PASO_SOLO);
+  };
 
   return (
     <section className="plus-catalogo" id="catalogo-plus">
@@ -221,59 +241,193 @@ const PlusCatalog = () => {
         {filtrados.length > 0 ? (
           <>
             {enTiendaLista.length > 0 && (
-              <div className="plus-grid">
-                {enTiendaLista.map((juego) => {
-                  const enTienda = juego.enTienda;
-                  return (
-                    <article key={juego.id} className="plus-juego en-tienda">
-                      <button
-                        type="button"
-                        className="plus-juego-arte"
-                        onClick={() => navigate(rutaDetalles(enTienda.title))}
-                        aria-label={`Ver ${juego.title} en la tienda`}
-                      >
-                        <img src={enTienda.image} alt={juego.title} loading="lazy" />
-                      </button>
-
-                      <span className="plus-juego-badge tienda">EN BYTESGAMES + PLUS</span>
-
-                      {juego.destacado && <span className="plus-juego-estrella">★</span>}
-
-                      <div className="plus-juego-info">
-                        <h3>{juego.title}</h3>
-                        <div className="plus-juego-plataformas">
-                          {juego.platforms.map((p) => (
-                            <span key={p}>{p}</span>
-                          ))}
-                        </div>
-
+              <div className="plus-bloque-tienda">
+                <div className="plus-grid">
+                  {tiendaVisibles.map((juego) => {
+                    const enTienda = juego.enTienda;
+                    return (
+                      <article key={juego.id} className="plus-juego en-tienda">
                         <button
                           type="button"
-                          className="plus-juego-boton"
+                          className="plus-juego-arte"
                           onClick={() => navigate(rutaDetalles(enTienda.title))}
+                          aria-label={`Ver ${juego.title} en la tienda`}
                         >
-                          Ver en la tienda
+                          <img src={enTienda.image} alt={juego.title} loading="lazy" />
                         </button>
-                      </div>
-                    </article>
-                  );
-                })}
+
+                        <span className="plus-juego-badge tienda">EN BYTESGAMES + PLUS</span>
+
+                        {juego.destacado && <span className="plus-juego-estrella">★</span>}
+
+                        <div className="plus-juego-info">
+                          <h3>{juego.title}</h3>
+                          <div className="plus-juego-plataformas">
+                            {juego.platforms.map((p) => (
+                              <span key={p}>{p}</span>
+                            ))}
+                          </div>
+
+                          <button
+                            type="button"
+                            className="plus-juego-boton"
+                            onClick={() => navigate(rutaDetalles(enTienda.title))}
+                          >
+                            Ver en la tienda
+                          </button>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+
+                {enTiendaLista.length > LIMITE_TIENDA && (
+                  <div className="plus-grid-toggle-wrap">
+                    <button
+                      type="button"
+                      className="plus-ver-mas"
+                      aria-expanded={tiendaExpandida}
+                      onClick={() => setTiendaExpandida((abierta) => !abierta)}
+                    >
+                      <span>
+                        {tiendaExpandida
+                          ? 'Ocultar juegos'
+                          : `Ver los ${enTiendaLista.length} juegos de BytesGames`}
+                      </span>
+                      {!tiendaExpandida && (
+                        <em className="plus-ver-mas-resto">+{restantesTienda} más</em>
+                      )}
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M12 15.4 5.3 8.7l1.4-1.4L12 12.6l5.3-5.3 1.4 1.4z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                )}
               </div>
             )}
 
             {soloPlusLista.length > 0 && (
-              <div className="plus-solo-texto">
-                <h3>
-                  Solo disponibles con Plus <span>({soloPlusLista.length})</span>
-                </h3>
-                <p className="plus-solo-texto-lista">
-                  {soloPlusLista.map((juego, index) => (
-                    <React.Fragment key={juego.id}>
-                      {juego.title}
-                      {index < soloPlusLista.length - 1 ? ' · ' : ''}
-                    </React.Fragment>
-                  ))}
-                </p>
+              <div className={`plus-solo-texto ${soloExpandido ? 'abierto' : ''}`}>
+                <button
+                  type="button"
+                  className="plus-solo-cabecera"
+                  aria-expanded={soloExpandido}
+                  aria-controls="lista-solo-plus"
+                  onClick={toggleSolo}
+                >
+                  <span className="plus-solo-titulo">
+                    <span className="plus-solo-icono" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path
+                          d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </span>
+                    <span className="plus-solo-textos">
+                      <strong>
+                        Solo disponibles con Plus
+                        <em>({soloPlusLista.length})</em>
+                      </strong>
+                      <small>
+                        {soloExpandido
+                          ? 'Pulsa aquí o en el botón de abajo para ocultar la lista'
+                          : 'Pulsa aquí para desplegar la lista completa'}
+                      </small>
+                    </span>
+                  </span>
+
+                  <span className="plus-solo-accion">
+                    {soloExpandido ? 'Ocultar lista' : 'Desplegar lista'}
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 15.4 5.3 8.7l1.4-1.4L12 12.6l5.3-5.3 1.4 1.4z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  </span>
+                </button>
+
+                {!soloExpandido && (
+                  <p className="plus-solo-preview">
+                    {soloPlusLista
+                      .slice(0, LIMITE_PREVIEW_SOLO)
+                      .map((juego) => juego.title)
+                      .join(' · ')}
+                    {soloPlusLista.length > LIMITE_PREVIEW_SOLO && (
+                      <>
+                        {' '}
+                        <span className="plus-solo-preview-mas">
+                          y {soloPlusLista.length - LIMITE_PREVIEW_SOLO} juegos más…
+                        </span>
+                      </>
+                    )}
+                  </p>
+                )}
+
+                {soloExpandido && (
+                  <div id="lista-solo-plus" className="plus-solo-desplegada">
+                    <ul className="plus-solo-lista">
+                      {soloVisibles.map((juego) => (
+                        <li key={juego.id} className="plus-solo-item">
+                          <span className="plus-solo-num">{juego.id}</span>
+                          <span className="plus-solo-nombre">{juego.title}</span>
+                          <span className="plus-solo-plat">
+                            {juego.platforms.join(' · ')}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="plus-solo-pie">
+                      <span className="plus-solo-contador">
+                        Mostrando {soloVisibles.length} de {soloPlusLista.length} juegos
+                      </span>
+
+                      <div className="plus-solo-acciones">
+                        {restantesSolo > 0 && (
+                          <button
+                            type="button"
+                            className="plus-ver-mas"
+                            onClick={() =>
+                              setLimiteSolo((limite) => limite + PASO_SOLO)
+                            }
+                          >
+                            <span>
+                              Ver más juegos
+                              <em className="plus-ver-mas-resto">
+                                +{Math.min(PASO_SOLO, restantesSolo)}
+                              </em>
+                            </span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                              <path
+                                d="M12 15.4 5.3 8.7l1.4-1.4L12 12.6l5.3-5.3 1.4 1.4z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </button>
+                        )}
+
+                        <button
+                          type="button"
+                          className="plus-ver-mas secundario"
+                          onClick={toggleSolo}
+                        >
+                          <span>Ocultar lista</span>
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                              d="M12 8.6 18.7 15.3l-1.4 1.4L12 11.4l-5.3 5.3-1.4-1.4z"
+                              fill="currentColor"
+                            />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </>
