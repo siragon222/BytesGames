@@ -16,13 +16,17 @@ const PlusHero = () => {
     () =>
       catalogo
         .filter((juego) => juego.enTienda)
-        .sort((a, b) => Number(b.destacado) - Number(a.destacado))
+        .sort((a, b) => a.ordenDestacado - b.ordenDestacado)
         .slice(0, 6),
     [catalogo]
   );
 
   const ticker = useMemo(
-    () => catalogo.slice(0, 26).map((juego) => juego.title),
+    () =>
+      [...catalogo]
+        .sort((a, b) => a.ordenDestacado - b.ordenDestacado)
+        .slice(0, 26)
+        .map((juego) => juego.title),
     [catalogo]
   );
 
@@ -44,19 +48,19 @@ const PlusHero = () => {
           <span className="plus-eyebrow">PLAYSTATION PLUS · BYTESGAMES</span>
           <img src={plusLogo} alt="PlayStation Plus" className="plus-hero-logo" />
           <h1>
-            Más de <span>500 juegos</span>.
+            <span>640 juegos</span>.
             <br />
             Una sola suscripción.
           </h1>
           <p>
-            Todo el catálogo del Plus en un mismo lugar: juegos que rotan mes a mes,
+            El catálogo oficial del Plus en un mismo lugar: juegos que rotan mes a mes,
             multijugador online, descuentos exclusivos y partidas guardadas en la nube.
             Si un juego está en el Plus <strong>y</strong> en nuestra tienda, lo verás marcado.
           </p>
 
           <div className="plus-hero-acciones">
             <button type="button" className="plus-boton-primario" onClick={() => bajarA('catalogo-plus')}>
-              Ver los 500+ juegos
+              Ver los 640 juegos
             </button>
             <button type="button" className="plus-boton-secundario" onClick={() => bajarA('membresias-plus')}>
               Elegir mi membresía
@@ -93,7 +97,7 @@ const PlusHero = () => {
             </button>
           ))}
           <div className="plus-collage-sello">
-            <span>500+</span>
+            <span>640</span>
             <small>juegos</small>
           </div>
         </div>

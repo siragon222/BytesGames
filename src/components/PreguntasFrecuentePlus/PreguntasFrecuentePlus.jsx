@@ -26,9 +26,9 @@ const PreguntasFrecuentePlus = () => {
         'Elige el plan en esta página y pulsa «Añadir al carrito». La membresía entra al mismo carrito de BytesGames: completas tus datos, eliges el método de pago y envías la factura por WhatsApp, igual que con cualquier juego.',
     },
     {
-      question: '¿Los 500 juegos del catálogo son para siempre?',
+      question: '¿Los 640 juegos del catálogo son para siempre?',
       answer:
-        'No. El catálogo de PlayStation Plus rota mes a mes: unos juegos entran y otros salen. La lista de esta página es una referencia de los títulos del catálogo y puede cambiar sin previo aviso.',
+        'No. El catálogo de PlayStation Plus rota mes a mes: unos juegos entran y otros salen. La lista de esta página es la lista oficial de 640 títulos del catálogo y puede cambiar sin previo aviso.',
     },
     {
       question: '¿Puedo jugar online sin PlayStation Plus?',

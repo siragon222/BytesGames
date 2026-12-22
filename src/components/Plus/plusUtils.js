@@ -20,8 +20,9 @@ export const normalizar = (texto = '') =>
     .replace(/\([^)]*\)/g, ' ')
     .replace(/&/g, ' y ')
     .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\b(ps1|ps2|ps3|ps4|ps5|playstation)\b/g, ' ')
     .replace(
-      /\b(the|el|la|los|las|a|an|edition|edicion|remastered|remaster|hd|complete|completa|definitive|definitiva)\b/g,
+      /\b(the|el|la|los|las|a|an|y|edition|edicion|remastered|remaster|hd|complete|completa|definitive|definitiva)\b/g,
       ' '
     )
     .replace(/\s+/g, ' ')

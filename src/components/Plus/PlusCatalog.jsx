@@ -38,7 +38,7 @@ const PlusCatalog = () => {
   const destacados = useMemo(() => {
     const conTienda = catalogo.filter((juego) => juego.enTienda);
     const ordenados = [...conTienda].sort(
-      (a, b) => Number(b.destacado) - Number(a.destacado)
+      (a, b) => a.ordenDestacado - b.ordenDestacado
     );
     return ordenados.slice(0, 8);
   }, [catalogo]);
@@ -66,8 +66,8 @@ const PlusCatalog = () => {
           <h2>Los {stats.total} juegos del Plus, en un solo lugar</h2>
           <p>
             Busca por nombre y descubre al instante si ese juego también está a la venta en
-            BytesGames. Los títulos del Plus rotan mes a mes; esta lista es la referencia
-            completa del catálogo.
+            BytesGames. Esta es la lista oficial de PlayStation Plus, con {stats.total} títulos
+            en el mismo orden que en la página de PlayStation; los juegos rotan mes a mes.
           </p>
         </header>
 
@@ -156,7 +156,7 @@ const PlusCatalog = () => {
               type="search"
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
-              placeholder="Busca entre los 500+ juegos: God of War, Resident Evil, FIFA..."
+              placeholder="Busca entre los 640 juegos: God of War, Resident Evil, Spider-Man..."
               aria-label="Buscar un juego en el catálogo de PlayStation Plus"
             />
             {busqueda && (
@@ -294,16 +294,16 @@ const PlusCatalog = () => {
                 setDisponibilidad('todos');
               }}
             >
-              Ver los 500+ juegos
+              Ver los 640 juegos
             </button>
           </div>
         )}
 
         <p className="plus-catalogo-nota">
           El catálogo de PlayStation Plus rota mes a mes y puede cambiar sin previo aviso.
-          Esta lista es una referencia de los títulos del catálogo Extra / Premium y no
-          garantiza su permanencia. Los juegos marcados como «Solo en Plus» no se venden por
-          separado en BytesGames.
+          Esta lista replica el catálogo oficial de PlayStation Plus (catálogo de juegos,
+          clásicos, juegos mensuales y Ubisoft+ Classics) y no garantiza su permanencia.
+          Los juegos marcados como «Solo en Plus» no se venden por separado en BytesGames.
         </p>
       </div>
     </section>

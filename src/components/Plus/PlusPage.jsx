@@ -84,10 +84,10 @@ const PlusPage = () => {
             </article>
 
             <article className="plus-elegir-card suscribirse">
-              <span className="plus-elegir-sello">500+ JUEGOS</span>
+              <span className="plus-elegir-sello">640 JUEGOS</span>
               <h3>Suscribirte a PlayStation Plus</h3>
               <ul>
-                <li>Acceso a un catálogo de 500 juegos de referencia.</li>
+                <li>Acceso al catálogo oficial de 640 juegos de referencia.</li>
                 <li>Los títulos rotan mes a mes: siempre hay algo nuevo.</li>
                 <li>Incluye multijugador online, descuentos y nube.</li>
                 <li>Desde $7 con la licencia secundaria para PS4 y PS5.</li>
