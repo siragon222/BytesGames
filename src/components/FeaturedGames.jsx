@@ -120,6 +120,10 @@ const FeaturedGames = () => {
                   discount={game.discount}
                   nuevo={game.nuevo}
                   PlystationPlus={game.PlystationPlus}
+                  regalo={game.regalo}
+                  sizes={game.sizes}
+                  comboObjects={game.comboObjects}
+                  images={game.comboImages}
                   onButtonClick={() => console.log(`View details for ${game.title}`)}
                 />
               </div>

@@ -19,6 +19,7 @@ import ValoracionEstrellas from '../ValoracionEstrellas/ValoracionEstrellas'; //
 import { MOSTRAR_VALORACIONES } from '../../config/valoraciones'; // Interruptor de valoraciones
 import { detalleAgotado, bloqueAgotado, productoAgotado } from '../../utils/stock';
 import { ofertaVigente } from '../../utils/discountDate';
+import { obtenerPesoGB, obtenerPesosProducto, formatearGB } from '../../utils/peso';
 
 const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { // Recibir game como prop y add onConsoleSelect prop
   const [selectedPlatform, setSelectedPlatform] = useState(null);
@@ -304,6 +305,7 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
     }
 
     const consola = selectedPlayStationConsole || selectedXboxConsole || selectedPcLauncher || '';
+    const pesoGB = obtenerPesoGB(game, consola);
 
     // Clave única: mismo juego + mismas opciones = mismo producto (acumula cantidad)
     const key = [
@@ -328,6 +330,7 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
       idioma: selectedLanguage || '',
       regalo,
       precioUSD,
+      pesoGB: pesoGB ?? null,
     });
 
     setShowCartAlert(true);
@@ -360,6 +363,12 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
 
     agregarAlCarrito('');
   };
+
+  // Pesos de instalación por consola (GB)
+  const pesosProducto = game ? obtenerPesosProducto(game) : [];
+  const pesoConsolaSeleccionada = selectedPlayStationConsole
+    ? obtenerPesoGB(game, selectedPlayStationConsole)
+    : null;
 
   // Producto agotado: por stock manual o porque todas sus licencias están en $0
   const agotado = productoAgotado(game);
@@ -477,6 +486,7 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
           <h3 className="section-title">Selecciona tu Consola PlayStation</h3>
           {game && ['PS3', 'PS4', 'PS5'].filter(consoleType => game.editions[consoleType]).map((consoleType) => {
             const consolaAgotada = bloqueAgotado(game.licensePrices[consoleType]);
+            const pesoConsola = obtenerPesoGB(game, consoleType);
             return (
               <button
                 key={consoleType}
@@ -485,6 +495,9 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
                 disabled={consolaAgotada}
               >
                 <span>{consoleType}</span>
+                {Number.isFinite(pesoConsola) && (
+                  <small className="console-peso-tag">{formatearGB(pesoConsola)}</small>
+                )}
                 {consolaAgotada && <small className="console-stock-tag">AGOTADO</small>}
               </button>
             );
@@ -529,6 +542,28 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
               </button>
             );
           })}
+        </div>
+      )}
+
+      {pesosProducto.length > 0 && (
+        <div className="peso-instalacion">
+          <h3 className="section-title">Peso de instalación</h3>
+          <div className="peso-badges">
+            {pesosProducto.map(({ consola, gb }) => (
+              <div
+                key={consola}
+                className={`peso-badge ${selectedPlayStationConsole === consola ? 'activo' : ''}`}
+              >
+                <span className="peso-consola">{consola}</span>
+                <strong className="peso-valor">{formatearGB(gb)}</strong>
+              </div>
+            ))}
+          </div>
+          <p className="peso-nota">
+            {selectedPlayStationConsole && Number.isFinite(pesoConsolaSeleccionada)
+              ? `Peso seleccionado (${selectedPlayStationConsole}): ${formatearGB(pesoConsolaSeleccionada)} de espacio en disco.`
+              : 'Elige una consola para ver el espacio que ocupará en tu disco.'}
+          </p>
         </div>
       )}
 
@@ -695,6 +730,7 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
                 const coverImages = isSplitCombo
                   ? Array.from({ length: comboCoverCount }, (_, index) => comboImages[index])
                   : [candidato.image];
+                const pesosCandidato = obtenerPesosProducto(candidato);
 
                 return (
                   <button
@@ -721,6 +757,13 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
                       ))}
                     </div>
                     <span className="gift8-option-title">{candidato.title}</span>
+                    {pesosCandidato.length > 0 && (
+                      <span className="gift8-option-peso">
+                        {pesosCandidato
+                          .map(({ consola, gb }) => `${consola}: ${formatearGB(gb)}`)
+                          .join(' · ')}
+                      </span>
+                    )}
                     <span className="gift8-option-check" aria-hidden="true">
                       {giftElegido && giftElegido.id === candidato.id ? '✓' : ''}
                     </span>
@@ -773,6 +816,7 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
                 const foundGame = games.find(g =>
                   g.id.toString() === trimmedIdOrTitle || g.title === trimmedIdOrTitle
                 );
+                const pesosRegalo = foundGame ? obtenerPesosProducto(foundGame) : [];
                 return foundGame ? (
                   <div key={foundGame.id} className="gift-game-option">
                     <input
@@ -785,6 +829,13 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
                       className="circular-checkbox"
                     />
                     <label htmlFor={`gift-${foundGame.id}`}>{foundGame.title}</label>
+                    {pesosRegalo.length > 0 && (
+                      <span className="gift-game-peso">
+                        {pesosRegalo
+                          .map(({ consola, gb }) => `${consola}: ${formatearGB(gb)}`)
+                          .join(' · ')}
+                      </span>
+                    )}
                   </div>
                 ) : null;
               })}
@@ -814,6 +865,12 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
       )}
 
       <div className="game-details">
+        {pesosProducto.map(({ consola, gb }) => (
+          <p key={consola}>
+            <span className="detail-title">Peso ({consola}):</span>{' '}
+            <span className="detail-info">{formatearGB(gb)}</span>
+          </p>
+        ))}
         <p><span className="detail-title">Idioma:</span> <span className="detail-info">{game.Lenguaje || 'N/A'}</span></p>
         <p><span className="detail-title">Puntuación:</span> <span className="detail-info">{game.pegiRating || 'N/A'}</span></p>
         <p><span className="detail-title">Desarrollador:</span> <span className="detail-info">{game.developer || 'N/A'}</span></p>

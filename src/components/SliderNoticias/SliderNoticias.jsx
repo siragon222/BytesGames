@@ -125,6 +125,10 @@ const SliderNoticias = () => {
                   PlystationPlus={game.PlystationPlus}
                   stock={game.stock}
                   language={game.Lenguaje}
+                  regalo={game.regalo}
+                  sizes={game.sizes}
+                  comboObjects={game.comboObjects}
+                  images={game.comboImages}
                   onButtonClick={() => console.log(`View details for ${game.title}`)}
                 />
               </div>

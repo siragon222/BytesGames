@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect, useContext, useMemo } from 'react';
+import { pesoTotalItem } from '../utils/peso';
 
 // ============================================================
 //  CONTEXTO DEL CARRITO DE COMPRAS
@@ -32,7 +33,11 @@ export const CartProvider = ({ children }) => {
       const index = prev.findIndex((p) => p.key === item.key);
       if (index !== -1) {
         const updated = [...prev];
-        updated[index] = { ...updated[index], cantidad: updated[index].cantidad + 1 };
+        updated[index] = {
+          ...updated[index],
+          ...item,
+          cantidad: updated[index].cantidad + 1,
+        };
         return updated;
       }
       return [...prev, { ...item, cantidad: 1 }];
@@ -64,6 +69,16 @@ export const CartProvider = ({ children }) => {
     [items]
   );
 
+  // Peso total de instalación (GB): suma de peso unitario × cantidad
+  const totalGB = useMemo(
+    () =>
+      items.reduce((sum, p) => {
+        const peso = pesoTotalItem(p);
+        return sum + (peso || 0);
+      }, 0),
+    [items]
+  );
+
   return (
     <CartContext.Provider
       value={{
@@ -74,6 +89,7 @@ export const CartProvider = ({ children }) => {
         clearCart,
         totalUSD,
         totalUnidades,
+        totalGB,
       }}
     >
       {children}

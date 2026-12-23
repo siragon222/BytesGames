@@ -3,6 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { CartContext } from '../../context/CartContext';
 import { CurrencyContext } from '../../context/CurrencyContext';
 import { obtenerPortadaRegalo } from '../../utils/regalos';
+import {
+  formatearGB,
+  resolverPesoItem,
+  resolverPesoRegaloItem,
+  resolverPesoUnitarioItem,
+  pesoTotalItem,
+} from '../../utils/peso';
 import './Carrito.css';
 
 // ============================================================
@@ -14,7 +21,7 @@ import './Carrito.css';
 // ============================================================
 
 const CarritoModal = ({ onClose }) => {
-  const { items, removeItem, updateCantidad, totalUSD, totalUnidades } = useContext(CartContext);
+  const { items, removeItem, updateCantidad, totalUSD, totalUnidades, totalGB } = useContext(CartContext);
   const { selectedCurrency } = useContext(CurrencyContext);
   const navigate = useNavigate();
 
@@ -51,6 +58,10 @@ const CarritoModal = ({ onClose }) => {
           ) : (
             items.map((item) => {
               const portadaRegalo = item.regalo ? obtenerPortadaRegalo(item.regalo) : '';
+              const pesoJuego = resolverPesoItem(item);
+              const pesoRegalo = resolverPesoRegaloItem(item);
+              const pesoUnitario = resolverPesoUnitarioItem(item);
+              const pesoLinea = pesoTotalItem(item);
               return (
               <div className="carrito-item" key={item.key}>
                 <div className="carrito-item-portadas">
@@ -77,6 +88,21 @@ const CarritoModal = ({ onClose }) => {
                     {item.tipo && <li>{item.tipo}: {item.opcion}</li>}
                     {item.idioma && <li>Idioma: {item.idioma}</li>}
                     {item.regalo && <li>Regalo: {item.regalo}</li>}
+                    {Number.isFinite(pesoUnitario) && (
+                      <li className="carrito-item-peso">
+                        Peso: {formatearGB(pesoUnitario)}
+                        {Number.isFinite(pesoRegalo) && Number.isFinite(pesoJuego) && (
+                          <span className="carrito-item-peso-regalo">
+                            {' '}(juego {formatearGB(pesoJuego)} + regalo {formatearGB(pesoRegalo)})
+                          </span>
+                        )}
+                        {item.cantidad > 1 && Number.isFinite(pesoLinea) && (
+                          <span className="carrito-item-peso-cantidad">
+                            {' '}× {item.cantidad} = <strong>{formatearGB(pesoLinea)}</strong>
+                          </span>
+                        )}
+                      </li>
+                    )}
                   </ul>
                   <p className="carrito-item-precio">{formatear(item.precioUSD)}</p>
                 </div>
@@ -102,6 +128,10 @@ const CarritoModal = ({ onClose }) => {
             <div className="carrito-total">
               <span>Total ({totalUnidades} {totalUnidades === 1 ? 'producto' : 'productos'}):</span>
               <strong>{formatear(totalUSD)}</strong>
+            </div>
+            <div className="carrito-peso-total">
+              <span>Peso total en disco:</span>
+              <strong>{formatearGB(totalGB)}</strong>
             </div>
             <button className="carrito-realizar" onClick={irACheckout}>
               Realizar compra

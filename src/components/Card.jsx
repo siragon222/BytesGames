@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { GameContext } from '../context/GameContext'; // Importar el contexto
 import { CurrencyContext } from '../context/CurrencyContext'; // Import the CurrencyContext
 import { tarjetaAgotada } from '../utils/stock';
+import { textoPesosCard } from '../utils/pesoCard';
 
 // Importar los SVG de las plataformas
 import PC from '../assets/ConsolaCards/PC_Clasi.svg';
@@ -24,7 +25,7 @@ const platformIcons = {
   'Xbox': XBOX,
 };
 
-const Card = ({ id, image, images, title, platforms, price, discount, nuevo, badge, PlystationPlus, stock, onButtonClick, language, regalo, enCombo = false }) => {
+const Card = ({ id, image, images, title, platforms, price, discount, nuevo, badge, PlystationPlus, stock, onButtonClick, language, regalo, enCombo = false, sizes, comboObjects }) => {
   const [isHovered, setIsHovered] = useState(false);
   const navigate = useNavigate(); // Hook para la navegación
   const { setSelectedGame } = useContext(GameContext); // Obtener setSelectedGame del contexto
@@ -37,6 +38,9 @@ const Card = ({ id, image, images, title, platforms, price, discount, nuevo, bad
   // imágenes y se dibujan divididas en partes iguales.
   const coverImages = Array.isArray(images) && images.length > 0 ? images : (image ? [image] : []);
   const isCombo = coverImages.length > 1;
+
+  // Peso de instalación (juego: sizes; combo: suma de sus juegos)
+  const pesoTexto = textoPesosCard(sizes, comboObjects);
 
   // Calcular el precio con descuento
   const originalPrice = 0; // Price will be 0 as it's not being passed anymore
@@ -108,6 +112,11 @@ const Card = ({ id, image, images, title, platforms, price, discount, nuevo, bad
               ))}
             </span>
           </p>
+          {(pesoTexto || isCombo || regalo === 'si') && (
+            <p className="card-peso-line" title="Peso de instalación por consola">
+              {pesoTexto || 'Peso no disponible'}
+            </p>
+          )}
         </div>
         <button 
           className="card-button"

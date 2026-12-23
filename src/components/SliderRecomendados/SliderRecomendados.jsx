@@ -134,6 +134,10 @@ const SliderRecomendados = ({ selectedGame }) => {
                   PlystationPlus={game.PlystationPlus}
                   stock={game.stock}
                   language={game.Lenguaje} /* Pass the language prop */
+                  regalo={game.regalo}
+                  sizes={game.sizes}
+                  comboObjects={game.comboObjects}
+                  images={game.comboImages}
                   onButtonClick={() => handleCardClick(game.title)}
                 />
               </div>

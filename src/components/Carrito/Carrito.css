@@ -250,6 +250,26 @@
   font-size: 0.95em;
 }
 
+.carrito-item-specs li.carrito-item-peso {
+  color: #ffd09a;
+  font-weight: 600;
+}
+
+.carrito-item-peso-regalo {
+  color: #bbb;
+  font-weight: 400;
+}
+
+.carrito-item-peso-cantidad {
+  color: #bbb;
+  font-weight: 400;
+}
+
+.carrito-item-peso-cantidad strong {
+  color: #ffd75e;
+  font-weight: 700;
+}
+
 .carrito-item-controles {
   display: flex;
   flex-direction: column;
@@ -337,6 +357,35 @@
 .carrito-total strong {
   color: #ffd75e;
   font-size: 1.25em;
+}
+
+.carrito-peso-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: #ffd0d0;
+  font-size: 0.95em;
+  margin: -4px 0 14px;
+  padding: 9px 12px;
+  background: rgba(229, 9, 20, 0.12);
+  border: 1px solid rgba(229, 9, 20, 0.35);
+  border-radius: 8px;
+}
+
+.carrito-peso-total strong {
+  color: #fff;
+  font-size: 1.05em;
+  white-space: nowrap;
+}
+
+.checkout-peso-total {
+  margin-top: 10px;
+}
+
+.checkout-resumen-peso {
+  color: #aaa;
+  font-size: 0.85em;
 }
 
 .carrito-realizar {

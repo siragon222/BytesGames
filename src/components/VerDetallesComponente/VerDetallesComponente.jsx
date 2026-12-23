@@ -198,6 +198,8 @@ const VerDetallesComponente = () => {
                     PlystationPlus={juego.PlystationPlus}
                     stock={juego.stock}
                     language={juego.Lenguaje}
+                    sizes={juego.sizes}
+                    comboObjects={juego.comboObjects}
                     enCombo
                   />
                 ))}
@@ -215,6 +217,8 @@ const VerDetallesComponente = () => {
                 id={selectedGiftGameForDisplay.id}
                 image={selectedGiftGameForDisplay.image}
                 title={selectedGiftGameForDisplay.title}
+                sizes={selectedGiftGameForDisplay.sizes}
+                comboObjects={selectedGiftGameForDisplay.comboObjects}
                 isHorizontal={true} // Assuming always horizontal when selected
                 onButtonClick={() => handleCardClick(selectedGiftGameForDisplay.title)}
               />
@@ -235,6 +239,8 @@ const VerDetallesComponente = () => {
                         id={giftGame.id}
                         image={giftGame.image}
                         title={giftGame.title}
+                        sizes={giftGame.sizes}
+                        comboObjects={giftGame.comboObjects}
                         isHorizontal={isCardHorizontal}
                         onButtonClick={() => handleCardClick(giftGame.title)}
                       />

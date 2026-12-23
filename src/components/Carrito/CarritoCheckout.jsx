@@ -5,6 +5,13 @@ import { CurrencyContext } from '../../context/CurrencyContext';
 import { useAuth } from '../../context/AuthContext';
 import { guardarCompra } from '../../services/baseDatos';
 import { obtenerPortadaRegalo } from '../../utils/regalos';
+import {
+  formatearGB,
+  resolverPesoItem,
+  resolverPesoRegaloItem,
+  resolverPesoUnitarioItem,
+  pesoTotalItem,
+} from '../../utils/peso';
 import { PAISES } from '../../data/paises';
 import './Carrito.css';
 
@@ -80,7 +87,7 @@ const CUENTAS_PAGO = [
 const PASOS = ['Carrito', 'Tus datos', 'Listo'];
 
 const CarritoCheckout = () => {
-  const { items, removeItem, updateCantidad, clearCart, totalUSD, totalUnidades } =
+  const { items, removeItem, updateCantidad, clearCart, totalUSD, totalUnidades, totalGB } =
     useContext(CartContext);
   const { selectedCurrency } = useContext(CurrencyContext);
   const { usuario, esInvitado, esGoogle, configurado, iniciarConGoogle } = useAuth();
@@ -204,6 +211,20 @@ const CarritoCheckout = () => {
       if (item.tipo) msg += `   • ${item.tipo}: ${item.opcion}\n`;
       if (item.idioma) msg += `   • Idioma: ${item.idioma}\n`;
       if (item.regalo) msg += `   • Regalo: ${item.regalo}\n`;
+      const pesoJuego = resolverPesoItem(item);
+      const pesoRegalo = resolverPesoRegaloItem(item);
+      const pesoUnitario = resolverPesoUnitarioItem(item);
+      const pesoLinea = pesoTotalItem(item);
+      if (Number.isFinite(pesoUnitario)) {
+        msg += `   • Peso: ${formatearGB(pesoUnitario)}`;
+        if (Number.isFinite(pesoRegalo) && Number.isFinite(pesoJuego)) {
+          msg += ` (juego ${formatearGB(pesoJuego)} + regalo ${formatearGB(pesoRegalo)})`;
+        }
+        if (item.cantidad > 1 && Number.isFinite(pesoLinea)) {
+          msg += ` x ${item.cantidad} = ${formatearGB(pesoLinea)}`;
+        }
+        msg += '\n';
+      }
       msg += `   • Cantidad: ${item.cantidad}\n`;
       msg += `   • Precio unitario: ${formatear(item.precioUSD)}\n`;
       msg += `   • Subtotal: ${formatear(item.precioUSD * item.cantidad)}\n`;
@@ -213,6 +234,7 @@ const CarritoCheckout = () => {
     msg += `💰 *TOTAL: ${formatear(totalUSD)}* (${totalUnidades} ${
       totalUnidades === 1 ? 'producto' : 'productos'
     })\n`;
+    if (totalGB > 0) msg += `💾 *PESO TOTAL EN DISCO: ${formatearGB(totalGB)}*\n`;
     msg += `Moneda: ${selectedCurrency.code}\n\n`;
     msg += '¡Gracias por tu compra!';
 
@@ -289,6 +311,10 @@ const CarritoCheckout = () => {
                 <div className="checkout-lista">
                   {items.map((item) => {
                     const portadaRegalo = item.regalo ? obtenerPortadaRegalo(item.regalo) : '';
+                    const pesoJuego = resolverPesoItem(item);
+                    const pesoRegalo = resolverPesoRegaloItem(item);
+                    const pesoUnitario = resolverPesoUnitarioItem(item);
+                    const pesoLinea = pesoTotalItem(item);
                     return (
                     <div className="carrito-item" key={item.key}>
                       <div className="carrito-item-portadas">
@@ -318,6 +344,21 @@ const CarritoCheckout = () => {
                           )}
                           {item.idioma && <li>Idioma: {item.idioma}</li>}
                           {item.regalo && <li>Regalo: {item.regalo}</li>}
+                          {Number.isFinite(pesoUnitario) && (
+                            <li className="carrito-item-peso">
+                              Peso: {formatearGB(pesoUnitario)}
+                              {Number.isFinite(pesoRegalo) && Number.isFinite(pesoJuego) && (
+                                <span className="carrito-item-peso-regalo">
+                                  {' '}(juego {formatearGB(pesoJuego)} + regalo {formatearGB(pesoRegalo)})
+                                </span>
+                              )}
+                              {item.cantidad > 1 && Number.isFinite(pesoLinea) && (
+                                <span className="carrito-item-peso-cantidad">
+                                  {' '}× {item.cantidad} = <strong>{formatearGB(pesoLinea)}</strong>
+                                </span>
+                              )}
+                            </li>
+                          )}
                         </ul>
                         <p className="carrito-item-precio">{formatear(item.precioUSD)}</p>
                       </div>
@@ -341,6 +382,11 @@ const CarritoCheckout = () => {
                     Total ({totalUnidades} {totalUnidades === 1 ? 'producto' : 'productos'}):
                   </span>
                   <strong>{formatear(totalUSD)}</strong>
+                </div>
+
+                <div className="carrito-peso-total checkout-peso-total">
+                  <span>Peso total en disco:</span>
+                  <strong>{formatearGB(totalGB)}</strong>
                 </div>
 
                 <div className="checkout-acciones">
@@ -454,6 +500,9 @@ const CarritoCheckout = () => {
               <div className="checkout-resumen-mini">
                 <span>
                   {totalUnidades} {totalUnidades === 1 ? 'producto' : 'productos'}
+                  {totalGB > 0 && (
+                    <small className="checkout-resumen-peso"> · {formatearGB(totalGB)} en disco</small>
+                  )}
                 </span>
                 <strong>{formatear(totalUSD)}</strong>
               </div>
@@ -502,11 +551,22 @@ const CarritoCheckout = () => {
                 <li>
                   <span>Productos:</span> {totalUnidades}
                 </li>
+                {totalGB > 0 && (
+                  <li>
+                    <span>Peso total en disco:</span> {formatearGB(totalGB)}
+                  </li>
+                )}
               </ul>
               <div className="carrito-total">
                 <span>Total:</span>
                 <strong>{formatear(totalUSD)}</strong>
               </div>
+              {totalGB > 0 && (
+                <div className="carrito-peso-total">
+                  <span>Peso total en disco:</span>
+                  <strong>{formatearGB(totalGB)}</strong>
+                </div>
+              )}
             </div>
 
             <div className="checkout-pago-info">

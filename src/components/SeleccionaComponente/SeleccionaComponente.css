@@ -148,6 +148,63 @@
   margin-top: 30px;
 }
 
+.peso-instalacion {
+  margin-top: 24px;
+  padding: 14px 16px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 0, 0, 0.35);
+  border-radius: 10px;
+}
+
+.peso-instalacion .section-title {
+  font-size: var(--font-size-subtitle);
+  margin-bottom: 12px;
+}
+
+.peso-badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.peso-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 105px;
+  padding: 9px 16px;
+  background: #1f1f1f;
+  border: 1px solid #444;
+  border-radius: 10px;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.peso-badge.activo {
+  background: rgba(255, 0, 0, 0.28);
+  border-color: #ff0000;
+}
+
+.peso-consola {
+  color: #fdd5d5;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.peso-valor {
+  color: #fff;
+  font-size: 1.02em;
+}
+
+.peso-nota {
+  margin: 10px 0 0;
+  color: #cccccc;
+  font-size: var(--font-size-small);
+}
+
 .edition-select {
   width: 100%;
   padding: 10px;
@@ -457,6 +514,16 @@
   color: #ff6b6b;
 }
 
+.console-peso-tag {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.64em;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffd75e;
+  white-space: nowrap;
+}
+
 @media (max-width: 768px) {
   :root {
     --font-size-title: clamp(24px, 6vw, 32px);
@@ -553,8 +620,22 @@
 .gift-game-option {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   cursor: pointer;
+}
+
+.gift-game-option .gift-game-peso {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 0, 0, 0.55);
+  color: #ffb3b3;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
 .circular-checkbox {
@@ -795,13 +876,23 @@
 
 .gift8-option-title {
   display: block;
-  padding: 11px 46px 13px 14px;
+  padding: 11px 46px 3px 14px;
   background: #111111;
   color: #ffffff;
   font-size: 15px;
   font-weight: 800;
   line-height: 1.35;
   word-break: break-word;
+}
+
+.gift8-option-peso {
+  display: block;
+  padding: 0 46px 12px 14px;
+  background: #111111;
+  color: #ffb3b3;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .gift8-option-check {
