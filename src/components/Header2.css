@@ -75,9 +75,10 @@
   color: #e3241e;
 }
 
-/* Botones destacados "STREAMING" y "PS PLUS" */
+/* Botones rojos del menú */
 .nav-links li a.nav-streaming-link,
-.nav-links li a.nav-plus-link {
+.nav-links li a.nav-plus-link,
+.nav-links li a.nav-red-link {
   background: linear-gradient(135deg, #e3241e, #b91d1a);
   color: #fff;
   font-family: inherit;
@@ -94,7 +95,8 @@
 }
 
 .nav-links li a.nav-streaming-link:hover,
-.nav-links li a.nav-plus-link:hover {
+.nav-links li a.nav-plus-link:hover,
+.nav-links li a.nav-red-link:hover {
   color: #fff;
   filter: brightness(1.12);
   transform: translateY(-1px);
@@ -294,7 +296,8 @@
   }
 
   .nav-links li a.nav-streaming-link,
-  .nav-links li a.nav-plus-link {
+  .nav-links li a.nav-plus-link,
+  .nav-links li a.nav-red-link {
     font-size: 1rem;
     padding: 10px 22px;
     margin-top: 4px;

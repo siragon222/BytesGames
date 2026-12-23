@@ -57,9 +57,9 @@ const Header2 = () => {
             </div>
             <ul className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
               <li>
-                <Link to="/ResultSearch" onClick={closeMenu}>Juegos</Link>
+                <Link to="/ResultSearch" onClick={closeMenu} className="nav-red-link">Juegos</Link>
               </li>
-              <li><Link to="/preguntasfrecuentes" onClick={closeMenu}>Ayuda</Link></li>
+              <li><Link to="/preguntasfrecuentes" onClick={closeMenu} className="nav-red-link">Ayuda</Link></li>
               <li>
                 <Link to="/playstation-plus" onClick={closeMenu} className="nav-plus-link">
                   PS PLUS
@@ -104,9 +104,9 @@ const Header2 = () => {
             </div>
             <ul className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
               <li>
-                <Link to="/ResultSearch" onClick={closeMenu}>Juegos</Link>
+                <Link to="/ResultSearch" onClick={closeMenu} className="nav-red-link">Juegos</Link>
               </li>
-              <li><Link to="/preguntasfrecuentes" onClick={closeMenu}>Ayuda</Link></li>
+              <li><Link to="/preguntasfrecuentes" onClick={closeMenu} className="nav-red-link">Ayuda</Link></li>
               <li>
                 <Link to="/playstation-plus" onClick={closeMenu} className="nav-plus-link">
                   PS PLUS
