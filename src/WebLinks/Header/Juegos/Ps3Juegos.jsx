@@ -4,6 +4,7 @@ import GameCatalog from '../../DataBaseGames/GameCatalog';
 import { games } from '../../DataBaseGames/GameDatabase';
 import SearchBar from '../../../components/SearchBar';
 import SearchResults from '../../../components/SearchResults';
+import { coincideBusqueda } from '../../../utils/busqueda';
 
 const JuegosPs3 = () => {
   const [selectedGenre, setSelectedGenre] = useState(null);
@@ -19,7 +20,7 @@ const JuegosPs3 = () => {
 
   // Filtrar los juegos por la búsqueda
   const filteredGames = searchQuery 
-    ? filteredByGenre.filter(game => game.title.toLowerCase().includes(searchQuery.toLowerCase()))
+    ? filteredByGenre.filter(game => coincideBusqueda(game.title, searchQuery))
     : filteredByGenre;
 
   console.log('searchQuery:', searchQuery);

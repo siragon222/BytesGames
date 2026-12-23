@@ -263,7 +263,8 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
         p.Oculto !== 'si' &&
         p.price === '$8' &&
         p.stock === 'si' &&
-        p.id !== game.id
+        p.id !== game.id &&
+        p.excluirDeRegalos !== 'si'
     );
   }, [esRegalo8, game]);
 

@@ -53,9 +53,9 @@ const PlusHero = () => {
             Una sola suscripción.
           </h1>
           <p>
-            El catálogo oficial del Plus en un mismo lugar: juegos que rotan mes a mes,
-            multijugador online, descuentos exclusivos y partidas guardadas en la nube.
-            Si un juego está en el Plus <strong>y</strong> en nuestra tienda, lo verás marcado.
+            El catálogo oficial del Plus en un mismo lugar: juegos que rotan mes a mes y
+            multijugador online. Si un juego está en el Plus <strong>y</strong> en nuestra
+            tienda, lo verás marcado.
           </p>
 
           <div className="plus-hero-acciones">

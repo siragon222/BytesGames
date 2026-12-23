@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { games } from '../../WebLinks/DataBaseGames/GameDatabase';
 import { plusCatalog } from '../../WebLinks/DataBaseGames/PlusCatalog';
@@ -11,24 +11,45 @@ const FILTROS_PLATAFORMA = [
   { id: 'PS4', label: 'PS4' },
 ];
 
-const FILTROS_DISPONIBILIDAD = [
-  { id: 'todos', label: 'Todos los juegos' },
-  { id: 'tienda', label: 'En BytesGames' },
-  { id: 'plus', label: 'Solo en Plus' },
-];
+const JUEGOS_POR_PAGINA = 10;
 
-const LIMITE_TIENDA = 8;
-const LIMITE_PREVIEW_SOLO = 6;
-const PASO_SOLO = 60;
+// Construye la barra de numeración tipo PlayStation:
+// 1 2 … 64 al inicio, página seleccionada y vecinas en el centro,
+// y 1 … 63 64 al final.
+const obtenerPaginas = (actual, total) => {
+  if (total <= 5) {
+    return Array.from({ length: total }, (_, i) => i + 1);
+  }
+
+  const paginas = new Set([1, total, actual]);
+
+  if (actual === 1) {
+    paginas.add(2);
+  } else if (actual === total) {
+    paginas.add(total - 1);
+  } else {
+    paginas.add(actual - 1);
+    paginas.add(actual + 1);
+  }
+
+  const ordenadas = [...paginas]
+    .filter((n) => n >= 1 && n <= total)
+    .sort((a, b) => a - b);
+
+  const resultado = [];
+  ordenadas.forEach((n, i) => {
+    if (i > 0 && n - ordenadas[i - 1] > 1) resultado.push('...');
+    resultado.push(n);
+  });
+  return resultado;
+};
 
 const PlusCatalog = () => {
   const navigate = useNavigate();
+  const resultadosRef = useRef(null);
   const [busqueda, setBusqueda] = useState('');
   const [plataforma, setPlataforma] = useState('todas');
-  const [disponibilidad, setDisponibilidad] = useState('todos');
-  const [tiendaExpandida, setTiendaExpandida] = useState(false);
-  const [soloExpandido, setSoloExpandido] = useState(false);
-  const [limiteSolo, setLimiteSolo] = useState(PASO_SOLO);
+  const [pagina, setPagina] = useState(1);
 
   const catalogo = useMemo(() => construirCatalogo(games, plusCatalog), []);
 
@@ -56,26 +77,30 @@ const PlusCatalog = () => {
     return catalogo.filter((juego) => {
       if (consulta && !normalizar(juego.title).includes(consulta)) return false;
       if (plataforma !== 'todas' && !juego.platforms.includes(plataforma)) return false;
-      if (disponibilidad === 'tienda' && !juego.enTienda) return false;
-      if (disponibilidad === 'plus' && juego.enTienda) return false;
       return true;
     });
-  }, [catalogo, busqueda, plataforma, disponibilidad]);
+  }, [catalogo, busqueda, plataforma]);
 
-  const enTiendaLista = useMemo(() => filtrados.filter((juego) => juego.enTienda), [filtrados]);
-  const soloPlusLista = useMemo(() => filtrados.filter((juego) => !juego.enTienda), [filtrados]);
+  const totalPaginas = Math.max(1, Math.ceil(filtrados.length / JUEGOS_POR_PAGINA));
+  const paginaActual = Math.min(pagina, totalPaginas);
+  const inicioPagina = (paginaActual - 1) * JUEGOS_POR_PAGINA;
+  const juegosVisibles = filtrados.slice(inicioPagina, inicioPagina + JUEGOS_POR_PAGINA);
+  const paginas = obtenerPaginas(paginaActual, totalPaginas);
 
-  const tiendaVisibles = tiendaExpandida
-    ? enTiendaLista
-    : enTiendaLista.slice(0, LIMITE_TIENDA);
-  const restantesTienda = enTiendaLista.length - tiendaVisibles.length;
+  const cambiarPagina = (nueva) => {
+    if (nueva < 1 || nueva > totalPaginas || nueva === paginaActual) return;
+    setPagina(nueva);
+    resultadosRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
-  const soloVisibles = soloExpandido ? soloPlusLista.slice(0, limiteSolo) : [];
-  const restantesSolo = soloPlusLista.length - soloVisibles.length;
+  const cambiarBusqueda = (valor) => {
+    setBusqueda(valor);
+    setPagina(1);
+  };
 
-  const toggleSolo = () => {
-    setSoloExpandido((abierto) => !abierto);
-    setLimiteSolo(PASO_SOLO);
+  const cambiarPlataforma = (valor) => {
+    setPlataforma(valor);
+    setPagina(1);
   };
 
   return (
@@ -134,8 +159,8 @@ const PlusCatalog = () => {
 
           <p className="plus-comparativa-nota">
             Los juegos marcados con <strong>EN BYTESGAMES</strong> los puedes comprar en la web
-            con el sistema de siempre. Los marcados como <strong>SOLO EN PLUS</strong> se
-            disfrutan únicamente con una suscripción activa.
+            con el sistema de siempre. El resto se disfruta únicamente con una suscripción
+            activa.
           </p>
         </div>
 
@@ -143,7 +168,7 @@ const PlusCatalog = () => {
         {destacados.length > 0 && (
           <div className="plus-destacados">
             <div className="plus-destacados-cabecera">
-              <h3>Destacados que también tenemos</h3>
+              <h3>Destacados</h3>
               <span>En el catálogo Plus y en la tienda</span>
             </div>
             <div className="plus-destacados-fila">
@@ -163,7 +188,7 @@ const PlusCatalog = () => {
           </div>
         )}
 
-        {/* ---------- Buscador ---------- */}
+        {/* ---------- Buscador y plataforma ---------- */}
         <div className="plus-explorador">
           <div className="plus-buscador">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -175,15 +200,15 @@ const PlusCatalog = () => {
             <input
               type="search"
               value={busqueda}
-              onChange={(e) => setBusqueda(e.target.value)}
-              placeholder="Busca entre los 640 juegos: God of War, Resident Evil, Spider-Man..."
+              onChange={(e) => cambiarBusqueda(e.target.value)}
+              placeholder={`Busca entre los ${stats.total} juegos: God of War, Resident Evil, Spider-Man...`}
               aria-label="Buscar un juego en el catálogo de PlayStation Plus"
             />
             {busqueda && (
               <button
                 type="button"
                 className="plus-buscador-limpiar"
-                onClick={() => setBusqueda('')}
+                onClick={() => cambiarBusqueda('')}
                 aria-label="Limpiar búsqueda"
               >
                 ×
@@ -201,24 +226,7 @@ const PlusCatalog = () => {
                     type="button"
                     className={`plus-chip ${plataforma === filtro.id ? 'activo' : ''}`}
                     aria-pressed={plataforma === filtro.id}
-                    onClick={() => setPlataforma(filtro.id)}
-                  >
-                    {filtro.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="plus-grupo-filtro" role="group" aria-label="Filtrar por disponibilidad">
-              <span className="plus-grupo-titulo">Disponibilidad</span>
-              <div className="plus-chips">
-                {FILTROS_DISPONIBILIDAD.map((filtro) => (
-                  <button
-                    key={filtro.id}
-                    type="button"
-                    className={`plus-chip ${disponibilidad === filtro.id ? 'activo' : ''}`}
-                    aria-pressed={disponibilidad === filtro.id}
-                    onClick={() => setDisponibilidad(filtro.id)}
+                    onClick={() => cambiarPlataforma(filtro.id)}
                   >
                     {filtro.label}
                   </button>
@@ -229,206 +237,144 @@ const PlusCatalog = () => {
         </div>
 
         {/* ---------- Resultados ---------- */}
-        <div className="plus-resultados-cabecera">
+        <div className="plus-resultados-cabecera" ref={resultadosRef}>
           <span>
-            {filtrados.length} {filtrados.length === 1 ? 'juego encontrado' : 'juegos encontrados'}
+            {filtrados.length} {filtrados.length === 1 ? 'juego disponible' : 'juegos disponibles'}
           </span>
-          <span>
-            {enTiendaLista.length} en BytesGames · {soloPlusLista.length} solo en Plus
-          </span>
+          {filtrados.length > 0 && (
+            <span>
+              Página {paginaActual} de {totalPaginas}
+            </span>
+          )}
         </div>
 
         {filtrados.length > 0 ? (
           <>
-            {enTiendaLista.length > 0 && (
-              <div className="plus-bloque-tienda">
-                <div className="plus-grid">
-                  {tiendaVisibles.map((juego) => {
-                    const enTienda = juego.enTienda;
-                    return (
-                      <article key={juego.id} className="plus-juego en-tienda">
+            <div className="plus-grid">
+              {juegosVisibles.map((juego) => {
+                const enTienda = juego.enTienda;
+                return (
+                  <article
+                    key={juego.id}
+                    className={`plus-juego ${enTienda ? 'en-tienda' : 'solo-plus'}`}
+                  >
+                    <div className="plus-juego-arte">
+                      {enTienda ? (
                         <button
                           type="button"
-                          className="plus-juego-arte"
+                          className="plus-juego-arte-btn"
                           onClick={() => navigate(rutaDetalles(enTienda.title))}
                           aria-label={`Ver ${juego.title} en la tienda`}
                         >
-                          <img src={enTienda.image} alt={juego.title} loading="lazy" />
+                          <img
+                            src={juego.imageUrl}
+                            alt={juego.title}
+                            loading="lazy"
+                            decoding="async"
+                            onError={(e) => {
+                              const img = e.currentTarget;
+                              if (img.dataset.fallback === '1' || !enTienda.image) return;
+                              img.dataset.fallback = '1';
+                              img.src = enTienda.image;
+                            }}
+                          />
                         </button>
-
-                        <span className="plus-juego-badge tienda">EN BYTESGAMES + PLUS</span>
-
-                        {juego.destacado && <span className="plus-juego-estrella">★</span>}
-
-                        <div className="plus-juego-info">
-                          <h3>{juego.title}</h3>
-                          <div className="plus-juego-plataformas">
-                            {juego.platforms.map((p) => (
-                              <span key={p}>{p}</span>
-                            ))}
-                          </div>
-
-                          <button
-                            type="button"
-                            className="plus-juego-boton"
-                            onClick={() => navigate(rutaDetalles(enTienda.title))}
-                          >
-                            Ver en la tienda
-                          </button>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-
-                {enTiendaLista.length > LIMITE_TIENDA && (
-                  <div className="plus-grid-toggle-wrap">
-                    <button
-                      type="button"
-                      className="plus-ver-mas"
-                      aria-expanded={tiendaExpandida}
-                      onClick={() => setTiendaExpandida((abierta) => !abierta)}
-                    >
-                      <span>
-                        {tiendaExpandida
-                          ? 'Ocultar juegos'
-                          : `Ver los ${enTiendaLista.length} juegos de BytesGames`}
-                      </span>
-                      {!tiendaExpandida && (
-                        <em className="plus-ver-mas-resto">+{restantesTienda} más</em>
+                      ) : (
+                        <img
+                          src={juego.imageUrl}
+                          alt={juego.title}
+                          loading="lazy"
+                          decoding="async"
+                        />
                       )}
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                          d="M12 15.4 5.3 8.7l1.4-1.4L12 12.6l5.3-5.3 1.4 1.4z"
-                          fill="currentColor"
-                        />
-                      </svg>
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
 
-            {soloPlusLista.length > 0 && (
-              <div className={`plus-solo-texto ${soloExpandido ? 'abierto' : ''}`}>
-                <button
-                  type="button"
-                  className="plus-solo-cabecera"
-                  aria-expanded={soloExpandido}
-                  aria-controls="lista-solo-plus"
-                  onClick={toggleSolo}
-                >
-                  <span className="plus-solo-titulo">
-                    <span className="plus-solo-icono" aria-hidden="true">
-                      <svg viewBox="0 0 24 24">
-                        <path
-                          d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"
-                          fill="currentColor"
-                        />
-                      </svg>
-                    </span>
-                    <span className="plus-solo-textos">
-                      <strong>
-                        Solo disponibles con Plus
-                        <em>({soloPlusLista.length})</em>
-                      </strong>
-                      <small>
-                        {soloExpandido
-                          ? 'Pulsa aquí o en el botón de abajo para ocultar la lista'
-                          : 'Pulsa aquí para desplegar la lista completa'}
-                      </small>
-                    </span>
-                  </span>
+                      {enTienda && (
+                        <span className="plus-juego-badge tienda">EN BYTESGAMES</span>
+                      )}
 
-                  <span className="plus-solo-accion">
-                    {soloExpandido ? 'Ocultar lista' : 'Desplegar lista'}
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        d="M12 15.4 5.3 8.7l1.4-1.4L12 12.6l5.3-5.3 1.4 1.4z"
-                        fill="currentColor"
-                      />
-                    </svg>
-                  </span>
-                </button>
-
-                {!soloExpandido && (
-                  <p className="plus-solo-preview">
-                    {soloPlusLista
-                      .slice(0, LIMITE_PREVIEW_SOLO)
-                      .map((juego) => juego.title)
-                      .join(' · ')}
-                    {soloPlusLista.length > LIMITE_PREVIEW_SOLO && (
-                      <>
-                        {' '}
-                        <span className="plus-solo-preview-mas">
-                          y {soloPlusLista.length - LIMITE_PREVIEW_SOLO} juegos más…
+                      {juego.destacado && (
+                        <span className="plus-juego-estrella" aria-hidden="true">
+                          ★
                         </span>
-                      </>
-                    )}
-                  </p>
-                )}
+                      )}
+                    </div>
 
-                {soloExpandido && (
-                  <div id="lista-solo-plus" className="plus-solo-desplegada">
-                    <ul className="plus-solo-lista">
-                      {soloVisibles.map((juego) => (
-                        <li key={juego.id} className="plus-solo-item">
-                          <span className="plus-solo-num">{juego.id}</span>
-                          <span className="plus-solo-nombre">{juego.title}</span>
-                          <span className="plus-solo-plat">
-                            {juego.platforms.join(' · ')}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="plus-juego-info">
+                      <h3 title={juego.title}>{juego.title}</h3>
+                      <div className="plus-juego-plataformas">
+                        {juego.platforms.map((p) => (
+                          <span key={p}>{p}</span>
+                        ))}
+                      </div>
 
-                    <div className="plus-solo-pie">
-                      <span className="plus-solo-contador">
-                        Mostrando {soloVisibles.length} de {soloPlusLista.length} juegos
-                      </span>
-
-                      <div className="plus-solo-acciones">
-                        {restantesSolo > 0 && (
-                          <button
-                            type="button"
-                            className="plus-ver-mas"
-                            onClick={() =>
-                              setLimiteSolo((limite) => limite + PASO_SOLO)
-                            }
-                          >
-                            <span>
-                              Ver más juegos
-                              <em className="plus-ver-mas-resto">
-                                +{Math.min(PASO_SOLO, restantesSolo)}
-                              </em>
-                            </span>
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                              <path
-                                d="M12 15.4 5.3 8.7l1.4-1.4L12 12.6l5.3-5.3 1.4 1.4z"
-                                fill="currentColor"
-                              />
-                            </svg>
-                          </button>
-                        )}
-
+                      {enTienda && (
                         <button
                           type="button"
-                          className="plus-ver-mas secundario"
-                          onClick={toggleSolo}
+                          className="plus-juego-boton"
+                          onClick={() => navigate(rutaDetalles(enTienda.title))}
                         >
-                          <span>Ocultar lista</span>
-                          <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path
-                              d="M12 8.6 18.7 15.3l-1.4 1.4L12 11.4l-5.3 5.3-1.4-1.4z"
-                              fill="currentColor"
-                            />
-                          </svg>
+                          Ver en la tienda
                         </button>
-                      </div>
+                      )}
                     </div>
-                  </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            {totalPaginas > 1 && (
+              <nav className="plus-paginacion" aria-label="Paginación del catálogo Plus">
+                <button
+                  type="button"
+                  className="plus-pagina-flecha"
+                  onClick={() => cambiarPagina(paginaActual - 1)}
+                  disabled={paginaActual === 1}
+                  aria-label="Página anterior"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M15.4 5.3 8.7 12l6.7 6.7-1.4 1.4L5.9 12l8.1-8.1z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </button>
+
+                {paginas.map((item, idx) =>
+                  item === '...' ? (
+                    <span key={`puntos-${idx}`} className="plus-pagina-puntos" aria-hidden="true">
+                      …
+                    </span>
+                  ) : (
+                    <button
+                      key={item}
+                      type="button"
+                      className={`plus-pagina-num ${
+                        item === paginaActual ? 'activa' : ''
+                      }`}
+                      aria-label={`Ir a página ${item}`}
+                      aria-current={item === paginaActual ? 'page' : undefined}
+                      onClick={() => cambiarPagina(item)}
+                    >
+                      {item}
+                    </button>
+                  )
                 )}
-              </div>
+
+                <button
+                  type="button"
+                  className="plus-pagina-flecha"
+                  onClick={() => cambiarPagina(paginaActual + 1)}
+                  disabled={paginaActual === totalPaginas}
+                  aria-label="Página siguiente"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M8.6 5.3 15.3 12l-6.7 6.7 1.4 1.4L18.1 12 10 3.9z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </button>
+              </nav>
             )}
           </>
         ) : (
@@ -443,12 +389,11 @@ const PlusCatalog = () => {
               type="button"
               className="plus-boton-primario"
               onClick={() => {
-                setBusqueda('');
-                setPlataforma('todas');
-                setDisponibilidad('todos');
+                cambiarBusqueda('');
+                cambiarPlataforma('todas');
               }}
             >
-              Ver los 640 juegos
+              Ver los {stats.total} juegos
             </button>
           </div>
         )}
@@ -457,7 +402,8 @@ const PlusCatalog = () => {
           El catálogo de PlayStation Plus rota mes a mes y puede cambiar sin previo aviso.
           Esta lista replica el catálogo oficial de PlayStation Plus (catálogo de juegos,
           clásicos, juegos mensuales y Ubisoft+ Classics) y no garantiza su permanencia.
-          Los juegos marcados como «Solo en Plus» no se venden por separado en BytesGames.
+          Los juegos que no están a la venta en BytesGames se muestran únicamente como
+          referencia del catálogo Plus.
         </p>
       </div>
     </section>

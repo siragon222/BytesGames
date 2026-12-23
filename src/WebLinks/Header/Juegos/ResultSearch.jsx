@@ -6,6 +6,7 @@ import { combos } from '../../DataBaseGames/CombosDatabase';
 import FilterComponent from '../../../components/FilterComponentes/FilterComponent';
 import { CurrencyContext } from '../../../context/CurrencyContext';
 import { ofertaVigente } from '../../../utils/discountDate';
+import { coincideBusqueda } from '../../../utils/busqueda';
 
 const ResultSearch = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -71,10 +72,10 @@ const ResultSearch = () => {
   const filteredGames = allProducts.filter(game => {
     const comboGamesText = (game.comboGames || []).join(' ');
     const matchesSearchTerm = searchTerm === '' ||
-      game.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      game.platforms.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      game.genre.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      comboGamesText.toLowerCase().includes(searchTerm.toLowerCase());
+      coincideBusqueda(game.title, searchTerm) ||
+      coincideBusqueda(game.platforms, searchTerm) ||
+      coincideBusqueda(game.genre, searchTerm) ||
+      coincideBusqueda(comboGamesText, searchTerm);
 
     const matchesConsole = filters.consoles.length === 0 || filters.consoles.some(console => game.platforms.includes(console));
     
