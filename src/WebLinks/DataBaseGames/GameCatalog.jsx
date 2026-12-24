@@ -166,7 +166,7 @@ const GameCatalog = ({ games }) => {
             <div className="pagination" role="navigation" aria-label="Paginación del catálogo">
               <button
                 type="button"
-                className="pagination-nav"
+                className="pagination-nav pagination-edge"
                 onClick={goToFirstPage}
                 disabled={currentPage === 1}
                 aria-label="Ir a la primera página"
@@ -184,22 +184,36 @@ const GameCatalog = ({ games }) => {
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-chevron-left" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
               </button>
-              {visiblePageItems.map((item) => (
-                typeof item === 'number' ? (
-                  <button
-                    key={item}
-                    type="button"
-                    onClick={() => paginate(item)}
-                    className={currentPage === item ? 'active' : ''}
-                    aria-label={`Ir a la página ${item}`}
-                    aria-current={currentPage === item ? 'page' : undefined}
-                  >
-                    {item}
-                  </button>
-                ) : (
-                  <span key={item} className="pagination-ellipsis" aria-hidden="true">…</span>
-                )
-              ))}
+              <div className="pagination-pages">
+                {visiblePageItems.map((item) => (
+                  typeof item === 'number' ? (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => paginate(item)}
+                      className={currentPage === item ? 'active' : ''}
+                      aria-label={`Ir a la página ${item}`}
+                      aria-current={currentPage === item ? 'page' : undefined}
+                    >
+                      {item}
+                    </button>
+                  ) : (
+                    <span key={item} className="pagination-ellipsis" aria-hidden="true">…</span>
+                  )
+                ))}
+              </div>
+              <select
+                className="pagination-mobile-select"
+                value={currentPage}
+                onChange={(event) => setPage(Number(event.target.value))}
+                aria-label="Seleccionar página"
+              >
+                {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
+                  <option key={pageNumber} value={pageNumber}>
+                    Página {pageNumber} de {totalPages}
+                  </option>
+                ))}
+              </select>
               <button
                 type="button"
                 className="pagination-nav"
@@ -212,7 +226,7 @@ const GameCatalog = ({ games }) => {
               </button>
               <button
                 type="button"
-                className="pagination-nav"
+                className="pagination-nav pagination-edge"
                 onClick={goToLastPage}
                 disabled={currentPage === totalPages}
                 aria-label="Ir a la última página"

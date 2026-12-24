@@ -20,6 +20,7 @@
 }
 
 .pagination-container {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -33,6 +34,16 @@
   align-items: center;
   gap: 4px;
   padding: 10px; /* Added padding around the pagination */
+}
+
+.pagination-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination-mobile-select {
+  display: none;
 }
 
 .pagination button {
@@ -92,22 +103,87 @@
 
 /* Estilos para móvil */
 @media (max-width: 768px) {
+  .game-catalog {
+    padding: 1rem 0.5rem 6rem;
+  }
+
   .game-grid {
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 1.5rem; /* Increased gap for more spacing */
     padding: 0.5rem; /* Adjusted padding */
   }
 
+  .pagination-container {
+    margin-top: 12px;
+  }
+
   .pagination {
-    gap: 2px;
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 6px 0;
   }
 
   .pagination button {
-    padding: 8px 10px;
-    margin: 3px;
+    padding: 8px;
+    margin: 0;
+    font-size: 15px;
+    min-width: 40px;
+    min-height: 40px;
+    flex-shrink: 0;
+  }
+
+  .pagination .pagination-edge,
+  .pagination-pages {
+    display: none;
+  }
+
+  .pagination-mobile-select {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    max-width: 190px;
+    height: 40px;
+    padding: 0 30px 0 12px;
+    border: 2px solid #ff0000;
+    border-radius: 10px;
+    background-color: #1f1f1f;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23ff0000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 15px;
+    color: #ffffff;
+    font-family: inherit;
     font-size: 14px;
-    min-width: 38px;
-    min-height: 38px;
+    font-weight: 700;
+    text-align: center;
+    text-align-last: center;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+
+  .pagination-mobile-select:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+
+  .pagination-mobile-select option {
+    background-color: #1f1f1f;
+    color: #ffffff;
+  }
+
+  .pagination-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
 
   .game-catalog h2 {

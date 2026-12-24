@@ -179,7 +179,7 @@ const ResultSearch = () => {
   return (
     <>
       <main>
-        <FilterComponent onFilterChange={handleFilterChange} />
+        <FilterComponent onFilterChange={handleFilterChange} resultCount={filteredGames.length} />
         <GameCatalog games={sortedGames} />
         <section id="ResultSearch">
         </section>

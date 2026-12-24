@@ -2,17 +2,42 @@ import React, { useState, useContext, useEffect, useRef } from 'react';
 import './FilterComponent.css';
 import { CurrencyContext } from '../../context/CurrencyContext';
 
-const FilterComponent = ({ onFilterChange }) => {
+const CONSOLES = ['PS3', 'PS4', 'PS5'];
+
+const GENRES = [
+  'Acción', 'Aventura', 'Arcades', 'Carreras', 'Deportes', 'Estrategia',
+  'Fantasía', 'Horror', 'Lucha', 'Plataformas', 'Shooter', 'Simulación',
+  'RPG', 'MMO', 'Cooperativo', 'Realidad Virtual', 'Indies',
+  'Supervivencia', 'Mundo Abierto', 'Musical'
+];
+
+const SORT_OPTIONS = [
+  { value: 'stock', label: 'Juegos en Stock' },
+  { value: 'nuevo', label: 'Juegos Nuevos' },
+  { value: 'listadaDlc', label: 'Juegos con DLC' },
+  { value: 'asc', label: 'Menor a Mayor' },
+  { value: 'desc', label: 'Mayor a Menor' },
+  { value: 'pegiMenores', label: 'PEGI Para Menores' },
+  { value: 'pegiAdultos', label: 'PEGI Para Adultos' },
+  { value: 'conDescuento', label: 'Con Descuento' }
+];
+
+const toggleValue = (list, value) => (
+  list.includes(value) ? list.filter(item => item !== value) : [...list, value]
+);
+
+const FilterComponent = ({ onFilterChange, resultCount }) => {
   const [consoles, setConsoles] = useState([]);
   const [genres, setGenres] = useState([]);
   const [sortBy, setSortBy] = useState([]);
   const { selectedCurrency } = useContext(CurrencyContext);
 
-  const initialMaxPrice = 200 * selectedCurrency.factor;
   const [priceRange, setPriceRange] = useState({ min: '', max: '' });
   const [collapsedSections, setCollapsedSections] = useState({});
   const [showFilter, setShowFilter] = useState(false);
   const isFirstCurrencyEffect = useRef(true);
+  const maxPrice = 200 * selectedCurrency.factor;
+  const currencySymbol = selectedCurrency.symbol?.trim() || '$';
 
   useEffect(() => {
     const newMaxPrice = 200 * selectedCurrency.factor;
@@ -39,43 +64,67 @@ const FilterComponent = ({ onFilterChange }) => {
     });
   }, [selectedCurrency]);
 
-  const handleConsolesChange = (e) => {
-    const value = e.target.value;
-    setConsoles(prev => {
-      const newConsoles = prev.includes(value) ? [] : [value];
-      onFilterChange({ consoles: newConsoles, genres, sortBy, priceRange });
-      return newConsoles;
-    });
+  // Bloquear el scroll de fondo y permitir cerrar con Escape mientras el panel está abierto.
+  useEffect(() => {
+    if (!showFilter) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setShowFilter(false);
+    };
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [showFilter]);
+
+  const handleConsolesToggle = (value) => {
+    const newConsoles = toggleValue(consoles, value);
+    setConsoles(newConsoles);
+    onFilterChange({ consoles: newConsoles, genres, sortBy, priceRange });
   };
 
-  const handleGenresChange = (e) => {
-    const value = e.target.value;
-    setGenres(prev => {
-      const newGenres = prev.includes(value) ? [] : [value];
-      onFilterChange({ consoles, genres: newGenres, sortBy, priceRange });
-      return newGenres;
-    });
+  const handleGenresToggle = (value) => {
+    const newGenres = toggleValue(genres, value);
+    setGenres(newGenres);
+    onFilterChange({ consoles, genres: newGenres, sortBy, priceRange });
   };
 
-  const handleSortChange = (e) => {
-    const value = e.target.value;
-    setSortBy(prev => {
-      const newSortBy = prev.includes(value) ? [] : [value];
-      onFilterChange({ consoles, genres, sortBy: newSortBy, priceRange });
-      return newSortBy;
-    });
+  const handleSortToggle = (value) => {
+    let newSortBy;
+    if (sortBy.includes(value)) {
+      newSortBy = sortBy.filter(item => item !== value);
+    } else if (value === 'asc' || value === 'desc') {
+      // El orden por precio es excluyente: asc o desc.
+      newSortBy = [...sortBy.filter(item => item !== 'asc' && item !== 'desc'), value];
+    } else {
+      newSortBy = [...sortBy, value];
+    }
+
+    setSortBy(newSortBy);
+    onFilterChange({ consoles, genres, sortBy: newSortBy, priceRange });
   };
 
   const handlePriceRangeChange = (e) => {
     const { name, value } = e.target;
-    setPriceRange(prev => {
-      const newPriceRange = { ...prev, [name]: value };
+    const newPriceRange = { ...priceRange, [name]: value };
+    setPriceRange(newPriceRange);
 
-      const minVal = name === 'min' ? (value === '' ? 0 : parseFloat(value)) : (prev.min === '' ? 0 : parseFloat(prev.min));
-      const maxVal = name === 'max' ? (value === '' ? (200 * selectedCurrency.factor) : parseFloat(value)) : (prev.max === '' ? (200 * selectedCurrency.factor) : parseFloat(prev.max));
+    const minVal = newPriceRange.min === '' ? 0 : parseFloat(newPriceRange.min);
+    const maxVal = newPriceRange.max === '' ? maxPrice : parseFloat(newPriceRange.max);
 
-      onFilterChange({ consoles, genres, sortBy, priceRange: { min: minVal, max: maxVal } });
-      return newPriceRange;
+    onFilterChange({
+      consoles,
+      genres,
+      sortBy,
+      priceRange: {
+        min: Number.isFinite(minVal) ? minVal : 0,
+        max: Number.isFinite(maxVal) ? maxVal : maxPrice,
+      },
     });
   };
 
@@ -83,8 +132,8 @@ const FilterComponent = ({ onFilterChange }) => {
     setConsoles([]);
     setGenres([]);
     setSortBy([]);
-    setPriceRange({ min: '', max: 200 * selectedCurrency.factor });
-    onFilterChange({ consoles: [], genres: [], sortBy: [], priceRange: { min: 0, max: 200 * selectedCurrency.factor } });
+    setPriceRange({ min: '', max: maxPrice });
+    onFilterChange({ consoles: [], genres: [], sortBy: [], priceRange: { min: 0, max: maxPrice } });
   };
 
   const toggleSection = (sectionName) => {
@@ -98,158 +147,197 @@ const FilterComponent = ({ onFilterChange }) => {
     setShowFilter(prev => !prev);
   };
 
+  const closeFilters = () => setShowFilter(false);
+
+  const hasCustomPrice =
+    (priceRange.min !== '' && parseFloat(priceRange.min) > 0) ||
+    (priceRange.max !== '' && Math.abs(parseFloat(priceRange.max) - maxPrice) > 0.001);
+  const activeFilterCount = consoles.length + genres.length + sortBy.length + (hasCustomPrice ? 1 : 0);
+
+  const renderSectionToggle = (sectionName, label) => (
+    <button
+      type="button"
+      className="filter-section-toggle"
+      onClick={() => toggleSection(sectionName)}
+      aria-expanded={!collapsedSections[sectionName]}
+    >
+      <span>{label}</span>
+      <span className={`toggle-icon ${collapsedSections[sectionName] ? 'collapsed' : ''}`} aria-hidden="true">⌄</span>
+    </button>
+  );
+
   return (
     <div className="filter-wrapper">
-      <button className="filter-toggle-button" onClick={toggleFilterVisibility}>
-        <span className="filter-button-icon">&#9776;</span>
-        Filtro
+      <button
+        type="button"
+        className={`filter-toggle-button ${showFilter ? 'is-open' : ''}`}
+        onClick={toggleFilterVisibility}
+        aria-expanded={showFilter}
+        aria-controls="catalog-filter-panel"
+        aria-label={activeFilterCount > 0 ? `Abrir filtros, ${activeFilterCount} activos` : 'Abrir filtros'}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+        </svg>
+        <span className="filter-toggle-label">Filtros</span>
+        {activeFilterCount > 0 && (
+          <span className="filter-active-count">{activeFilterCount}</span>
+        )}
       </button>
-      <div className={`filter-component ${showFilter ? '' : 'collapsed'}`}>
-        <div className="filter-group">
-          <div className="filter-section">
-            <h3 onClick={() => toggleSection('consoles')}>Consolas</h3>
-            <div className={`filter-content ${collapsedSections.consoles ? 'collapsed' : ''}`}>
-              {['PS3', 'PS4', 'PS5'].map(console => (
-                <label key={console}>
-                  <input
-                    type="checkbox"
-                    value={console}
-                    checked={consoles.includes(console)}
-                    onChange={handleConsolesChange}
-                  />
-                  {console}
-                </label>
-              ))}
+
+      <div
+        className={`filter-overlay ${showFilter ? 'open' : ''}`}
+        onClick={closeFilters}
+        aria-hidden={!showFilter}
+      >
+        <aside
+          id="catalog-filter-panel"
+          className={`filter-component ${showFilter ? 'open' : ''}`}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Filtros de búsqueda"
+          onClick={(event) => event.stopPropagation()}
+        >
+          <div className="filter-panel-header">
+            <div>
+              <h2>Filtros</h2>
+              <p>Encuentra tu próximo juego</p>
+            </div>
+            <button
+              type="button"
+              className="filter-close-button"
+              onClick={closeFilters}
+              aria-label="Cerrar filtros"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div className="filter-panel-body">
+            <div className="filter-group">
+              <section className="filter-section">
+                {renderSectionToggle('consoles', 'Consolas')}
+                <div className={`filter-content ${collapsedSections.consoles ? 'collapsed' : ''}`}>
+                  <div className="filter-chips">
+                    {CONSOLES.map(console => {
+                      const selected = consoles.includes(console);
+                      return (
+                        <label key={console} className={`filter-chip ${selected ? 'selected' : ''}`}>
+                          <input
+                            type="checkbox"
+                            value={console}
+                            checked={selected}
+                            onChange={() => handleConsolesToggle(console)}
+                          />
+                          <span>{console}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              </section>
+
+              <section className="filter-section">
+                {renderSectionToggle('price', 'Precio')}
+                <div className={`filter-content ${collapsedSections.price ? 'collapsed' : ''}`}>
+                  <div className="price-range">
+                    <span className="price-range-label">Entre</span>
+                    <label className="price-input-wrapper">
+                      <span className="price-currency">{currencySymbol}</span>
+                      <input
+                        type="number"
+                        inputMode="decimal"
+                        step="any"
+                        name="min"
+                        value={priceRange.min}
+                        onChange={handlePriceRangeChange}
+                        min={0}
+                        max={maxPrice}
+                        placeholder="0"
+                        aria-label="Precio mínimo"
+                      />
+                    </label>
+                    <span className="price-range-label">y</span>
+                    <label className="price-input-wrapper">
+                      <span className="price-currency">{currencySymbol}</span>
+                      <input
+                        type="number"
+                        inputMode="decimal"
+                        step="any"
+                        name="max"
+                        value={priceRange.max}
+                        onChange={handlePriceRangeChange}
+                        min={0}
+                        max={maxPrice}
+                        placeholder={String(maxPrice)}
+                        aria-label="Precio máximo"
+                      />
+                    </label>
+                  </div>
+                </div>
+              </section>
+
+              <section className="filter-section">
+                {renderSectionToggle('genres', 'Género')}
+                <div className={`filter-content ${collapsedSections.genres ? 'collapsed' : ''}`}>
+                  <div className="filter-chips">
+                    {GENRES.map(genre => {
+                      const selected = genres.includes(genre);
+                      return (
+                        <label key={genre} className={`filter-chip ${selected ? 'selected' : ''}`}>
+                          <input
+                            type="checkbox"
+                            value={genre}
+                            checked={selected}
+                            onChange={() => handleGenresToggle(genre)}
+                          />
+                          <span>{genre}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              </section>
+
+              <section className="filter-section">
+                {renderSectionToggle('sortBy', 'Ordenar por')}
+                <div className={`filter-content ${collapsedSections.sortBy ? 'collapsed' : ''}`}>
+                  <div className="filter-chips">
+                    {SORT_OPTIONS.map(option => {
+                      const selected = sortBy.includes(option.value);
+                      return (
+                        <label key={option.value} className={`filter-chip ${selected ? 'selected' : ''}`}>
+                          <input
+                            type="checkbox"
+                            value={option.value}
+                            checked={selected}
+                            onChange={() => handleSortToggle(option.value)}
+                          />
+                          <span>{option.label}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              </section>
             </div>
           </div>
 
-          <div className="filter-section">
-            <h3 onClick={() => toggleSection('genres')}>Género</h3>
-            <div className={`filter-content genres ${collapsedSections.genres ? 'collapsed' : ''}`}>
-              {[
-                'Acción', 'Aventura', 'Arcades', 'Carreras', 'Deportes', 'Estrategia',
-                'Fantasía', 'Horror', 'Lucha', 'Plataformas', 'Shooter', 'Simulación',
-                'RPG', 'MMO', 'Cooperativo', 'Realidad Virtual', 'Indies',
-                'Supervivencia', 'Mundo Abierto', 'Musical'
-              ].map(genre => (
-                <label key={genre}>
-                  <input
-                    type="checkbox"
-                    value={genre}
-                    checked={genres.includes(genre)}
-                    onChange={handleGenresChange}
-                  />
-                  {genre}
-                </label>
-              ))}
-            </div>
+          <div className="filter-panel-footer">
+            <button type="button" className="filter-reset-button" onClick={resetFilters}>
+              Limpiar filtros
+            </button>
+            <button type="button" className="filter-apply-button" onClick={closeFilters}>
+              Ver resultados{typeof resultCount === 'number' ? ` (${resultCount})` : ''}
+            </button>
           </div>
-
-          <div className="filter-section">
-            <h3 onClick={() => toggleSection('sortBy')}>Ordenar por</h3>
-            <div className={`filter-content ${collapsedSections.sortBy ? 'collapsed' : ''}`}>              
-              <label>
-                <input
-                  type="checkbox"
-                  value="stock"
-                  checked={sortBy.includes('stock')}
-                  onChange={handleSortChange}
-                />
-                Juegos en Stock
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  value="nuevo"
-                  checked={sortBy.includes('nuevo')}
-                  onChange={handleSortChange}
-                />
-                Juegos Nuevos
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  value="listadaDlc"
-                  checked={sortBy.includes('listadaDlc')}
-                  onChange={handleSortChange}
-                />
-                Juegos con DLC
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  value="asc"
-                  checked={sortBy.includes('asc')}
-                  onChange={handleSortChange}
-                />
-                Menor a Mayor
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  value="desc"
-                  checked={sortBy.includes('desc')}
-                  onChange={handleSortChange}
-                />
-                Mayor a Menor
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  value="pegiMenores"
-                  checked={sortBy.includes('pegiMenores')}
-                  onChange={handleSortChange}
-                />
-                PEGI Para Menores
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  value="pegiAdultos"
-                  checked={sortBy.includes('pegiAdultos')}
-                  onChange={handleSortChange}
-                />
-                PEGI Para Adultos
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  value="conDescuento"
-                  checked={sortBy.includes('conDescuento')}
-                  onChange={handleSortChange}
-                />
-                Con Descuento
-              </label>
-            </div>
-          </div>
-
-          <div className="filter-section">
-            <h3>Rango de Precio</h3>
-            <input
-              type="number"
-              name="min"
-              value={priceRange.min}
-              onChange={handlePriceRangeChange}
-              min={0 * selectedCurrency.factor}
-              max={200 * selectedCurrency.factor}
-              placeholder="DESDE"
-            />
-            <input
-              type="number"
-              name="max"
-              value={priceRange.max}
-              onChange={handlePriceRangeChange}
-              min={0 * selectedCurrency.factor}
-              max={200 * selectedCurrency.factor}
-              placeholder="HASTA"
-            />
-          </div>
-
-          <button onClick={resetFilters} className="apply-filters-button">Restablecer Filtros</button>
-        </div>
+        </aside>
       </div>
     </div>
   );
 };
 
-export default FilterComponent; 
+export default FilterComponent;
