@@ -541,7 +541,7 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
         </div>
       )}
 
-      {pesosProducto.length > 0 && (
+      {(selectedPlayStationConsole || selectedXboxConsole || selectedPcLauncher) && pesosProducto.length > 0 && (
         <div className="peso-instalacion">
           <h3 className="section-title">Peso de instalación</h3>
           <div className="peso-badges">
