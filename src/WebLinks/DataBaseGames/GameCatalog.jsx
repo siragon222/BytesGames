@@ -1,117 +1,135 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import Card from '../../components/Card';
 import './GameCatalog.css';
 import logo from '../../assets/mando_fail_seach.svg'; // Importar el logo
 
+const PAGE_PARAM = 'pagina';
+const MAX_PAGES_VISIBLE = 7;
+
+const getGamesPerPage = () => (
+  typeof window !== 'undefined' && window.innerWidth <= 768 ? 8 : 15
+);
+
+const parseReleaseDate = (dateString) => {
+  if (!dateString) return new Date(0);
+  const text = String(dateString).replace(' de ', ' ').replace(' de ', ' ');
+  const parts = text.split(' ');
+  if (parts.length === 1) {
+    const soloAnio = parseInt(parts[0], 10);
+    return Number.isNaN(soloAnio) ? new Date(0) : new Date(soloAnio, 0, 1);
+  }
+  const monthNames = {
+    enero: 0, febrero: 1, marzo: 2, abril: 3, mayo: 4, junio: 5,
+    julio: 6, agosto: 7, septiembre: 8, octubre: 9, noviembre: 10, diciembre: 11
+  };
+  const day = parseInt(parts[0], 10);
+  const month = monthNames[parts[1]?.toLowerCase()];
+  const year = parseInt(parts[2], 10);
+  if (Number.isNaN(day) || month === undefined || Number.isNaN(year)) return new Date(0);
+  return new Date(year, month, day);
+};
+
+const sortGames = (games) => [...games].sort((a, b) => {
+  // Disponibles primero, agotados al final; dentro de cada grupo, más recientes primero.
+  const agotadoA = a.stock === 'no' ? 1 : 0;
+  const agotadoB = b.stock === 'no' ? 1 : 0;
+  if (agotadoA !== agotadoB) return agotadoA - agotadoB;
+  return parseReleaseDate(b.releaseDate) - parseReleaseDate(a.releaseDate);
+});
+
+const buildPageItems = (currentPage, totalPages) => {
+  if (totalPages <= MAX_PAGES_VISIBLE) {
+    return Array.from({ length: totalPages }, (_, i) => i + 1);
+  }
+
+  const items = [1];
+  const start = Math.max(2, Math.min(currentPage - 1, totalPages - 3));
+  const end = Math.min(totalPages - 1, Math.max(currentPage + 1, 4));
+
+  if (start > 2) items.push('ellipsis-start');
+  for (let page = start; page <= end; page += 1) items.push(page);
+  if (end < totalPages - 1) items.push('ellipsis-end');
+  items.push(totalPages);
+
+  return items;
+};
+
 const GameCatalog = ({ games }) => {
-  console.log('Juegos recibidos:', games); // Verificar los juegos recibidos
-  const [currentPage, setCurrentPage] = useState(1);
-  const [gamesPerPage, setGamesPerPage] = useState(15); // Juegos por pantalla en PC
-  const [currentGames, setCurrentGames] = useState([]);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [gamesPerPage, setGamesPerPage] = useState(getGamesPerPage);
+  const catalogRef = useRef(null);
+  const pendingScrollRef = useRef(false);
 
-  // Reiniciar la página a 1 cuando cambia la lista de juegos o los juegos por página
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [games, gamesPerPage]);
+  const sortedGames = useMemo(() => sortGames(games), [games]);
+  const totalPages = Math.max(1, Math.ceil(sortedGames.length / gamesPerPage));
 
-  // Calcular los juegos a mostrar cuando cambia la página o la lista de juegos
-  useEffect(() => {
-    // Sort games: available first, sold out at the end; within each group
-    // sort by releaseDate in descending order (most recent first)
-    const sortedGames = [...games].sort((a, b) => {
-      const agotadoA = a.stock === 'no' ? 1 : 0;
-      const agotadoB = b.stock === 'no' ? 1 : 0;
-      if (agotadoA !== agotadoB) return agotadoA - agotadoB;
+  // La página actual se deriva de la URL para que sobreviva al botón Atrás.
+  const rawPage = searchParams.get(PAGE_PARAM);
+  const parsedPage = parseInt(rawPage ?? '1', 10);
+  const requestedPage = Number.isFinite(parsedPage) && parsedPage >= 1 ? parsedPage : 1;
+  const currentPage = Math.min(requestedPage, totalPages);
 
-      const parseDate = (dateString) => {
-        if (!dateString) return new Date(0);
-        const text = String(dateString).replace(' de ', ' ').replace(' de ', ' ');
-        const parts = text.split(' ');
-        if (parts.length === 1) {
-          const soloAnio = parseInt(parts[0], 10);
-          return Number.isNaN(soloAnio) ? new Date(0) : new Date(soloAnio, 0, 1);
-        }
-        const monthNames = {
-          enero: 0, febrero: 1, marzo: 2, abril: 3, mayo: 4, junio: 5,
-          julio: 6, agosto: 7, septiembre: 8, octubre: 9, noviembre: 10, diciembre: 11
-        };
-        const day = parseInt(parts[0], 10);
-        const month = monthNames[parts[1]?.toLowerCase()];
-        const year = parseInt(parts[2], 10);
-        if (Number.isNaN(day) || month === undefined || Number.isNaN(year)) return new Date(0);
-        return new Date(year, month, day);
-      };
-      return parseDate(b.releaseDate) - parseDate(a.releaseDate);
-    });
-
+  const currentGames = useMemo(() => {
     const indexOfLastGame = currentPage * gamesPerPage;
-    const indexOfFirstGame = indexOfLastGame - gamesPerPage;
-    setCurrentGames(sortedGames.slice(indexOfFirstGame, indexOfLastGame));
-  }, [currentPage, games, gamesPerPage]);
+    return sortedGames.slice(indexOfLastGame - gamesPerPage, indexOfLastGame);
+  }, [sortedGames, currentPage, gamesPerPage]);
 
-  // Cambiar de página
-  const paginate = (pageNumber) => setCurrentPage(pageNumber);
-  const totalPages = Math.ceil(games.length / gamesPerPage);
+  // Mantener la URL canónica: sin "pagina" en la página 1 y con un valor válido.
+  useEffect(() => {
+    if (rawPage === null) return;
+    const canonical = currentPage === 1 ? null : String(currentPage);
+    if (rawPage === canonical) return;
 
-  // Calculate the range of pages to display
-  const getVisiblePageNumbers = () => {
-    const maxPagesToShow = 5;
-    let startPage, endPage;
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (canonical === null) next.delete(PAGE_PARAM);
+      else next.set(PAGE_PARAM, canonical);
+      return next;
+    }, { replace: true });
+  }, [rawPage, currentPage, setSearchParams]);
 
-    if (totalPages <= maxPagesToShow) {
-      // Less than maxPagesToShow total pages so show all
-      startPage = 1;
-      endPage = totalPages;
-    } else {
-      // More than maxPagesToShow total pages so calculate start and end pages
-      const maxPagesBeforeCurrentPage = Math.floor(maxPagesToShow / 2);
-      const maxPagesAfterCurrentPage = Math.ceil(maxPagesToShow / 2) - 1;
-      if (currentPage <= maxPagesBeforeCurrentPage) {
-        // Current page near the start
-        startPage = 1;
-        endPage = maxPagesToShow;
-      } else if (currentPage + maxPagesAfterCurrentPage >= totalPages) {
-        // Current page near the end
-        startPage = totalPages - maxPagesToShow + 1;
-        endPage = totalPages;
-      } else {
-        // Current page somewhere in the middle
-        startPage = currentPage - maxPagesBeforeCurrentPage;
-        endPage = currentPage + maxPagesAfterCurrentPage;
-      }
-    }
+  // Al cambiar de página, subir hasta el inicio del catálogo.
+  useEffect(() => {
+    if (!pendingScrollRef.current) return;
+    pendingScrollRef.current = false;
+    catalogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [currentPage]);
 
-    return Array.from({ length: (endPage + 1) - startPage }, (_, i) => startPage + i);
-  };
-
-  const visiblePageNumbers = getVisiblePageNumbers();
-
-  const goToPrevPage = () => {
-    setCurrentPage(prev => Math.max(1, prev - 1));
-  };
-
-  const goToNextPage = () => {
-    setCurrentPage(prev => Math.min(totalPages, prev + 1));
-  };
-
-  // Ajustar el número de juegos por pantalla según el tamaño de la pantalla
+  // Ajustar el número de juegos por pantalla según el tamaño de la pantalla.
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth <= 768) {
-        setGamesPerPage(8); // Menos juegos en móvil
-      } else {
-        setGamesPerPage(15); // Cambiado de 16 a 20
-      }
+      const next = getGamesPerPage();
+      setGamesPerPage((prev) => (prev === next ? prev : next));
     };
 
     window.addEventListener('resize', handleResize);
-    handleResize(); // Llamar al inicio para establecer el valor inicial
-
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  const setPage = (pageNumber) => {
+    const nextPage = Math.min(Math.max(1, pageNumber), totalPages);
+    if (nextPage === currentPage) return;
+
+    pendingScrollRef.current = true;
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (nextPage === 1) next.delete(PAGE_PARAM);
+      else next.set(PAGE_PARAM, String(nextPage));
+      return next;
+    });
+  };
+
+  const paginate = (pageNumber) => setPage(pageNumber);
+  const goToPrevPage = () => setPage(currentPage - 1);
+  const goToNextPage = () => setPage(currentPage + 1);
+  const goToFirstPage = () => setPage(1);
+  const goToLastPage = () => setPage(totalPages);
+
+  const visiblePageItems = buildPageItems(currentPage, totalPages);
+
   return (
-    <div className="game-catalog">
+    <div className="game-catalog" ref={catalogRef}>
       {games.length === 0 ? (
         <div className="no-games-message">
           <img src={logo} alt="Logo" className="no-games-logo" />
@@ -144,22 +162,66 @@ const GameCatalog = ({ games }) => {
               />
             ))}
           </div>
-          <div className="pagination">
-            <button onClick={goToPrevPage} disabled={currentPage === 1}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            </button>
-            {visiblePageNumbers.map((pageNumber) => (
+          <div className="pagination-container">
+            <div className="pagination" role="navigation" aria-label="Paginación del catálogo">
               <button
-                key={pageNumber}
-                onClick={() => paginate(pageNumber)}
-                className={currentPage === pageNumber ? 'active' : ''}
+                type="button"
+                className="pagination-nav"
+                onClick={goToFirstPage}
+                disabled={currentPage === 1}
+                aria-label="Ir a la primera página"
+                title="Primera página"
               >
-                {pageNumber}
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-chevrons-left" aria-hidden="true"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
               </button>
-            ))}
-            <button onClick={goToNextPage} disabled={currentPage === totalPages}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="feather feather-chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
+              <button
+                type="button"
+                className="pagination-nav"
+                onClick={goToPrevPage}
+                disabled={currentPage === 1}
+                aria-label="Página anterior"
+                title="Página anterior"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-chevron-left" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              {visiblePageItems.map((item) => (
+                typeof item === 'number' ? (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => paginate(item)}
+                    className={currentPage === item ? 'active' : ''}
+                    aria-label={`Ir a la página ${item}`}
+                    aria-current={currentPage === item ? 'page' : undefined}
+                  >
+                    {item}
+                  </button>
+                ) : (
+                  <span key={item} className="pagination-ellipsis" aria-hidden="true">…</span>
+                )
+              ))}
+              <button
+                type="button"
+                className="pagination-nav"
+                onClick={goToNextPage}
+                disabled={currentPage === totalPages}
+                aria-label="Página siguiente"
+                title="Página siguiente"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-chevron-right" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+              <button
+                type="button"
+                className="pagination-nav"
+                onClick={goToLastPage}
+                disabled={currentPage === totalPages}
+                aria-label="Ir a la última página"
+                title="Última página"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-chevrons-right" aria-hidden="true"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+              </button>
+            </div>
+            <p className="pagination-status" aria-live="polite">Página {currentPage} de {totalPages}</p>
           </div>
         </>
       )}
@@ -167,4 +229,4 @@ const GameCatalog = ({ games }) => {
   );
 };
 
-export default GameCatalog; 
+export default GameCatalog;

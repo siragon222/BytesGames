@@ -2,6 +2,7 @@
   padding: 2rem;
   background-color: #1a1a1a;
   color: #ffffff;
+  scroll-margin-top: 100px;
 }
 
 .game-catalog h2 {
@@ -18,10 +19,19 @@
   padding: 5rem;
 }
 
+.pagination-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
+
 .pagination {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  margin-top: 20px;
+  align-items: center;
+  gap: 4px;
   padding: 10px; /* Added padding around the pagination */
 }
 
@@ -33,22 +43,51 @@
   margin: 5px; /* Added vertical margin for spacing on all sides */
   color: #fff; /* Texto blanco */
   cursor: pointer; /* Cursor de puntero */
-  transition: background-color 0.3s ease, transform 0.3s ease; /* Transiciones suaves */
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease; /* Transiciones suaves */
   font-size: 16px; /* Tamaño de fuente */
   display: flex; /* Enable flexbox for centering */
   justify-content: center; /* Center horizontally */
   align-items: center; /* Center vertically */
+  min-width: 44px;
+  min-height: 44px;
 }
 
-.pagination button:hover {
+.pagination button:not(:disabled):hover {
   background-color: #ff4500; /* Fondo naranja al pasar el mouse */
   border-color: #ff4500; /* Borde naranja al pasar el mouse */
+}
+
+.pagination button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.pagination button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .pagination button.active {
   background-color: #ff0000; /* Fondo rojo para el botón activo */
   transform: scale(1.05); /* Efecto de escala para el botón activo */
   font-weight: bold; /* Texto en negrita */
+}
+
+.pagination button.active:not(:disabled):hover {
+  background-color: #ff0000;
+  border-color: #ff0000;
+}
+
+.pagination-ellipsis {
+  color: #ffffff;
+  padding: 0 4px;
+  user-select: none;
+}
+
+.pagination-status {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #a09f9f;
 }
 
 /* Estilos para móvil */
@@ -60,7 +99,15 @@
   }
 
   .pagination {
-    flex-wrap: wrap;
+    gap: 2px;
+  }
+
+  .pagination button {
+    padding: 8px 10px;
+    margin: 3px;
+    font-size: 14px;
+    min-width: 38px;
+    min-height: 38px;
   }
 
   .game-catalog h2 {

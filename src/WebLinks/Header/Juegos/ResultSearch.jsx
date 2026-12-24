@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useContext } from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { useState, useEffect, useContext, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import GameCatalog from '../../DataBaseGames/GameCatalog';
 import { games } from '../../DataBaseGames/GameDatabase';
 import { combos } from '../../DataBaseGames/CombosDatabase';
@@ -20,7 +20,15 @@ const ResultSearch = () => {
     sortBy: [],
     priceRange: { min: 0, max: 200 * selectedCurrency.factor }, // Initialize max with converted value
   });
-  const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // Clave con los parámetros de búsqueda/filtros que llegan por URL, sin la página.
+  // Así, cambiar de página no reinicia los filtros seleccionados en pantalla.
+  const filterSearchKey = useMemo(() => {
+    const relevant = new URLSearchParams(searchParams);
+    relevant.delete('pagina');
+    return relevant.toString();
+  }, [searchParams]);
 
   // Update filters.priceRange when selectedCurrency changes
   useEffect(() => {
@@ -32,44 +40,57 @@ const ResultSearch = () => {
 
   // Obtener el término de búsqueda de la URL y los filtros
   useEffect(() => {
-    const queryParams = new URLSearchParams(location.search);
+    const queryParams = new URLSearchParams(filterSearchKey);
     const term = queryParams.get('q') || '';
     const sortByParam = queryParams.get('sortBy');
     const tipoParam = queryParams.get('tipo') || '';
     const precioParam = queryParams.get('precio');
     const precioNum = precioParam !== null ? parseFloat(precioParam) : NaN;
+    const precioURL = Number.isNaN(precioNum) ? null : precioNum;
 
-    setSearchTerm(term);
-    setFiltroTipo(tipoParam);
-    setFiltroPrecio(Number.isNaN(precioNum) ? null : precioNum);
+    setSearchTerm(prev => (prev === term ? prev : term));
+    setFiltroTipo(prev => (prev === tipoParam ? prev : tipoParam));
+    setFiltroPrecio(prev => (prev === precioURL ? prev : precioURL));
 
     setFilters(prevFilters => {
-      let newSortBy = prevFilters.sortBy;
+      let newSortBy;
       if (sortByParam) {
         newSortBy = sortByParam.split(','); // Assuming multiple sort options can be comma-separated
-      } else if (prevFilters.sortBy.includes('conDescuento') && !sortByParam) {
+      } else if (prevFilters.sortBy.includes('conDescuento')) {
         // If 'conDescuento' was previously active but no sortBy param is now present, deactivate it
         newSortBy = prevFilters.sortBy.filter(item => item !== 'conDescuento');
       } else {
         newSortBy = []; // Reset sortBy if no parameter is present
       }
 
-      return {
-        ...prevFilters,
-        sortBy: newSortBy,
-      };
+      const sameSort =
+        newSortBy.length === prevFilters.sortBy.length &&
+        newSortBy.every((item, index) => item === prevFilters.sortBy[index]);
+
+      return sameSort ? prevFilters : { ...prevFilters, sortBy: newSortBy };
     });
-  }, [location.search, selectedCurrency]); // Add selectedCurrency as dependency for priceRange update
+  }, [filterSearchKey]);
 
   const handleFilterChange = (newFilters) => {
     setFilters(newFilters);
+
+    // Al cambiar un filtro se vuelve a la página 1 del catálogo.
+    if (!searchParams.has('pagina')) return;
+    setSearchParams(prev => {
+      const next = new URLSearchParams(prev);
+      next.delete('pagina');
+      return next;
+    }, { replace: true });
   };
 
   // Juegos + combos disponibles en el catálogo (excluye los ocultos)
-  const allProducts = [...games, ...combos].filter(producto => producto.Oculto !== 'si');
+  const allProducts = useMemo(
+    () => [...games, ...combos].filter(producto => producto.Oculto !== 'si'),
+    []
+  );
 
   // Filtrar los juegos basados en el término de búsqueda y los filtros aplicados
-  const filteredGames = allProducts.filter(game => {
+  const filteredGames = useMemo(() => allProducts.filter(game => {
     const comboGamesText = (game.comboGames || []).join(' ');
     const matchesSearchTerm = searchTerm === '' ||
       coincideBusqueda(game.title, searchTerm) ||
@@ -128,10 +149,10 @@ const ResultSearch = () => {
     });
 
     return matchesSearchTerm && matchesConsole && matchesGenre && matchesPrice && matchesSortBy && matchesTipo && matchesPrecioURL;
-  });
+  }), [allProducts, searchTerm, filtroTipo, filtroPrecio, filters, selectedCurrency]);
 
   // Sorting logic based on price, if selected
-  const sortedGames = [...filteredGames].sort((a, b) => {
+  const sortedGames = useMemo(() => [...filteredGames].sort((a, b) => {
     const getEffectivePrice = (gameObj) => {
       const priceUSD = parseFloat(gameObj.price.replace('$', ''));
       let effectivePriceUSD = priceUSD;
@@ -153,7 +174,7 @@ const ResultSearch = () => {
       return priceB - priceA;
     }
     return 0;
-  });
+  }), [filteredGames, filters.sortBy, selectedCurrency]);
 
   return (
     <>

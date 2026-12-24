@@ -1,4 +1,4 @@
-import React, { useState, useContext, useEffect } from 'react';
+import React, { useState, useContext, useEffect, useRef } from 'react';
 import './FilterComponent.css';
 import { CurrencyContext } from '../../context/CurrencyContext';
 
@@ -12,6 +12,7 @@ const FilterComponent = ({ onFilterChange }) => {
   const [priceRange, setPriceRange] = useState({ min: '', max: '' });
   const [collapsedSections, setCollapsedSections] = useState({});
   const [showFilter, setShowFilter] = useState(false);
+  const isFirstCurrencyEffect = useRef(true);
 
   useEffect(() => {
     const newMaxPrice = 200 * selectedCurrency.factor;
@@ -19,6 +20,14 @@ const FilterComponent = ({ onFilterChange }) => {
       min: prev.min === '' ? '' : prev.min,
       max: newMaxPrice,
     }));
+
+    // En el montaje inicial ResultSearch ya parte con el rango por defecto.
+    // Evita avisar al padre y resetear la página restaurada al volver con Atrás.
+    if (isFirstCurrencyEffect.current) {
+      isFirstCurrencyEffect.current = false;
+      return;
+    }
+
     onFilterChange({
       consoles,
       genres,
