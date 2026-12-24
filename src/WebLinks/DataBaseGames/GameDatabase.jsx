@@ -7541,7 +7541,7 @@ export const games = [
 
   // ==========================================================
   //  RESIDENT EVIL 9 · HASTA EL 7 DE ENERO DE 2027
-  //  Solo licencia Principal PS4 y PS5.
+  //  Solo licencia Principal PS5.
   // ==========================================================
   {
     id: 116,
@@ -7577,14 +7577,10 @@ export const games = [
     editions: {
       Ocultar: "si",
       PlayStation: {},
-      PS4: {Ocultar: "si"},
       PS5: {Ocultar: "si"}
     },
     licensePrices: {
       PlayStation: {},
-      PS4: {
-        Principal: { price: 80, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'si' },
-      },
       PS5: {
         Principal: { price: 80, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'si' },
       },
