@@ -26,7 +26,7 @@ export const games = [
     trailerId: "ssrNcwxALS4",
     Lenguaje: "Ingles",
     platforms: "PS4, PS5",
-    sizes: { PS4: 105, PS5: 95 },
+    sizes: { PS4: 93.2, PS5: 85.4 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -137,7 +137,7 @@ export const games = [
     trailerId: "gOqWdznjzy0",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 9, PS5: 9 },
+    sizes: { PS4: 8, PS5: 8 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -216,10 +216,14 @@ export const games = [
       PS4: {Ocultar: "si"},
       PS5: {Ocultar: "si"}
     },
-    "licensePrices": {
+    licensePrices: {
       PlayStation: {},
       PS3: {
-        Principal: { price: 1, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
       },
       PS4: {
         Principal: { price: 0, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
@@ -307,7 +311,7 @@ export const games = [
     trailerId: "u83VdXAVq08",
     Lenguaje: "Español",
     platforms: "PS5",
-    sizes: { PS5: 104 },
+    sizes: { PS5: 104.4 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -433,8 +437,8 @@ export const games = [
     trailer: "https://www.youtube.com/results?search_query=Dragon%20Ball%20Xenoverse%20trailer",
     trailerId: "2iBqy2uUOz0",
     Lenguaje: "Español",
-    platforms: "PS4, PS5",
-    sizes: { PS4: 10, PS5: 10 },
+    platforms: "PS3, PS4, PS5",
+    sizes: { PS3: 7, PS4: 10, PS5: 10 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -456,12 +460,19 @@ export const games = [
     editions: {
       Ocultar: "si",
       PlayStation: {},
+      PS3: {Ocultar: "si"},
       PS4: {Ocultar: "si"},
       PS5: {Ocultar: "si"}
     },
     licensePrices: {
       PlayStation: {},
-      PS3: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
+      },
       PS4: {
         Principal: {
           price: 0,
@@ -573,7 +584,7 @@ export const games = [
     trailerId: "O5CzC1aFVAw",
     Lenguaje: "Español",
     platforms: "PS5",
-    sizes: { PS5: 33 },
+    sizes: { PS5: 27 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -658,11 +669,11 @@ export const games = [
     licensePrices: {
       PlayStation: {},
       PS3: {
-        Principal: {
+        Valor: {
           price: 1,
-          description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        }
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
       },
       PS4: {
         Principal: {
@@ -735,11 +746,11 @@ export const games = [
     licensePrices: {
       PlayStation: {},
       PS3: {
-        Principal: {
-          price: 1.1,
-          description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        }
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
       },
       PS4: {
         Principal: {
@@ -1046,7 +1057,7 @@ export const games = [
     trailerId: "K0u_kAWLJOA",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 45, PS5: 45 },
+    sizes: { PS4: 45.7, PS5: 45.7 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -1106,7 +1117,7 @@ export const games = [
     trailerId: "hfJ4Km46A-0",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 118, PS5: 85 },
+    sizes: { PS4: 106.9, PS5: 84 },
     price: "$14",
     stock: "si",
     nuevo: "no",
@@ -1175,9 +1186,9 @@ export const games = [
     trailerId: "yH_54BxfNiE",
     Lenguaje: "Español",
     platforms: "PS3",
-    sizes: { PS3: 34 },
-    price: "$0",
-    stock: "no",
+    sizes: { PS3: 8 },
+    price: "$1",
+    stock: "si",
     nuevo: "no",
     Oculto: "no",
     type: "game",
@@ -1202,11 +1213,11 @@ export const games = [
     licensePrices: {
       PlayStation: {},
       PS3: {
-        Principal: {
+        Valor: {
           price: 1,
-          description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        }
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
       },
     },
     fotos: [
@@ -1226,7 +1237,7 @@ export const games = [
     trailerId: "BeUST8hMKBs",
     Lenguaje: "Español",
     platforms: "PS3, PS4, PS5",
-    sizes: { PS4: 60, PS5: 60 },
+    sizes: { PS3: 8, PS4: 60, PS5: 60 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -1248,17 +1259,18 @@ export const games = [
     editions: {
       Ocultar: "si",
       PlayStation: {},
+      PS3: {Ocultar: "si"},
       PS4: {Ocultar: "si"},
       PS5: {Ocultar: "si"}
     },
     licensePrices: {
       PlayStation: {},
       PS3: {
-        Principal: {
-          price: 1.1,
-          description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        }
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
       },
       PS4: {
         Principal: {
@@ -1395,21 +1407,18 @@ export const games = [
     editions: {
       Ocultar: "no",
       PlayStation: {},
-      PS3: { 
-        Estándar: { price: 1, description: 'Incluye el juego base para PS3.', discount: 'no' },
-        Premium: { price: 2, description: 'Incluye el juego base + contenido adicional', discount: 'no'},
-        },
+      PS3: {Ocultar: "si"},
       PS4: {Ocultar: "si"},
       PS5: {Ocultar: "si"}
     },
     licensePrices: {
       PlayStation: {},
       PS3: {
-        Principal: {
-          price: 1.5,
-          description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        }
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
       },
       PS4: {
         Principal: {
@@ -1477,21 +1486,18 @@ export const games = [
     editions: {
       Ocultar: "no",
       PlayStation: {},
-      PS3: { 
-        Estándar: { price: 1, description: 'Incluye el juego base para PS3.', discount: 'no' },
-        Premium: { price: 2, description: 'Incluye el juego base + contenido adicional', discount: 'no'},
-        },
+      PS3: {Ocultar: "si"},
       PS4: {Ocultar: "si"},
       PS5: {Ocultar: "si"}
     },
     licensePrices: {
       PlayStation: {},
       PS3: {
-        Principal: {
-          price: 1.5,
-          description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        }
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
       },
       PS4: {
         Principal: {
@@ -1605,7 +1611,7 @@ export const games = [
     trailerId: "xNjGFUaorYc",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 23, PS5: 21 },
+    sizes: { PS4: 23, PS5: 20.5 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -1674,7 +1680,7 @@ export const games = [
     trailerId: "E69tKrfEQag",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 60, PS5: 58 },
+    sizes: { PS4: 60, PS5: 58.4 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -1743,7 +1749,7 @@ export const games = [
     trailerId: "RgYqQsbKn6w",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 25, PS5: 23 },
+    sizes: { PS4: 20.7, PS5: 23 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -1841,11 +1847,11 @@ export const games = [
     licensePrices: {
       PlayStation: {},
       PS3: {
-        Principal: {
+        Valor: {
           price: 1,
-          description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        }
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
       },
       PS4: {
         Principal: {
@@ -1889,7 +1895,7 @@ export const games = [
     trailerId: "CNpIfP4vtrE",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 30, PS5: 27 },
+    sizes: { PS4: 30, PS5: 27.3 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -2028,7 +2034,7 @@ export const games = [
     trailerId: "da41-R_4Azs",
     Lenguaje: "Español",
     platforms: "PS3, PS4, PS5",
-    sizes: { PS4: 45, PS5: 45 },
+    sizes: { PS3: 8, PS4: 45, PS5: 45 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -2050,17 +2056,18 @@ export const games = [
     editions: {
       Ocultar: "si",
       PlayStation: {},
+      PS3: {Ocultar: "si"},
       PS4: {Ocultar: "si"},
       PS5: {Ocultar: "si"}
     },
     licensePrices: {
       PlayStation: {},
       PS3: {
-        Principal: {
+        Valor: {
           price: 1,
-          description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        }
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
       },
       PS4: {
         Principal: {
@@ -2174,7 +2181,7 @@ export const games = [
     trailerId: "-vL01jbgENE",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 48, PS5: 50 },
+    sizes: { PS4: 49.9, PS5: 51.1 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -2313,7 +2320,7 @@ export const games = [
     trailerId: "gjLQ2Uj4OPw",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 80, PS5: 60 },
+    sizes: { PS4: 63, PS5: 52.7 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -2734,7 +2741,7 @@ export const games = [
     trailerId: "375dqL15O9E",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 30, PS5: 22 },
+    sizes: { PS4: 45.3, PS5: 20 },
     price: "$12",
     stock: "si",
     nuevo: "no",
@@ -2804,7 +2811,7 @@ export const games = [
     trailerId: "4fbO2-egZ3U",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 25, PS5: 25 },
+    sizes: { PS4: 24, PS5: 24 },
     price: "$5",
     stock: "si",
     nuevo: "no",
@@ -2874,7 +2881,7 @@ export const games = [
     trailerId: "dr2BCMRk_xc",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 22, PS5: 22 },
+    sizes: { PS4: 21.1, PS5: 21.1 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -3217,7 +3224,7 @@ export const games = [
     trailerId: "pBM2xyco_Kg",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 50, PS5: 52 },
+    sizes: { PS4: 46.3, PS5: 52 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -3286,8 +3293,8 @@ export const games = [
     trailer: "https://www.youtube.com/results?search_query=The%20Evil%20Within%20trailer",
     trailerId: "H2qITQHud2I",
     Lenguaje: "Español",
-    platforms: "PS4, PS5",
-    sizes: { PS4: 40, PS5: 40 },
+    platforms: "PS3, PS4, PS5",
+    sizes: { PS3: 7, PS4: 40, PS5: 40 },
     price: "$4",
     stock: "si",
     nuevo: "no",
@@ -3309,6 +3316,7 @@ export const games = [
     editions: {
       Ocultar: "no",
       PlayStation: {},
+      PS3: {Ocultar: "si"},
       PS4: {
         Ocultar: "si",
         Estándar: { price: 13, description: 'Incluye el juego base para PS3.', discount: 'yes' },
@@ -3321,7 +3329,13 @@ export const games = [
     },
     licensePrices: {
       PlayStation: {},
-      PS3: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
+      },
       PS4: {
         Principal: {
           price: 4,
@@ -3634,8 +3648,8 @@ export const games = [
     trailer: "https://www.youtube.com/results?search_query=Grand%20Theft%20Auto%20V%20trailer",
     trailerId: "hvoD7ehZPcM",
     Lenguaje: "Español",
-    platforms: "PS4, PS5",
-    sizes: { PS4: 100, PS5: 92 },
+    platforms: "PS3, PS4, PS5",
+    sizes: { PS3: 19, PS4: 86.7, PS5: 92 },
     price: "$11",
     stock: "si",
     nuevo: "no",
@@ -3657,6 +3671,7 @@ export const games = [
     editions: {
       Ocultar: "no",
       PlayStation: {},
+      PS3: {Ocultar: "si"},
       PS4: {Ocultar: "si"},
       PS5: {
         Ocultar: "si",
@@ -3666,7 +3681,13 @@ export const games = [
     },
     licensePrices: {
       PlayStation: {},
-      PS3: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
+      },
       PS4: {
         Principal: {
           price: 11,
@@ -4059,7 +4080,7 @@ export const games = [
     trailerId: "9Vm4m15r2Xc",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 40, PS5: 40 },
+    sizes: { PS4: 38.8, PS5: 38.8 },
     price: "$5",
     stock: "si",
     nuevo: "no",
@@ -4228,11 +4249,11 @@ export const games = [
     licensePrices: {
       PlayStation: {},
       PS3: {
-        Principal: {
+        Valor: {
           price: 1,
-          description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        }
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
       },
       PS4: {
         Principal: {
@@ -4795,11 +4816,11 @@ export const games = [
     licensePrices: {
       PlayStation: {},
       PS3: {
-        Principal: {
-          price: 0,
-          description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        }
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
       },
       PS4: {
         Principal: {
@@ -5549,7 +5570,7 @@ export const games = [
     trailerId: "UoTams2yc0s",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 70, PS5: 88 },
+    sizes: { PS4: 67.6, PS5: 85.4 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -5662,7 +5683,7 @@ export const games = [
   trailerId: "ohClxMmNLQQ",
   Lenguaje: "Español",
   platforms: "PS4, PS5",
-    sizes: { PS4: 37, PS5: 43 },
+    sizes: { PS4: 34.3, PS5: 43 },
   price: "$8",
   stock: "si",
   nuevo: "no",
@@ -5800,8 +5821,8 @@ export const games = [
     trailer: "https://www.youtube.com/results?search_query=Call%20of%20Duty%3A%20Advanced%20Warfare%20trailer",
     trailerId: "sFu5qXMuaJU",
     Lenguaje: "Español",
-    platforms: "PS4, PS5",
-    sizes: { PS4: 45, PS5: 45 },
+    platforms: "PS3, PS4, PS5",
+    sizes: { PS3: 14, PS4: 45, PS5: 45 },
     price: "$10",
     stock: "si",
     nuevo: "si",
@@ -5827,12 +5848,19 @@ export const games = [
     editions: {
       Ocultar: "si",
       PlayStation: {},
+      PS3: {Ocultar: "si"},
       PS4: {Ocultar: "si"},
       PS5: {Ocultar: "si"}
     },
     licensePrices: {
       PlayStation: {},
-      PS3: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
+      },
       PS4: {
         Principal: { price: 10, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
         Secundaria: { price: 6, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
@@ -5859,7 +5887,7 @@ export const games = [
     trailerId: "c7nRTF2SowQ",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 75, PS5: 75 },
+    sizes: { PS4: 78.8, PS5: 78.8 },
     price: "$3",
     stock: "si",
     nuevo: "si",
@@ -6090,8 +6118,8 @@ export const games = [
     trailer: "https://www.youtube.com/results?search_query=FIFA%2019%20trailer",
     trailerId: "zX0AV6yxyrQ",
     Lenguaje: "Español",
-    platforms: "PS4, PS5",
-    sizes: { PS4: 42, PS5: 42 },
+    platforms: "PS3, PS4, PS5",
+    sizes: { PS3: 6, PS4: 42, PS5: 42 },
     price: "$0",
     stock: "si",
     nuevo: "si",
@@ -6117,11 +6145,19 @@ export const games = [
     editions: {
       Ocultar: "si",
       PlayStation: {},
+      PS3: {Ocultar: "si"},
       PS4: {Ocultar: "si"},
       PS5: {Ocultar: "si"}
     },
         licensePrices: {
       PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
+      },
       PS4: {
         Principal: { price: 2, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
         Secundaria: { price: 1, description: 'undefined', discount: 'no' },
@@ -6263,7 +6299,7 @@ export const games = [
     trailerId: "nq1M_Wc4FIc",
     Lenguaje: "Español",
     platforms: "PS5",
-    sizes: { PS5: 92 },
+    sizes: { PS5: 86.3 },
     price: "$0",
     stock: "si",
     nuevo: "si",
@@ -6548,7 +6584,7 @@ export const games = [
     trailerId: "jrAjYUeEMQc",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 2.5, PS5: 2.5 },
+    sizes: { PS4: 2.4, PS5: 2.4 },
     price: "$0",
     stock: "si",
     nuevo: "si",
@@ -6664,7 +6700,7 @@ export const games = [
     trailerId: "vhII1qlcZ4E",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 80, PS5: 76 },
+    sizes: { PS4: 78.3, PS5: 76.2 },
     price: "$0",
     stock: "si",
     nuevo: "si",
@@ -6891,7 +6927,7 @@ export const games = [
     trailerId: "FYH9n37B7Yw",
     Lenguaje: "Español",
     platforms: "PS5",
-    sizes: { PS5: 132 },
+    sizes: { PS5: 131.9 },
     price: "$0",
     stock: "si",
     nuevo: "si",
@@ -6944,7 +6980,7 @@ export const games = [
     trailerId: "wHMNQzLG_Jg",
     Lenguaje: "Español",
     platforms: "PS5",
-    sizes: { PS5: 37 },
+    sizes: { PS5: 66 },
     price: "$0",
     stock: "si",
     nuevo: "si",
@@ -6997,7 +7033,7 @@ export const games = [
     trailerId: "MOclJJ7IpSY",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 45, PS5: 60 },
+    sizes: { PS4: 55, PS5: 85.1 },
     price: "$0",
     stock: "si",
     nuevo: "si",
@@ -7055,7 +7091,7 @@ export const games = [
     trailerId: "so2SeY_UaeM",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 85, PS5: 85 },
+    sizes: { PS4: 82, PS5: 82 },
     price: "$0",
     stock: "si",
     nuevo: "si",
@@ -7113,7 +7149,7 @@ export const games = [
     trailerId: "cK4iAjzAoas",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 68, PS5: 68 },
+    sizes: { PS4: 53.4, PS5: 53.4 },
     price: "$0",
     stock: "si",
     nuevo: "si",
@@ -7229,7 +7265,7 @@ export const games = [
     trailerId: "V1Gfv157EtE",
     Lenguaje: "Español",
     platforms: "PS5",
-    sizes: { PS4: 78, PS5: 90 },
+    sizes: { PS5: 95 },
     price: "$0",
     stock: "si",
     nuevo: "si",
@@ -7515,7 +7551,7 @@ export const games = [
     trailerId: "9lrThxCoznw",
     Lenguaje: "Español",
     platforms: "PS5",
-    sizes: { PS4: 73, PS5: 73 },
+    sizes: { PS5: 72.9 },
     price: "$80",
     stock: "si",
     nuevo: "si",
@@ -7798,7 +7834,7 @@ export const games = [
     trailerId: "j2TmLrTl6gs",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 5, PS5: 5 },
+    sizes: { PS4: 5.5, PS5: 5.5 },
     price: "$8",
     stock: "si",
     nuevo: "no",
@@ -7966,7 +8002,7 @@ export const games = [
     trailerId: "8X2kIfS6fb8",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 70, PS5: 56 },
+    sizes: { PS4: 71.1, PS5: 56.4 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -8077,7 +8113,7 @@ export const games = [
     trailerId: "u6Qypoo0a8w",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 48, PS5: 50 },
+    sizes: { PS4: 19.9, PS5: 48.2 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -8192,8 +8228,8 @@ export const games = [
     trailer: "https://www.youtube.com/results?search_query=LEGO%20Marvel%20Avengers%20trailer",
     trailerId: "FJrGmo_BEXY",
     Lenguaje: "Español",
-    platforms: "PS4, PS5",
-    sizes: { PS4: 16, PS5: 16 },
+    platforms: "PS3, PS4, PS5",
+    sizes: { PS3: 8, PS4: 16, PS5: 16 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -8219,12 +8255,19 @@ export const games = [
     editions: {
       Ocultar: "si",
       PlayStation: {},
+      PS3: {Ocultar: "si"},
       PS4: {Ocultar: "si"},
       PS5: {Ocultar: "si"}
     },
     licensePrices: {
       PlayStation: {},
-      PS3: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
+      },
       PS4: {
         Principal: { price: 5, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
         Secundaria: { price: 3, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
@@ -8250,8 +8293,8 @@ export const games = [
     trailer: "https://www.youtube.com/results?search_query=Dragon%20Ball%20Xenoverse%20trailer",
     trailerId: "2iBqy2uUOz0",
     Lenguaje: "Español",
-    platforms: "PS4, PS5",
-    sizes: { PS4: 12, PS5: 12 },
+    platforms: "PS3, PS4, PS5",
+    sizes: { PS3: 8, PS4: 12, PS5: 12 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -8277,12 +8320,19 @@ export const games = [
     editions: {
       Ocultar: "si",
       PlayStation: {},
+      PS3: {Ocultar: "si"},
       PS4: {Ocultar: "si"},
       PS5: {Ocultar: "si"}
     },
     licensePrices: {
       PlayStation: {},
-      PS3: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: 'no'
+        },
+      },
       PS4: {
         Principal: { price: 11, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
         Secundaria: { price: 6, description: 'Licencia Secundaria es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
@@ -8367,7 +8417,7 @@ export const games = [
     trailerId: "UoTams2yc0s",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 90, PS5: 100 },
+    sizes: { PS4: 70.1, PS5: 100 },
     price: "$0",
     stock: "si",
     nuevo: "no",
@@ -8662,7 +8712,7 @@ export const games = [
     trailerId: "vQ2jNNbh1TU",
     Lenguaje: "Español",
     platforms: "PS5",
-    sizes: { PS5: 119.5 },
+    sizes: { PS5: 110 },
     price: "$30",
     stock: "si",
     nuevo: "si",
@@ -8720,7 +8770,7 @@ export const games = [
     trailerId: "gDvbGANDH4E",
     Lenguaje: "Español",
     platforms: "PS5",
-    sizes: { PS5: 51 },
+    sizes: { PS5: 50.8 },
     price: "$30",
     stock: "si",
     nuevo: "si",
@@ -8778,7 +8828,7 @@ export const games = [
     trailerId: "9txkGBj_trg",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 24, PS5: 97 },
+    sizes: { PS4: 62, PS5: 96.7 },
     price: "$30",
     stock: "si",
     nuevo: "si",
@@ -8839,7 +8889,7 @@ export const games = [
     trailerId: "mtyOXKB0M5o",
     Lenguaje: "Español",
     platforms: "PS4, PS5",
-    sizes: { PS4: 35, PS5: 30 },
+    sizes: { PS4: 35, PS5: 38.7 },
     price: "$16",
     stock: "si",
     nuevo: "si",
@@ -9061,6 +9111,3075 @@ export const games = [
     ],
     portadaUrl: img("Silent Hill 2 Portada"),
   },
+  // ========================================================== 
+  //  FIFA 16 ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 143,
+    image: img("FIFA 16" + " cover"),
+    title: "FIFA 16",
+    trailer: "https://www.youtube.com/results?search_query=FIFA%2016%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 8 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "FIFA 16 para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("FIFA 16" + " Portada"),
+  },
+  // ========================================================== 
+  //  BATTLEFIELD 4 + HARDLINE + BATMAN: ARKHAM ORIGINS ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 144,
+    image: img("Battlefield 4 + Hardline + Batman: Arkham Origins" + " cover"),
+    title: "Battlefield 4 + Hardline + Batman: Arkham Origins",
+    trailer: "https://www.youtube.com/results?search_query=Battlefield%204%20%2B%20Hardline%20%2B%20Batman%3A%20Arkham%20Origins%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 38 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Battlefield 4 + Hardline + Batman: Arkham Origins para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Battlefield 4 + Hardline + Batman: Arkham Origins" + " Portada"),
+  },
+  // ========================================================== 
+  //  GAME OF THRONES (6 EPISODIOS DE TELLTALE) ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 145,
+    image: img("Game of Thrones (6 episodios de Telltale)" + " cover"),
+    title: "Game of Thrones (6 episodios de Telltale)",
+    trailer: "https://www.youtube.com/results?search_query=Game%20of%20Thrones%20(6%20episodios%20de%20Telltale)%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 7 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Game of Thrones (6 episodios de Telltale) para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Game of Thrones (6 episodios de Telltale)" + " Portada"),
+  },
+  // ========================================================== 
+  //  PES 17 ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 146,
+    image: img("PES 17" + " cover"),
+    title: "PES 17",
+    trailer: "https://www.youtube.com/results?search_query=PES%2017%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 8 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "PES 17 para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("PES 17" + " Portada"),
+  },
+  // ========================================================== 
+  //  SAINT SEIYA: SOLDIERS' SOUL ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 147,
+    image: img("Saint Seiya: Soldiers' Soul" + " cover"),
+    title: "Saint Seiya: Soldiers' Soul",
+    trailer: "https://www.youtube.com/results?search_query=Saint%20Seiya%3A%20Soldiers'%20Soul%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 6 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Saint Seiya: Soldiers' Soul para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Saint Seiya: Soldiers' Soul" + " Portada"),
+  },
+  // ========================================================== 
+  //  FAR CRY 3 + FAR CRY 4 ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 148,
+    image: img("Far Cry 3 + Far Cry 4" + " cover"),
+    title: "Far Cry 3 + Far Cry 4",
+    trailer: "https://www.youtube.com/results?search_query=Far%20Cry%203%20%2B%20Far%20Cry%204%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 16 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Far Cry 3 + Far Cry 4 para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Far Cry 3 + Far Cry 4" + " Portada"),
+  },
+  // ========================================================== 
+  //  CRASH TEAM RACING ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 149,
+    image: img("Crash Team Racing" + " cover"),
+    title: "Crash Team Racing",
+    trailer: "https://www.youtube.com/results?search_query=Crash%20Team%20Racing%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 0.5 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Crash Team Racing para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Crash Team Racing" + " Portada"),
+  },
+  // ========================================================== 
+  //  CRASH BANDICOOT 2 + CRASH BANDICOOT 3 + CRASH TEAM RACING ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 150,
+    image: img("Crash Bandicoot 2 + Crash Bandicoot 3 + Crash Team Racing" + " cover"),
+    title: "Crash Bandicoot 2 + Crash Bandicoot 3 + Crash Team Racing",
+    trailer: "https://www.youtube.com/results?search_query=Crash%20Bandicoot%202%20%2B%20Crash%20Bandicoot%203%20%2B%20Crash%20Team%20Racing%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 1 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Crash Bandicoot 2 + Crash Bandicoot 3 + Crash Team Racing para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Crash Bandicoot 2 + Crash Bandicoot 3 + Crash Team Racing" + " Portada"),
+  },
+  // ========================================================== 
+  //  NARUTO SHIPPUDEN: ULTIMATE NINJA STORM REVOLUTION ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 151,
+    image: img("Naruto Shippuden: Ultimate Ninja Storm Revolution" + " cover"),
+    title: "Naruto Shippuden: Ultimate Ninja Storm Revolution",
+    trailer: "https://www.youtube.com/results?search_query=Naruto%20Shippuden%3A%20Ultimate%20Ninja%20Storm%20Revolution%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 8 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Naruto Shippuden: Ultimate Ninja Storm Revolution para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Naruto Shippuden: Ultimate Ninja Storm Revolution" + " Portada"),
+  },
+  // ========================================================== 
+  //  SAGA BATMAN (ARKHAM ASYLUM + ARKHAM CITY + ARKHAM ORIGINS) ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 152,
+    image: img("Saga Batman (Arkham Asylum + Arkham City + Arkham Origins)" + " cover"),
+    title: "Saga Batman (Arkham Asylum + Arkham City + Arkham Origins)",
+    trailer: "https://www.youtube.com/results?search_query=Saga%20Batman%20(Arkham%20Asylum%20%2B%20Arkham%20City%20%2B%20Arkham%20Origins)%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 32 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Saga Batman (Arkham Asylum + Arkham City + Arkham Origins) para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Saga Batman (Arkham Asylum + Arkham City + Arkham Origins)" + " Portada"),
+  },
+  // ========================================================== 
+  //  CRASH BANDICOOT TRILOGY + CRASH TEAM RACING ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 153,
+    image: img("Crash Bandicoot Trilogy + Crash Team Racing" + " cover"),
+    title: "Crash Bandicoot Trilogy + Crash Team Racing",
+    trailer: "https://www.youtube.com/results?search_query=Crash%20Bandicoot%20Trilogy%20%2B%20Crash%20Team%20Racing%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 2 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Crash Bandicoot Trilogy + Crash Team Racing para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Crash Bandicoot Trilogy + Crash Team Racing" + " Portada"),
+  },
+  // ========================================================== 
+  //  CALL OF DUTY: BLACK OPS II - SEASON PASS ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 154,
+    image: img("Call of Duty: Black Ops II - Season Pass" + " cover"),
+    title: "Call of Duty: Black Ops II - Season Pass",
+    trailer: "https://www.youtube.com/results?search_query=Call%20of%20Duty%3A%20Black%20Ops%20II%20-%20Season%20Pass%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 7 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Call of Duty: Black Ops II - Season Pass para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Call of Duty: Black Ops II - Season Pass" + " Portada"),
+  },
+  // ========================================================== 
+  //  SNIPER ELITE III CON DLC ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 155,
+    image: img("Sniper Elite III con DLC" + " cover"),
+    title: "Sniper Elite III con DLC",
+    trailer: "https://www.youtube.com/results?search_query=Sniper%20Elite%20III%20con%20DLC%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 7 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Sniper Elite III con DLC para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Sniper Elite III con DLC" + " Portada"),
+  },
+  // ========================================================== 
+  //  SONIC & ALL-STARS RACING TRANSFORMED ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 156,
+    image: img("Sonic & All-Stars Racing Transformed" + " cover"),
+    title: "Sonic & All-Stars Racing Transformed",
+    trailer: "https://www.youtube.com/results?search_query=Sonic%20%26%20All-Stars%20Racing%20Transformed%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 6 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Sonic & All-Stars Racing Transformed para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Sonic & All-Stars Racing Transformed" + " Portada"),
+  },
+  // ========================================================== 
+  //  BIOSHOCK 1 + 2 + INFINITE ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 157,
+    image: img("BioShock 1 + 2 + Infinite" + " cover"),
+    title: "BioShock 1 + 2 + Infinite",
+    trailer: "https://www.youtube.com/results?search_query=BioShock%201%20%2B%202%20%2B%20Infinite%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 30 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "BioShock 1 + 2 + Infinite para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("BioShock 1 + 2 + Infinite" + " Portada"),
+  },
+  // ========================================================== 
+  //  CASTLEVANIA: LORDS OF SHADOW 2 ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 158,
+    image: img("Castlevania: Lords of Shadow 2" + " cover"),
+    title: "Castlevania: Lords of Shadow 2",
+    trailer: "https://www.youtube.com/results?search_query=Castlevania%3A%20Lords%20of%20Shadow%202%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 5 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Castlevania: Lords of Shadow 2 para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Castlevania: Lords of Shadow 2" + " Portada"),
+  },
+  // ========================================================== 
+  //  THE WALKING DEAD: SEASON TWO + MICHONNE ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 159,
+    image: img("The Walking Dead: Season Two + Michonne" + " cover"),
+    title: "The Walking Dead: Season Two + Michonne",
+    trailer: "https://www.youtube.com/results?search_query=The%20Walking%20Dead%3A%20Season%20Two%20%2B%20Michonne%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 6 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "The Walking Dead: Season Two + Michonne para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("The Walking Dead: Season Two + Michonne" + " Portada"),
+  },
+  // ========================================================== 
+  //  GOD OF WAR COLLECTION ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 160,
+    image: img("God of War Collection" + " cover"),
+    title: "God of War Collection",
+    trailer: "https://www.youtube.com/results?search_query=God%20of%20War%20Collection%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 17 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "God of War Collection para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("God of War Collection" + " Portada"),
+  },
+  // ========================================================== 
+  //  THE LAST OF US ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 161,
+    image: img("The Last of Us" + " cover"),
+    title: "The Last of Us",
+    trailer: "https://www.youtube.com/results?search_query=The%20Last%20of%20Us%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 28 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "The Last of Us para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("The Last of Us" + " Portada"),
+  },
+  // ========================================================== 
+  //  PACK RESIDENT EVIL ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 162,
+    image: img("Pack Resident Evil" + " cover"),
+    title: "Pack Resident Evil",
+    trailer: "https://www.youtube.com/results?search_query=Pack%20Resident%20Evil%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 26 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Pack Resident Evil para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Pack Resident Evil" + " Portada"),
+  },
+  // ========================================================== 
+  //  DEMON'S SOULS ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 163,
+    image: img("Demon's Souls" + " cover"),
+    title: "Demon's Souls",
+    trailer: "https://www.youtube.com/results?search_query=Demon's%20Souls%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 8 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Demon's Souls para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Demon's Souls" + " Portada"),
+  },
+  // ========================================================== 
+  //  MIRROR'S EDGE ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 164,
+    image: img("Mirror's Edge" + " cover"),
+    title: "Mirror's Edge",
+    trailer: "https://www.youtube.com/results?search_query=Mirror's%20Edge%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 5 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Mirror's Edge para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Mirror's Edge" + " Portada"),
+  },
+  // ========================================================== 
+  //  UNCHARTED 1 + 2 (CON DLC) ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 165,
+    image: img("Uncharted 1 + 2 (con DLC)" + " cover"),
+    title: "Uncharted 1 + 2 (con DLC)",
+    trailer: "https://www.youtube.com/results?search_query=Uncharted%201%20%2B%202%20(con%20DLC)%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 42 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Uncharted 1 + 2 (con DLC) para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Uncharted 1 + 2 (con DLC)" + " Portada"),
+  },
+  // ========================================================== 
+  //  KILLER IS DEAD ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 166,
+    image: img("Killer Is Dead" + " cover"),
+    title: "Killer Is Dead",
+    trailer: "https://www.youtube.com/results?search_query=Killer%20Is%20Dead%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 6 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Killer Is Dead para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Killer Is Dead" + " Portada"),
+  },
+  // ========================================================== 
+  //  DEAD ISLAND + RIPTIDE (CON DLC) ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 167,
+    image: img("Dead Island + Riptide (con DLC)" + " cover"),
+    title: "Dead Island + Riptide (con DLC)",
+    trailer: "https://www.youtube.com/results?search_query=Dead%20Island%20%2B%20Riptide%20(con%20DLC)%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 8 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Dead Island + Riptide (con DLC) para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Dead Island + Riptide (con DLC)" + " Portada"),
+  },
+  // ========================================================== 
+  //  MLB THE SHOW 16 ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 168,
+    image: img("MLB The Show 16" + " cover"),
+    title: "MLB The Show 16",
+    trailer: "https://www.youtube.com/results?search_query=MLB%20The%20Show%2016%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 21 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "MLB The Show 16 para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("MLB The Show 16" + " Portada"),
+  },
+  // ========================================================== 
+  //  BATTLEFIELD 4 (TODOS LOS DLC) ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 169,
+    image: img("Battlefield 4 (todos los DLC)" + " cover"),
+    title: "Battlefield 4 (todos los DLC)",
+    trailer: "https://www.youtube.com/results?search_query=Battlefield%204%20(todos%20los%20DLC)%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 24 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Battlefield 4 (todos los DLC) para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Battlefield 4 (todos los DLC)" + " Portada"),
+  },
+  // ========================================================== 
+  //  GOD OF WAR + GOD OF WAR II (EN ESPAÑOL) ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 170,
+    image: img("God of War + God of War II (en español)" + " cover"),
+    title: "God of War + God of War II (en español)",
+    trailer: "https://www.youtube.com/results?search_query=God%20of%20War%20%2B%20God%20of%20War%20II%20(en%20espa%C3%B1ol)%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 17 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "God of War + God of War II (en español) para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("God of War + God of War II (en español)" + " Portada"),
+  },
+  // ========================================================== 
+  //  LITTLEBIGPLANET 3 ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 171,
+    image: img("LittleBigPlanet 3" + " cover"),
+    title: "LittleBigPlanet 3",
+    trailer: "https://www.youtube.com/results?search_query=LittleBigPlanet%203%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 8 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "LittleBigPlanet 3 para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("LittleBigPlanet 3" + " Portada"),
+  },
+  // ========================================================== 
+  //  TOMB RAIDER ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 172,
+    image: img("Tomb Raider" + " cover"),
+    title: "Tomb Raider",
+    trailer: "https://www.youtube.com/results?search_query=Tomb%20Raider%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 10 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Tomb Raider para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Tomb Raider" + " Portada"),
+  },
+  // ========================================================== 
+  //  MEDAL OF HONOR: FRONTLINE (INCLUYE DLC DE BO1 + BO2) ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 173,
+    image: img("Medal of Honor: Frontline (incluye DLC de BO1 + BO2)" + " cover"),
+    title: "Medal of Honor: Frontline (incluye DLC de BO1 + BO2)",
+    trailer: "https://www.youtube.com/results?search_query=Medal%20of%20Honor%3A%20Frontline%20(incluye%20DLC%20de%20BO1%20%2B%20BO2)%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 18 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Medal of Honor: Frontline (incluye DLC de BO1 + BO2) para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Medal of Honor: Frontline (incluye DLC de BO1 + BO2)" + " Portada"),
+  },
+  // ========================================================== 
+  //  DEAD SPACE 3 ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 174,
+    image: img("Dead Space 3" + " cover"),
+    title: "Dead Space 3",
+    trailer: "https://www.youtube.com/results?search_query=Dead%20Space%203%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 11 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Dead Space 3 para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Dead Space 3" + " Portada"),
+  },
+  // ========================================================== 
+  //  BEYOND: TWO SOULS (EN ESPAÑOL) ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 175,
+    image: img("Beyond: Two Souls (en español)" + " cover"),
+    title: "Beyond: Two Souls (en español)",
+    trailer: "https://www.youtube.com/results?search_query=Beyond%3A%20Two%20Souls%20(en%20espa%C3%B1ol)%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 28 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Beyond: Two Souls (en español) para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Beyond: Two Souls (en español)" + " Portada"),
+  },
+  // ========================================================== 
+  //  CALL OF DUTY: BLACK OPS II ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 176,
+    image: img("Call of Duty: Black Ops II" + " cover"),
+    title: "Call of Duty: Black Ops II",
+    trailer: "https://www.youtube.com/results?search_query=Call%20of%20Duty%3A%20Black%20Ops%20II%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 17 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Call of Duty: Black Ops II para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Call of Duty: Black Ops II" + " Portada"),
+  },
+  // ========================================================== 
+  //  DIABLO III: REAPER OF SOULS ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 177,
+    image: img("Diablo III: Reaper of Souls" + " cover"),
+    title: "Diablo III: Reaper of Souls",
+    trailer: "https://www.youtube.com/results?search_query=Diablo%20III%3A%20Reaper%20of%20Souls%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 16 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Diablo III: Reaper of Souls para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Diablo III: Reaper of Souls" + " Portada"),
+  },
+  // ========================================================== 
+  //  JUST DANCE 2018 ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 178,
+    image: img("Just Dance 2018" + " cover"),
+    title: "Just Dance 2018",
+    trailer: "https://www.youtube.com/results?search_query=Just%20Dance%202018%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 9 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Just Dance 2018 para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Just Dance 2018" + " Portada"),
+  },
+  // ========================================================== 
+  //  PES 18 ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 179,
+    image: img("PES 18" + " cover"),
+    title: "PES 18",
+    trailer: "https://www.youtube.com/results?search_query=PES%2018%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 8 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "PES 18 para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("PES 18" + " Portada"),
+  },
+  // ========================================================== 
+  //  WATCH DOGS ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 180,
+    image: img("Watch Dogs" + " cover"),
+    title: "Watch Dogs",
+    trailer: "https://www.youtube.com/results?search_query=Watch%20Dogs%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 15 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Watch Dogs para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Watch Dogs" + " Portada"),
+  },
+  // ========================================================== 
+  //  YAKUZA 5 ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 181,
+    image: img("Yakuza 5" + " cover"),
+    title: "Yakuza 5",
+    trailer: "https://www.youtube.com/results?search_query=Yakuza%205%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 23 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Yakuza 5 para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Yakuza 5" + " Portada"),
+  },
+  // ========================================================== 
+  //  BLACK OPS II (INCLUYE 1 DLC) + CRASH BANDICOOT 3 ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 182,
+    image: img("Black Ops II (incluye 1 DLC) + Crash Bandicoot 3" + " cover"),
+    title: "Black Ops II (incluye 1 DLC) + Crash Bandicoot 3",
+    trailer: "https://www.youtube.com/results?search_query=Black%20Ops%20II%20(incluye%201%20DLC)%20%2B%20Crash%20Bandicoot%203%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 19 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Black Ops II (incluye 1 DLC) + Crash Bandicoot 3 para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Black Ops II (incluye 1 DLC) + Crash Bandicoot 3" + " Portada"),
+  },
+  // ========================================================== 
+  //  TEKKEN TAG TOURNAMENT 2 ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 183,
+    image: img("Tekken Tag Tournament 2" + " cover"),
+    title: "Tekken Tag Tournament 2",
+    trailer: "https://www.youtube.com/results?search_query=Tekken%20Tag%20Tournament%202%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 18 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Tekken Tag Tournament 2 para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Tekken Tag Tournament 2" + " Portada"),
+  },
+  // ========================================================== 
+  //  RESIDENT EVIL 5: GOLD EDITION ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 184,
+    image: img("Resident Evil 5: Gold Edition" + " cover"),
+    title: "Resident Evil 5: Gold Edition",
+    trailer: "https://www.youtube.com/results?search_query=Resident%20Evil%205%3A%20Gold%20Edition%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 8 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Resident Evil 5: Gold Edition para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Resident Evil 5: Gold Edition" + " Portada"),
+  },
+  // ========================================================== 
+  //  WWE 2K17 CON DLC ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 185,
+    image: img("WWE 2K17 con DLC" + " cover"),
+    title: "WWE 2K17 con DLC",
+    trailer: "https://www.youtube.com/results?search_query=WWE%202K17%20con%20DLC%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 9 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "WWE 2K17 con DLC para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("WWE 2K17 con DLC" + " Portada"),
+  },
+  // ========================================================== 
+  //  BATTLEFIELD HARDLINE (INCLUYE WORMS ULTIMATE MAYHEM) ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 186,
+    image: img("Battlefield Hardline (incluye Worms Ultimate Mayhem)" + " cover"),
+    title: "Battlefield Hardline (incluye Worms Ultimate Mayhem)",
+    trailer: "https://www.youtube.com/results?search_query=Battlefield%20Hardline%20(incluye%20Worms%20Ultimate%20Mayhem)%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 16 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Battlefield Hardline (incluye Worms Ultimate Mayhem) para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Battlefield Hardline (incluye Worms Ultimate Mayhem)" + " Portada"),
+  },
+  // ========================================================== 
+  //  GTA V (INCLUYE $1.250.000) ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 187,
+    image: img("GTA V (incluye $1.250.000)" + " cover"),
+    title: "GTA V (incluye $1.250.000)",
+    trailer: "https://www.youtube.com/results?search_query=GTA%20V%20(incluye%20%241.250.000)%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 19 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "GTA V (incluye $1.250.000) para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("GTA V (incluye $1.250.000)" + " Portada"),
+  },
+  // ========================================================== 
+  //  SAINTS ROW IV ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 188,
+    image: img("Saints Row IV" + " cover"),
+    title: "Saints Row IV",
+    trailer: "https://www.youtube.com/results?search_query=Saints%20Row%20IV%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 8 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Saints Row IV para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Saints Row IV" + " Portada"),
+  },
+  // ========================================================== 
+  //  ASSASSIN'S CREED IV: BLACK FLAG ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 189,
+    image: img("Assassin's Creed IV: Black Flag" + " cover"),
+    title: "Assassin's Creed IV: Black Flag",
+    trailer: "https://www.youtube.com/results?search_query=Assassin's%20Creed%20IV%3A%20Black%20Flag%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 11 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Assassin's Creed IV: Black Flag para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Assassin's Creed IV: Black Flag" + " Portada"),
+  },
+  // ========================================================== 
+  //  MIDDLE-EARTH: SHADOW OF MORDOR (CON DLC) ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 190,
+    image: img("Middle-earth: Shadow of Mordor (con DLC)" + " cover"),
+    title: "Middle-earth: Shadow of Mordor (con DLC)",
+    trailer: "https://www.youtube.com/results?search_query=Middle-earth%3A%20Shadow%20of%20Mordor%20(con%20DLC)%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 10 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Middle-earth: Shadow of Mordor (con DLC) para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Middle-earth: Shadow of Mordor (con DLC)" + " Portada"),
+  },
+  // ========================================================== 
+  //  DARK SOULS II (CON DLC) ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 191,
+    image: img("Dark Souls II (con DLC)" + " cover"),
+    title: "Dark Souls II (con DLC)",
+    trailer: "https://www.youtube.com/results?search_query=Dark%20Souls%20II%20(con%20DLC)%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 7 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Dark Souls II (con DLC) para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Dark Souls II (con DLC)" + " Portada"),
+  },
+  // ========================================================== 
+  //  CALL OF DUTY: BLACK OPS ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 192,
+    image: img("Call of Duty: Black Ops" + " cover"),
+    title: "Call of Duty: Black Ops",
+    trailer: "https://www.youtube.com/results?search_query=Call%20of%20Duty%3A%20Black%20Ops%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 17 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Call of Duty: Black Ops para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Call of Duty: Black Ops" + " Portada"),
+  },
+  // ========================================================== 
+  //  DARK SOULS II (CON TODOS LOS DLC) ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 193,
+    image: img("Dark Souls II (con todos los DLC)" + " cover"),
+    title: "Dark Souls II (con todos los DLC)",
+    trailer: "https://www.youtube.com/results?search_query=Dark%20Souls%20II%20(con%20todos%20los%20DLC)%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 8 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Dark Souls II (con todos los DLC) para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Dark Souls II (con todos los DLC)" + " Portada"),
+  },
+  // ========================================================== 
+  //  JUST DANCE 2017 ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 194,
+    image: img("Just Dance 2017" + " cover"),
+    title: "Just Dance 2017",
+    trailer: "https://www.youtube.com/results?search_query=Just%20Dance%202017%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 9 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Just Dance 2017 para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Just Dance 2017" + " Portada"),
+  },
+  // ========================================================== 
+  //  ONE PIECE: PIRATE WARRIORS 3 ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 195,
+    image: img("One Piece: Pirate Warriors 3" + " cover"),
+    title: "One Piece: Pirate Warriors 3",
+    trailer: "https://www.youtube.com/results?search_query=One%20Piece%3A%20Pirate%20Warriors%203%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 13 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "One Piece: Pirate Warriors 3 para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("One Piece: Pirate Warriors 3" + " Portada"),
+  },
+  // ========================================================== 
+  //  METAL GEAR SOLID V: THE PHANTOM PAIN ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 196,
+    image: img("Metal Gear Solid V: The Phantom Pain" + " cover"),
+    title: "Metal Gear Solid V: The Phantom Pain",
+    trailer: "https://www.youtube.com/results?search_query=Metal%20Gear%20Solid%20V%3A%20The%20Phantom%20Pain%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 12 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Metal Gear Solid V: The Phantom Pain para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Metal Gear Solid V: The Phantom Pain" + " Portada"),
+  },
+  // ========================================================== 
+  //  BATTLEFIELD HARDLINE ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 197,
+    image: img("Battlefield Hardline" + " cover"),
+    title: "Battlefield Hardline",
+    trailer: "https://www.youtube.com/results?search_query=Battlefield%20Hardline%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 14 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Battlefield Hardline para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Battlefield Hardline" + " Portada"),
+  },
+  // ========================================================== 
+  //  THIEF + MMA SPORTS + MOTOGP 14 ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 198,
+    image: img("Thief + MMA Sports + MotoGP 14" + " cover"),
+    title: "Thief + MMA Sports + MotoGP 14",
+    trailer: "https://www.youtube.com/results?search_query=Thief%20%2B%20MMA%20Sports%20%2B%20MotoGP%2014%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 24 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Thief + MMA Sports + MotoGP 14 para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Thief + MMA Sports + MotoGP 14" + " Portada"),
+  },
+  // ========================================================== 
+  //  SAGA GOD OF WAR ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 199,
+    image: img("Saga God of War" + " cover"),
+    title: "Saga God of War",
+    trailer: "https://www.youtube.com/results?search_query=Saga%20God%20of%20War%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 70 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Saga God of War para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Saga God of War" + " Portada"),
+  },
+  // ========================================================== 
+  //  METAL GEAR ONE ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 200,
+    image: img("Metal Gear One" + " cover"),
+    title: "Metal Gear One",
+    trailer: "https://www.youtube.com/results?search_query=Metal%20Gear%20One%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 1 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Metal Gear One para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Metal Gear One" + " Portada"),
+  },
+  // ========================================================== 
+  //  GRID 2 RELOADED ? PS3 ? $1
+  // ==========================================================
+  {
+    id: 201,
+    image: img("Grid 2 Reloaded" + " cover"),
+    title: "Grid 2 Reloaded",
+    trailer: "https://www.youtube.com/results?search_query=Grid%202%20Reloaded%20trailer",
+    trailerId: "",
+    Lenguaje: "Espa?ol",
+    platforms: "PS3",
+    sizes: { PS3: 7 },
+    price: "$1",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acci?n, Aventura",
+    pegiRating: "PEGI 18",
+    developer: "",
+    publisher: "",
+    descripcionContenido: "Grid 2 Reloaded para PS3. Juego disponible con licencia Valor por $1.",
+    releaseDate: "",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS3: {Ocultar: "si"},
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS3: {
+        Valor: {
+          price: 1,
+          description: 'Licencia Valor para PS3. <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER M?S DETALLES.</a>',
+          discount: "no"
+        },
+      },
+    },
+    fotos: [],
+    portadaUrl: img("Grid 2 Reloaded" + " Portada"),
+  },
+
 ];
 
 

@@ -179,19 +179,6 @@
   margin-top: 0.1rem;
 }
 
-/* Peso de instalación compacto en la card (juegos, combos y regalos) */
-.card-details .card-peso-line {
-  margin: 0.15rem 0 0;
-  padding: 0 0.3rem;
-  color: #ffb3b3;
-  font-size: 0.68rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.2px;
-  text-align: center;
-  max-width: 100%;
-}
-
 @keyframes zoom {
   0%, 100% {
     transform: scale(1) rotate(0deg); /* Remove rotation */

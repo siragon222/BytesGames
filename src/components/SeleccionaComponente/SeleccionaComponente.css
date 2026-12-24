@@ -514,16 +514,6 @@
   color: #ff6b6b;
 }
 
-.console-peso-tag {
-  display: block;
-  margin-top: 2px;
-  font-size: 0.64em;
-  font-weight: 700;
-  line-height: 1.1;
-  color: #ffd75e;
-  white-space: nowrap;
-}
-
 @media (max-width: 768px) {
   :root {
     --font-size-title: clamp(24px, 6vw, 32px);

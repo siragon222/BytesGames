@@ -486,7 +486,6 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
           <h3 className="section-title">Selecciona tu Consola PlayStation</h3>
           {game && ['PS3', 'PS4', 'PS5'].filter(consoleType => game.editions[consoleType]).map((consoleType) => {
             const consolaAgotada = bloqueAgotado(game.licensePrices[consoleType]);
-            const pesoConsola = obtenerPesoGB(game, consoleType);
             return (
               <button
                 key={consoleType}
@@ -495,9 +494,6 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
                 disabled={consolaAgotada}
               >
                 <span>{consoleType}</span>
-                {Number.isFinite(pesoConsola) && (
-                  <small className="console-peso-tag">{formatearGB(pesoConsola)}</small>
-                )}
                 {consolaAgotada && <small className="console-stock-tag">AGOTADO</small>}
               </button>
             );
