@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import HeroSection from './HeroSection';
+import './HeroSlider.css';
 import heroImage3 from '../assets/hero-image-3.jpg';
 import heroGta from '../assets/hero-gta6.webp'; // Imagen del hero de GTA VI
 import gtavi from '../assets/gtavi.svg'; // Logo de GTA VI
 import heroFc27 from '../assets/hero-fc27.webp'; // Imagen del hero de EA SPORTS FC 27
 import fc27 from '../assets/fc27.svg'; // Logo de EA SPORTS FC 27
 import playstationPlusLogo from '../assets/playstation-plus.svg'; // Import the SVG
+
+const SLIDE_INTERVAL = 4000;
 
 const slides = [
   {
@@ -60,19 +63,39 @@ const slides = [
 
 const HeroSlider = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [cycleKey, setCycleKey] = useState(0);
   const navigate = useNavigate();
   const intervalRef = React.useRef(null); // Create a ref to store the interval ID
 
   const nextSlide = () => {
-    // El cambio de slide se anima solo con el CSS (opacity + transform)
+    // El cambio de slide se anima solo con el CSS (transicion cinematografica)
     setCurrentSlide((prev) => (prev + 1) % slides.length);
+    setCycleKey((prev) => prev + 1);
   };
 
   const resetInterval = () => {
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
     }
-    intervalRef.current = setInterval(nextSlide, 4000);
+    intervalRef.current = setInterval(nextSlide, SLIDE_INTERVAL);
+  };
+
+  const goToSlide = (index) => {
+    setCurrentSlide(index);
+    setCycleKey((prev) => prev + 1);
+    resetInterval();
+  };
+
+  const goToPrevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+    setCycleKey((prev) => prev + 1);
+    resetInterval();
+  };
+
+  const goToNextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+    setCycleKey((prev) => prev + 1);
+    resetInterval();
   };
 
   // --------------------------------------------------------
@@ -97,22 +120,18 @@ const HeroSlider = () => {
   }, []);
 
   return (
-    <div style={{ position: 'relative', overflow: 'hidden', width: '100%', height: '90vh' }}>
+    <div
+      className="hero-slider"
+      style={{ '--hero-slide-duration': `${SLIDE_INTERVAL}ms` }}
+      aria-roledescription="carrusel"
+      aria-label="Juegos destacados"
+    >
       {slides.map((slide, index) => (
         <div
           key={slide.id}
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            opacity: currentSlide === index ? 1 : 0, // Control opacity directly
-            transition: 'opacity 0.7s ease-in-out, transform 0.7s ease-in-out', // Smoother transition
-            transform: `translateX(${desplazamiento(index) * 100}%)`, // Camino mas corto: la transicion nunca "regresa"
-            pointerEvents: currentSlide === index ? 'auto' : 'none', // Enable/disable clicks
-            zIndex: currentSlide === index ? 1 : 0, // Ensure active slide is on top
-          }}
+          className={`hero-slide${currentSlide === index ? ' active' : ''}`}
+          style={{ '--slide-x': `${desplazamiento(index) * 100}%` }}
+          aria-hidden={currentSlide !== index}
         >
           <HeroSection
             title={slide.title}
@@ -131,37 +150,46 @@ const HeroSlider = () => {
         </div>
       ))}
 
-      {/* Puntos de navegación */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '20px',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          display: 'flex',
-          gap: '6px',
-          zIndex: 2, // Ensure navigation dots are on top
-        }}
-      >
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => {
-              setCurrentSlide(index);
-              resetInterval(); // Reset the interval on click
-            }}
-            style={{
-              width: '6px',
-              height: '6px',
-              borderRadius: '50%',
-              backgroundColor: currentSlide === index ? '#fff' : 'rgba(255, 81, 81, 0.91)',
-              border: 'none',
-              cursor: 'pointer',
-              transition: 'background-color 0.3s ease',
-              padding: '0',
-            }}
-          />
-        ))}
+      {/* Controles de navegación */}
+      <div className="hero-slider-controls">
+        <button
+          type="button"
+          className="hero-nav-button"
+          onClick={goToPrevSlide}
+          aria-label="Slide anterior"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div className="hero-dots">
+          {slides.map((slide, index) => (
+            <button
+              key={slide.id}
+              type="button"
+              className={`hero-dot${currentSlide === index ? ' active' : ''}`}
+              onClick={() => goToSlide(index)}
+              aria-label={`Ir al slide ${index + 1}: ${slide.title}`}
+              aria-current={currentSlide === index ? 'true' : undefined}
+            >
+              {currentSlide === index && (
+                <span key={`${currentSlide}-${cycleKey}`} className="hero-dot-progress" />
+              )}
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className="hero-nav-button"
+          onClick={goToNextSlide}
+          aria-label="Slide siguiente"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
       </div>
     </div>
   );
