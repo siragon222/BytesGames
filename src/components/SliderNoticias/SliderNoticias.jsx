@@ -119,6 +119,7 @@ const SliderNoticias = () => {
                   image={game.image}
                   title={game.title}
                   platforms={`Plataformas: ${game.platforms}`}
+                  genre={game.genre}
                   price={game.price}
                   discount={game.discount}
                   nuevo={game.nuevo}

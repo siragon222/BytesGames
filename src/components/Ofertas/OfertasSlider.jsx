@@ -162,6 +162,7 @@ const OfertasSlider = () => {
                   image={game.image}
                   title={game.title}
                   platforms={game.platforms}
+                  genre={game.genre}
                   price={game.price}
                   discount={game.discount}
                   nuevo={game.nuevo}

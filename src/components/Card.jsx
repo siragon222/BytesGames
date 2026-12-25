@@ -24,7 +24,7 @@ const platformIcons = {
   'Xbox': XBOX,
 };
 
-const Card = ({ id, image, images, title, platforms, price, discount, nuevo, badge, PlystationPlus, stock, onButtonClick, language, regalo, enCombo = false, sizes, comboObjects }) => {
+const Card = ({ id, image, images, title, platforms, genre, price, discount, nuevo, badge, PlystationPlus, stock, onButtonClick, language, regalo, enCombo = false, sizes, comboObjects }) => {
   const [isHovered, setIsHovered] = useState(false);
   const navigate = useNavigate(); // Hook para la navegación
   const { setSelectedGame } = useContext(GameContext); // Obtener setSelectedGame del contexto
@@ -32,6 +32,9 @@ const Card = ({ id, image, images, title, platforms, price, discount, nuevo, bad
 
   // Convertir la cadena de plataformas en un array
   const platformList = (platforms || '').replace("Plataformas: ", "").split(', ').filter(Boolean);
+
+  // Los juegos de realidad virtual requieren lentes/visor VR.
+  const isVR = /realidad virtual/i.test(genre || '') || /\bvr\b/i.test(title || '');
 
   // Portadas que se muestran en la card. Los combos pasan varias
   // imágenes y se dibujan divididas en partes iguales.
@@ -64,7 +67,7 @@ const Card = ({ id, image, images, title, platforms, price, discount, nuevo, bad
         {nuevo === 'si' && !badge && <div className="new-label">Nuevo</div>}
         {badge && <div className="new-label combo-label">{badge}</div>}
         {discount && <div className="discount-label">{discount}</div>}
-        <div className={`image-container${isCombo ? ' combo-cover' : ''}`}>
+        <div className={`image-container${isCombo ? ' combo-cover' : ''}${regalo === 'si' ? ' has-gift-label' : ''}`}>
           {isCombo ? (
             coverImages.map((cover, index) => (
               <img
@@ -76,6 +79,33 @@ const Card = ({ id, image, images, title, platforms, price, discount, nuevo, bad
             ))
           ) : (
             <img src={image} alt={title} />
+          )}
+          {isVR && (
+            <div
+              className="vr-cover-label"
+              title="Juego VR: requiere lentes de realidad virtual"
+              aria-label="Juego VR: requiere lentes de realidad virtual"
+            >
+              <svg
+                className="vr-cover-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 64 40"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 6h48c4.4 0 8 3.6 8 8v12c0 4.4-3.6 8-8 8H42c-3 0-5.4-1.4-7.1-3.8L32 27l-2.9 3.2C27.4 32.6 25 34 22 34H8c-4.4 0-8-3.6-8-8V14c0-4.4 3.6-8 8-8Z" />
+                <rect x="9" y="13" width="18" height="11" rx="4" fill="currentColor" stroke="none" opacity="0.9" />
+                <rect x="37" y="13" width="18" height="11" rx="4" fill="currentColor" stroke="none" opacity="0.9" />
+              </svg>
+              <span className="vr-cover-text">
+                <strong>VR</strong>
+                <small>Requiere lentes VR</small>
+              </span>
+            </div>
           )}
           {regalo === 'si' && (
             <>

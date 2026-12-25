@@ -320,6 +320,65 @@
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
 
+/* Etiqueta de realidad virtual sobre la portada */
+.image-container .vr-cover-label {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px 6px 8px;
+  border: 1px solid rgba(120, 220, 255, 0.8);
+  border-radius: 11px;
+  background: linear-gradient(135deg, rgba(8, 20, 38, 0.95), rgba(13, 73, 112, 0.95));
+  color: #ffffff;
+  line-height: 1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 0 12px rgba(80, 200, 255, 0.18);
+  pointer-events: none;
+}
+
+.image-container.has-gift-label .vr-cover-label {
+  bottom: 30px;
+}
+
+.image-container .vr-cover-icon {
+  width: 28px;
+  height: 20px;
+  flex-shrink: 0;
+  margin: 0;
+  color: #7fe3ff;
+  filter: drop-shadow(0 0 4px rgba(90, 210, 255, 0.65));
+  transform: none;
+}
+
+.game-card.hovered .image-container .vr-cover-icon {
+  transform: none;
+}
+
+.vr-cover-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.vr-cover-text strong {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.vr-cover-text small {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #b9efff;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 /* ============================================================
    CARD DE COMBOS (2 o 3 juegos en 1)
    La portada se divide en tantas partes iguales como juegos

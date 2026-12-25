@@ -193,6 +193,7 @@ const VerDetallesComponente = () => {
                     image={juego.image}
                     title={juego.title}
                     platforms={juego.platforms}
+                    genre={juego.genre}
                     discount={juego.discount}
                     nuevo={juego.nuevo}
                     PlystationPlus={juego.PlystationPlus}
