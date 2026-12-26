@@ -81,9 +81,29 @@
   display: none;
 }
 
-/* Escritorio: menú de iconos con tooltip al pasar el mouse */
+/* Escritorio: menú de iconos tipo acordeón (se estiran al pasar el mouse) */
 .nav-links {
   gap: 0.75rem;
+}
+
+.nav-links .nav-item-games {
+  --nav-ancho-abierto: 178px;
+}
+
+.nav-links .nav-item-help {
+  --nav-ancho-abierto: 190px;
+}
+
+.nav-links .nav-item-plus {
+  --nav-ancho-abierto: 190px;
+}
+
+.nav-links .nav-item-streaming {
+  --nav-ancho-abierto: 208px;
+}
+
+.nav-links .nav-item-regalo {
+  --nav-ancho-abierto: 228px;
 }
 
 .nav-links .nav-link-icon {
@@ -102,47 +122,36 @@
 }
 
 .nav-links .nav-link-text {
-  position: absolute;
-  top: calc(100% + 12px);
-  left: 50%;
-  transform: translate(-50%, -6px);
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
+  justify-content: center;
   gap: 2px;
-  min-width: max-content;
-  padding: 8px 12px;
-  border: 1px solid rgba(227, 36, 30, 0.5);
-  border-radius: 12px;
-  background: rgba(12, 12, 12, 0.97);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
-  color: #ffffff;
-  line-height: 1.15;
+  flex-shrink: 0;
+  margin-left: 0;
   opacity: 0;
-  visibility: hidden;
+  white-space: nowrap;
   pointer-events: none;
-  z-index: 1002;
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  transition:
+    margin-left 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.2s ease;
 }
 
-.nav-links .nav-link-text::before {
-  content: '';
-  position: absolute;
-  top: -5px;
-  left: 50%;
-  width: 9px;
-  height: 9px;
-  background: rgba(12, 12, 12, 0.97);
-  border-left: 1px solid rgba(227, 36, 30, 0.5);
-  border-top: 1px solid rgba(227, 36, 30, 0.5);
-  transform: translateX(-50%) rotate(45deg);
-}
+@media (min-width: 1201px) {
+  .nav-links li a:hover .nav-link-text,
+  .nav-links li a:focus-visible .nav-link-text {
+    margin-left: 10px;
+    opacity: 1;
+  }
 
-.nav-links li a:hover .nav-link-text,
-.nav-links li a:focus-visible .nav-link-text {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
+  .nav-links li a.nav-streaming-link:hover,
+  .nav-links li a.nav-plus-link:hover,
+  .nav-links li a.nav-red-link:hover,
+  .nav-links li a.nav-streaming-link:focus-visible,
+  .nav-links li a.nav-plus-link:focus-visible,
+  .nav-links li a.nav-red-link:focus-visible {
+    width: var(--nav-ancho-abierto, 200px);
+  }
 }
 
 .nav-links .nav-link-label {
@@ -151,12 +160,13 @@
   font-weight: 800;
   letter-spacing: 0.4px;
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 .nav-links .nav-link-subtitle {
   display: block;
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.66rem;
   font-weight: 500;
   line-height: 1.25;
   white-space: nowrap;
@@ -209,17 +219,23 @@
   transform: translateY(-1px);
 }
 
-/* Escritorio: botones circulares solo con icono (el texto sale en el tooltip) */
+/* Escritorio: botones que se expanden en acordeón al pasar el mouse */
 .nav-links li a.nav-streaming-link,
 .nav-links li a.nav-plus-link,
 .nav-links li a.nav-red-link {
   position: relative;
   width: 44px;
   height: 44px;
-  padding: 0;
-  border-radius: 50%;
-  justify-content: center;
-  overflow: visible;
+  padding: 0 11px;
+  border-radius: 999px;
+  justify-content: flex-start;
+  gap: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition:
+    width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.2s ease,
+    transform 0.2s ease;
 }
 
 .nav-links li a:focus-visible {
@@ -580,30 +596,21 @@
   }
 
   .nav-links .nav-link-text {
-    position: static;
-    top: auto;
-    left: auto;
-    transform: none;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    justify-content: flex-start;
     gap: 4px;
+    flex-shrink: 1;
     min-width: 0;
+    max-width: none;
+    margin-left: 0;
     padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
+    overflow: visible;
     opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
     white-space: normal;
-    z-index: auto;
+    pointer-events: auto;
     transition: none;
-  }
-
-  .nav-links .nav-link-text::before {
-    display: none;
   }
 
   .nav-links .nav-link-label {
