@@ -1,18 +1,18 @@
 // ============================================================
 //  CONFIGURACIÓN DEL PANEL DE GESTIÓN (ACCESO INTERNO)
 //  - La ruta es poco evidente y NO está enlazada en la tienda.
-//  - El acceso real lo controla Firebase: además del correo que
+//  - El acceso real lo controla Firebase: además de los correos que
 //    pongas aquí, debes publicar las reglas de firestore.rules
-//    con el MISMO correo autorizado.
+//    con los MISMOS correos autorizados.
 // ============================================================
 
 // URL interna del panel (con HashRouter): https://tudominio/#/gestion-interna-b8f3c1e7
 export const ADMIN_RUTA = '/gestion-interna-b8f3c1e7';
 
 // Correos de Google autorizados para entrar al panel.
-// ⚠️ Reemplaza el ejemplo por tu correo real y publica firestore.rules.
 export const ADMIN_EMAILS = [
-  // 'tucorreo@gmail.com',
+  'siragon222@gmail.com',
+  'ochobytes11@gmail.com',
 ];
 
 // Opcional: UIDs de Firebase autorizados (si prefieres usar UID en vez de correo).

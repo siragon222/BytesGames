@@ -3,14 +3,14 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // ⚠️ IMPORTANTE:
-    // Reemplaza 'TU_CORREO_ADMIN@gmail.com' por el correo de Google
-    // autorizado (el mismo que pongas en src/config/admin.js) y publica
-    // estas reglas en Firebase Console → Firestore Database → Rules.
+    // Estos correos deben coincidir con ADMIN_EMAILS de src/config/admin.js.
+    // Publica estas reglas en Firebase Console → Firestore Database → Rules.
 
     function esAdmin() {
       return request.auth != null
         && request.auth.token.email in [
-          'TU_CORREO_ADMIN@gmail.com'
+          'siragon222@gmail.com',
+          'ochobytes11@gmail.com'
         ];
     }
 

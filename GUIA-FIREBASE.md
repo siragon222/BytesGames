@@ -68,7 +68,7 @@ const firebaseConfig = {
 
 ### Reglas de seguridad (copiar y pegar)
 
-El archivo **`firestore.rules`** de la raíz del proyecto ya contiene las reglas actualizadas. Cópialo tal cual en **Firestore → Rules** y pulsa **Publish**, cambiando antes `TU_CORREO_ADMIN@gmail.com` por el correo de Google del administrador (el mismo que pongas en `src/config/admin.js`):
+El archivo **`firestore.rules`** de la raíz del proyecto ya contiene las reglas actualizadas con los correos administradores (`siragon222@gmail.com` y `ochobytes11@gmail.com`). Cópialo tal cual en **Firestore → Rules** y pulsa **Publish**:
 
 ```
 rules_version = '2';
@@ -78,7 +78,8 @@ service cloud.firestore {
     function esAdmin() {
       return request.auth != null
         && request.auth.token.email in [
-          'TU_CORREO_ADMIN@gmail.com'
+          'siragon222@gmail.com',
+          'ochobytes11@gmail.com'
         ];
     }
 
@@ -204,11 +205,14 @@ El panel está en una URL interna no enlazada en la tienda:
 
 La ruta exacta se define en **`src/config/admin.js`** (`ADMIN_RUTA`). Para habilitar a un administrador:
 
-1. Abre **`src/config/admin.js`** y agrega el correo de Google autorizado en `ADMIN_EMAILS`, por ejemplo:
+1. Abre **`src/config/admin.js`** y agrega los correos de Google autorizados en `ADMIN_EMAILS`:
    ```js
-   export const ADMIN_EMAILS = ['tucorreo@gmail.com'];
+   export const ADMIN_EMAILS = [
+     'siragon222@gmail.com',
+     'ochobytes11@gmail.com',
+   ];
    ```
-2. Abre **`firestore.rules`** y pon el **mismo correo** dentro de la función `esAdmin()`.
+2. Abre **`firestore.rules`** y pon los **mismos correos** dentro de la función `esAdmin()`.
 3. Publica las reglas en **Firebase Console → Firestore Database → Rules → Publish**.
 4. Entra a la URL del panel e inicia sesión con esa cuenta de Google.
 
