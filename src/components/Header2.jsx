@@ -26,10 +26,22 @@ const navIcons = {
     </svg>
   ),
   plus: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="9"></circle>
-      <line x1="12" y1="8" x2="12" y2="16"></line>
-      <line x1="8" y1="12" x2="16" y2="12"></line>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <text
+        x="1"
+        y="16.2"
+        fill="currentColor"
+        fontFamily="Arial Black, Arial, Helvetica, sans-serif"
+        fontSize="10.5"
+        fontWeight="900"
+        letterSpacing="-0.4"
+      >
+        PS
+      </text>
+      <path
+        d="M18.4 4.6h2v3h3v2h-3v3h-2v-3h-3v-2h3v-3Z"
+        fill="currentColor"
+      />
     </svg>
   ),
   streaming: (
@@ -37,6 +49,15 @@ const navIcons = {
       <rect x="2" y="4" width="20" height="14" rx="3"></rect>
       <polygon points="10 8 15 11 10 14 10 8" fill="currentColor" stroke="none"></polygon>
       <line x1="8" y1="21" x2="16" y2="21"></line>
+    </svg>
+  ),
+  gift: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+      <path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"></path>
+      <line x1="12" y1="8" x2="12" y2="21"></line>
+      <path d="M12 8H8.5a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8Z"></path>
+      <path d="M12 8h3.5a2.5 2.5 0 1 0 0-5C13 3 12 8 12 8Z"></path>
     </svg>
   ),
 };
@@ -102,7 +123,12 @@ const Header2 = () => {
       <li className="nav-menu-heading" aria-hidden="true">Menú</li>
 
       <li className="nav-item nav-item-games">
-        <Link to="/ResultSearch" onClick={closeMenu} className="nav-red-link">
+        <Link
+          to="/ResultSearch"
+          onClick={closeMenu}
+          className="nav-red-link"
+          aria-label="Juegos: catálogo completo"
+        >
           <span className="nav-link-icon">{navIcons.games}</span>
           <span className="nav-link-text">
             <span className="nav-link-label">Juegos</span>
@@ -113,7 +139,12 @@ const Header2 = () => {
       </li>
 
       <li className="nav-item nav-item-help">
-        <Link to="/preguntasfrecuentes" onClick={closeMenu} className="nav-red-link">
+        <Link
+          to="/preguntasfrecuentes"
+          onClick={closeMenu}
+          className="nav-red-link"
+          aria-label="Ayuda: preguntas frecuentes"
+        >
           <span className="nav-link-icon">{navIcons.help}</span>
           <span className="nav-link-text">
             <span className="nav-link-label">Ayuda</span>
@@ -123,7 +154,12 @@ const Header2 = () => {
       </li>
 
       <li className="nav-item nav-item-plus">
-        <Link to="/playstation-plus" onClick={closeMenu} className="nav-plus-link">
+        <Link
+          to="/playstation-plus"
+          onClick={closeMenu}
+          className="nav-plus-link"
+          aria-label="PS Plus: membresías y juegos"
+        >
           <span className="nav-link-icon">{navIcons.plus}</span>
           <span className="nav-link-text">
             <span className="nav-link-label">PS PLUS</span>
@@ -138,6 +174,7 @@ const Header2 = () => {
           className="nav-streaming-link"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Streaming: contenido en streaming"
           onClick={(e) => {
             closeMenu();
             if (!WEB_STREAMING_URL) e.preventDefault();
@@ -150,6 +187,22 @@ const Header2 = () => {
           </span>
           <span className="nav-link-arrow" aria-hidden="true">↗</span>
         </a>
+      </li>
+
+      <li className="nav-item nav-item-regalo">
+        <Link
+          to="/ResultSearch?precio=8"
+          onClick={closeMenu}
+          className="nav-red-link"
+          aria-label="Juegos de regalo: elige tu juego y llévate uno"
+        >
+          <span className="nav-link-icon">{navIcons.gift}</span>
+          <span className="nav-link-text">
+            <span className="nav-link-label">Juegos de regalo</span>
+            <span className="nav-link-subtitle">Elige tu juego y llévate uno</span>
+          </span>
+          <span className="nav-link-arrow" aria-hidden="true">→</span>
+        </Link>
       </li>
     </ul>
   );

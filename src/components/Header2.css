@@ -76,11 +76,90 @@
 }
 
 /* Elementos extra del menú móvil: ocultos en escritorio */
-.nav-link-icon,
-.nav-link-subtitle,
 .nav-link-arrow,
 .nav-menu-heading {
   display: none;
+}
+
+/* Escritorio: menú de iconos con tooltip al pasar el mouse */
+.nav-links {
+  gap: 0.75rem;
+}
+
+.nav-links .nav-link-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.nav-links .nav-link-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.nav-links .nav-link-text {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translate(-50%, -6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: max-content;
+  padding: 8px 12px;
+  border: 1px solid rgba(227, 36, 30, 0.5);
+  border-radius: 12px;
+  background: rgba(12, 12, 12, 0.97);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  line-height: 1.15;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1002;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.nav-links .nav-link-text::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  background: rgba(12, 12, 12, 0.97);
+  border-left: 1px solid rgba(227, 36, 30, 0.5);
+  border-top: 1px solid rgba(227, 36, 30, 0.5);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.nav-links li a:hover .nav-link-text,
+.nav-links li a:focus-visible .nav-link-text {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.nav-links .nav-link-label {
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  line-height: 1.1;
+}
+
+.nav-links .nav-link-subtitle {
+  display: block;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
 }
 
 /* Fondo oscuro detrás del menú móvil */
@@ -128,6 +207,24 @@
   color: #fff;
   filter: brightness(1.12);
   transform: translateY(-1px);
+}
+
+/* Escritorio: botones circulares solo con icono (el texto sale en el tooltip) */
+.nav-links li a.nav-streaming-link,
+.nav-links li a.nav-plus-link,
+.nav-links li a.nav-red-link {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  justify-content: center;
+  overflow: visible;
+}
+
+.nav-links li a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
 }
 
 .mobile-menu-icon {
@@ -379,7 +476,8 @@
   }
 
   .nav-links .nav-item-games,
-  .nav-links .nav-item-streaming {
+  .nav-links .nav-item-streaming,
+  .nav-links .nav-item-regalo {
     grid-column: 1 / -1;
   }
 
@@ -388,6 +486,7 @@
   .nav-links li a.nav-red-link {
     position: relative;
     width: 100%;
+    height: auto;
     min-height: 80px;
     display: flex;
     align-items: center;
@@ -481,11 +580,30 @@
   }
 
   .nav-links .nav-link-text {
+    position: static;
+    top: auto;
+    left: auto;
+    transform: none;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
     min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    white-space: normal;
+    z-index: auto;
+    transition: none;
+  }
+
+  .nav-links .nav-link-text::before {
+    display: none;
   }
 
   .nav-links .nav-link-label {
