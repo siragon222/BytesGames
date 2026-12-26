@@ -1,25 +1,69 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { useAuth } from '../../context/AuthContext';
-import { actualizarPerfil, obtenerCompras, obtenerUsuario } from '../../services/baseDatos';
+import { actualizarPerfil, obtenerUsuario } from '../../services/baseDatos';
+import {
+  convertirMs,
+  fechaPagoMsPedido,
+  mensajeErrorFirestore,
+  obtenerComprasLegacy,
+  solicitarReembolso,
+  suscribirPedidosUsuario,
+} from '../../services/pedidos';
+import {
+  MOTIVOS_REEMBOLSO,
+  normalizarEstado,
+  obtenerInfoEstado,
+  obtenerMotivoReembolso,
+  puedeSolicitarReembolso,
+  reembolsoFueRechazado,
+} from '../../config/pedidos';
+import { useFirebaseAuthUsuario } from '../../hooks/useFirebaseAuth';
+import {
+  formatearFechaMs,
+  formatearMontoPedido,
+  formatearUSD,
+  resumenItemsPedido,
+} from '../../utils/pedidos';
 import { useNavigate } from 'react-router-dom';
 import './PerfilUsuario.css';
 
 // ============================================================
 //  PERFIL DEL USUARIO
 //  - Datos personalizables (nombre, país, teléfono, bio)
-//  - Historial de compras (Firestore)
+//  - Historial de compras en tiempo real (Firestore: pedidos)
+//    · En proceso / Compra exitosa / Reembolso en proceso /
+//      Reembolso exitoso
+//  - Botón para solicitar reembolso con motivos frecuentes
 //  - Botón cerrar sesión
 // ============================================================
 
 const PerfilUsuario = () => {
   const { usuario, esGoogle, esInvitado, cerrarSesion, actualizarSesion, configurado } = useAuth();
   const navigate = useNavigate();
+  const { listo: fbListo, usuario: fbUsuario } = useFirebaseAuthUsuario();
+  // Solo se consulta Firestore cuando la sesión real de Firebase ya está
+  // restaurada y coincide con el usuario de la tienda.
+  const sesionFirebaseLista = configurado && fbListo && Boolean(fbUsuario?.uid) && fbUsuario.uid === usuario?.uid;
 
   const [form, setForm] = useState({ nombre: '', pais: '', telefono: '', bio: '' });
   const [guardando, setGuardando] = useState(false);
   const [mensaje, setMensaje] = useState('');
-  const [compras, setCompras] = useState([]);
-  const [cargandoCompras, setCargandoCompras] = useState(true);
+
+  // Historial: pedidos nuevos (tiempo real) + compras antiguas (legacy)
+  const [pedidosNube, setPedidosNube] = useState([]);
+  const [comprasLegacy, setComprasLegacy] = useState([]);
+  const [cargaNube, setCargaNube] = useState(true);
+  const [cargaLegacy, setCargaLegacy] = useState(true);
+  const [errorHistorial, setErrorHistorial] = useState('');
+  const [mensajeHistorial, setMensajeHistorial] = useState('');
+
+  // Modal de solicitud de reembolso
+  const [pedidoReembolso, setPedidoReembolso] = useState(null);
+  const [motivoId, setMotivoId] = useState(MOTIVOS_REEMBOLSO[0].id);
+  const [motivoTexto, setMotivoTexto] = useState(MOTIVOS_REEMBOLSO[0].texto);
+  const [enviandoReembolso, setEnviandoReembolso] = useState(false);
+  const [errorReembolso, setErrorReembolso] = useState('');
 
   // Carga datos del usuario
   useEffect(() => {
@@ -33,18 +77,14 @@ const PerfilUsuario = () => {
     }
   }, [usuario]);
 
-  // Carga el historial de compras (solo sesión con Google)
-  const cargarCompras = useCallback(async () => {
-    if (!esGoogle || !usuario?.uid || !configurado) {
-      setCompras([]);
-      setCargandoCompras(false);
-      return;
-    }
-    setCargandoCompras(true);
-    try {
-      // refresca el perfil desde Firestore (solo si algo cambió)
-      const perfil = await obtenerUsuario(usuario.uid);
-      if (perfil) {
+  // Refresca el perfil desde Firestore una sola vez al entrar
+  useEffect(() => {
+    if (!esGoogle || !usuario?.uid || !sesionFirebaseLista) return undefined;
+    let activo = true;
+    (async () => {
+      try {
+        const perfil = await obtenerUsuario(usuario.uid);
+        if (!activo || !perfil) return;
         const cambio =
           (perfil.nombre || '') !== (usuario.nombre || '') ||
           (perfil.pais || '') !== (usuario.pais || '') ||
@@ -60,22 +100,122 @@ const PerfilUsuario = () => {
             telefono: perfil.telefono || '',
             bio: perfil.bio || '',
           });
-          actualizarSesion(perfil); // dispara un solo render extra, no un bucle
+          actualizarSesion(perfil);
         }
+      } catch {
+        /* sin conexión: se conserva lo que ya había en sesión */
       }
-      const lista = await obtenerCompras(usuario.uid);
-      setCompras(lista);
-    } catch (e) {
-      setCompras([]);
-      setMensaje('No se pudo cargar el historial: ' + (e.message || 'error de conexión'));
-    } finally {
-      setCargandoCompras(false);
-    }
-  }, [esGoogle, usuario, configurado, actualizarSesion]);
+    })();
+    return () => {
+      activo = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [esGoogle, usuario?.uid, sesionFirebaseLista]);
 
+  // Historial de compras: pedidos en tiempo real + respaldo legacy
   useEffect(() => {
-    cargarCompras();
-  }, [cargarCompras]);
+    if (!esGoogle || !usuario?.uid || !configurado) {
+      setPedidosNube([]);
+      setComprasLegacy([]);
+      setCargaNube(false);
+      setCargaLegacy(false);
+      setErrorHistorial('');
+      return undefined;
+    }
+    if (!sesionFirebaseLista) {
+      // Esperando a que Firebase Auth restaure la sesión
+      setCargaNube(true);
+      setCargaLegacy(true);
+      return undefined;
+    }
+
+    let activo = true;
+    setCargaNube(true);
+    setCargaLegacy(true);
+    setErrorHistorial('');
+
+    obtenerComprasLegacy(usuario.uid)
+      .then((lista) => {
+        if (!activo) return;
+        setComprasLegacy(lista);
+      })
+      .catch(() => {
+        if (activo) setComprasLegacy([]);
+      })
+      .finally(() => {
+        if (activo) setCargaLegacy(false);
+      });
+
+    let unsub = null;
+    try {
+      unsub = suscribirPedidosUsuario(
+        usuario.uid,
+        (lista) => {
+          if (!activo) return;
+          setPedidosNube(lista);
+          setErrorHistorial('');
+          setCargaNube(false);
+        },
+        (error) => {
+          if (!activo) return;
+          setErrorHistorial(mensajeErrorFirestore(error, 'carga de pedidos'));
+          setCargaNube(false);
+        }
+      );
+    } catch (e) {
+      setErrorHistorial(mensajeErrorFirestore(e, 'carga de pedidos'));
+      setCargaNube(false);
+    }
+
+    return () => {
+      activo = false;
+      if (typeof unsub === 'function') unsub();
+    };
+  }, [esGoogle, usuario?.uid, configurado, sesionFirebaseLista]);
+
+  const compras = useMemo(() => {
+    const idsNube = new Set(pedidosNube.map((pedido) => pedido.id));
+    const legacyFiltradas = comprasLegacy.filter(
+      (pedido) => !idsNube.has(String(pedido.id).replace(/^legacy_/, ''))
+    );
+    return [...pedidosNube, ...legacyFiltradas].sort(
+      (a, b) => fechaPagoMsPedido(b) - fechaPagoMsPedido(a)
+    );
+  }, [pedidosNube, comprasLegacy]);
+
+  const resumenHistorial = useMemo(() => {
+    return compras.reduce(
+      (acc, pedido) => {
+        const estado = normalizarEstado(pedido.estado);
+        if (estado === 'en_proceso') acc.enProceso += 1;
+        else if (estado === 'completado') acc.comprasExitosas += 1;
+        else if (estado === 'reembolso_en_proceso') acc.reembolsosEnProceso += 1;
+        else if (estado === 'reembolsado') acc.reembolsosExitosos += 1;
+        return acc;
+      },
+      { enProceso: 0, comprasExitosas: 0, reembolsosEnProceso: 0, reembolsosExitosos: 0 }
+    );
+  }, [compras]);
+
+  const cargandoCompras = esGoogle && configurado && (!sesionFirebaseLista || cargaNube || cargaLegacy);
+
+  // Bloquea el scroll del fondo mientras el modal de reembolso está abierto
+  useEffect(() => {
+    if (!pedidoReembolso) return undefined;
+    const anterior = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const alPulsarTecla = (e) => {
+      if (e.key === 'Escape' && !enviandoReembolso) {
+        setPedidoReembolso(null);
+        setErrorReembolso('');
+      }
+    };
+    document.addEventListener('keydown', alPulsarTecla);
+    return () => {
+      document.body.style.overflow = anterior;
+      document.removeEventListener('keydown', alPulsarTecla);
+    };
+  }, [pedidoReembolso, enviandoReembolso]);
 
   const manejarCambio = (e) => {
     const { name, value } = e.target;
@@ -102,6 +242,58 @@ const PerfilUsuario = () => {
   const salir = async () => {
     await cerrarSesion();
     navigate('/');
+  };
+
+  // ---------- Reembolsos ----------
+  const abrirReembolso = (pedido) => {
+    const primero = MOTIVOS_REEMBOLSO[0];
+    setPedidoReembolso(pedido);
+    setMotivoId(primero.id);
+    setMotivoTexto(primero.texto);
+    setErrorReembolso('');
+    setMensajeHistorial('');
+  };
+
+  const cerrarReembolso = () => {
+    if (enviandoReembolso) return;
+    setPedidoReembolso(null);
+    setErrorReembolso('');
+  };
+
+  const elegirMotivo = (motivo) => {
+    setMotivoId(motivo.id);
+    setMotivoTexto(motivo.id === 'otro' ? '' : motivo.texto);
+    setErrorReembolso('');
+  };
+
+  const enviarReembolso = async (e) => {
+    e.preventDefault();
+    if (!pedidoReembolso || enviandoReembolso) return;
+    const texto = motivoTexto.trim();
+    if (texto.length < 10) {
+      setErrorReembolso('Describe el motivo del reembolso (mínimo 10 caracteres).');
+      return;
+    }
+    setEnviandoReembolso(true);
+    setErrorReembolso('');
+    try {
+      const motivo = obtenerMotivoReembolso(motivoId);
+      await solicitarReembolso(pedidoReembolso, {
+        motivo: texto,
+        categoria: motivoId,
+        motivoLabel: motivo?.label || 'Otro motivo',
+      });
+      setPedidoReembolso(null);
+      setMensajeHistorial(
+        `Solicitud enviada para el pedido ${
+          pedidoReembolso.numero || ''
+        }. Tu reembolso está en proceso; el gestor la revisará y verás la respuesta en tu historial.`
+      );
+    } catch (err) {
+      setErrorReembolso(mensajeErrorFirestore(err, 'solicitud de reembolso'));
+    } finally {
+      setEnviandoReembolso(false);
+    }
   };
 
   // ---------- Invitado ----------
@@ -218,36 +410,279 @@ const PerfilUsuario = () => {
         <div className="perfil-historial">
           <h2 className="perfil-subtitulo">Historial de compras</h2>
 
+          {compras.length > 0 && (
+            <div className="perfil-historial-resumen" aria-label="Resumen de pedidos">
+              <span className="perfil-resumen-chip">
+                <strong>{compras.length}</strong> pedidos
+              </span>
+              {resumenHistorial.enProceso > 0 && (
+                <span className="perfil-resumen-chip perfil-resumen-chip-proceso">
+                  <strong>{resumenHistorial.enProceso}</strong> en proceso
+                </span>
+              )}
+              {resumenHistorial.comprasExitosas > 0 && (
+                <span className="perfil-resumen-chip perfil-resumen-chip-exito">
+                  <strong>{resumenHistorial.comprasExitosas}</strong> compras exitosas
+                </span>
+              )}
+              {resumenHistorial.reembolsosEnProceso > 0 && (
+                <span className="perfil-resumen-chip perfil-resumen-chip-proceso">
+                  <strong>{resumenHistorial.reembolsosEnProceso}</strong> reembolsos en proceso
+                </span>
+              )}
+              {resumenHistorial.reembolsosExitosos > 0 && (
+                <span className="perfil-resumen-chip perfil-resumen-chip-reembolso">
+                  <strong>{resumenHistorial.reembolsosExitosos}</strong> reembolsos exitosos
+                </span>
+              )}
+            </div>
+          )}
+
+          {mensajeHistorial && (
+            <p className="perfil-mensaje perfil-mensaje-exito" role="status">
+              ✅ {mensajeHistorial}
+            </p>
+          )}
+          {errorHistorial && (
+            <p className="perfil-mensaje perfil-mensaje-error" role="alert">
+              ⚠️ {errorHistorial}
+            </p>
+          )}
+
           {cargandoCompras ? (
             <p className="perfil-texto">Cargando compras…</p>
           ) : compras.length === 0 ? (
             <p className="perfil-texto">Aún no has realizado compras. 🎮</p>
           ) : (
             <ul className="perfil-lista-compras">
-              {compras.map((c) => (
-                <li key={c.id} className="perfil-compra">
-                  <div className="perfil-compra-info">
-                    <strong>
-                      {Array.isArray(c.items) && c.items.length > 0
-                        ? c.items.map((i) => i.nombre || i.title).filter(Boolean).join(', ')
-                        : c.titulo || 'Compra'}
-                    </strong>
-                    <span className="perfil-compra-fecha">
-                      {c.fecha?.toDate
-                        ? c.fecha.toDate().toLocaleString('es-VE')
-                        : c.fechaTexto || 'Reciente'}
-                    </span>
-                  </div>
-                  <div className="perfil-compra-datos">
-                    <span className="perfil-compra-monto">{c.totalTexto || c.total || ''}</span>
-                    <span className="perfil-compra-estado">{c.metodo || 'WhatsApp'}</span>
-                  </div>
-                </li>
-              ))}
+              {compras.map((c) => {
+                const info = obtenerInfoEstado(c.estado);
+                const rechazado = reembolsoFueRechazado(c);
+                const reembolso = c.reembolso;
+                const puedeReembolsar = puedeSolicitarReembolso(c);
+                const titulos = resumenItemsPedido(c);
+                const monto = formatearMontoPedido(c);
+                const fecha = formatearFechaMs(fechaPagoMsPedido(c));
+                const fechaSolicitud = reembolso
+                  ? convertirMs(reembolso.fechaSolicitudMs) ||
+                    convertirMs(reembolso.fechaSolicitudISO)
+                  : 0;
+                const fechaResolucion = reembolso
+                  ? convertirMs(reembolso.fechaResolucionMs) ||
+                    convertirMs(reembolso.fechaRespuestaMs) ||
+                    convertirMs(reembolso.fechaResolucionISO) ||
+                    convertirMs(reembolso.fechaRespuestaISO)
+                  : 0;
+
+                return (
+                  <li key={c.id} className={`perfil-compra perfil-compra-${info.tono}`}>
+                    <div className="perfil-compra-cabecera">
+                      <div className="perfil-compra-info">
+                        <div className="perfil-compra-etiquetas">
+                          <span className={`perfil-estado perfil-estado-${info.tono}`}>
+                            {info.etiqueta}
+                          </span>
+                          {rechazado && (
+                            <span className="perfil-estado perfil-estado-rechazo">
+                              Reembolso rechazado
+                            </span>
+                          )}
+                          {c.legacy && (
+                            <span className="perfil-estado perfil-estado-neutro">Compra anterior</span>
+                          )}
+                        </div>
+                        <span className="perfil-compra-numero">
+                          Pedido {c.numero || c.referencia || '—'}
+                        </span>
+                        <strong className="perfil-compra-titulo">{titulos}</strong>
+                        <span className="perfil-compra-fecha">
+                          {fecha} · {c.metodoLabel || c.metodo || 'Pago'}
+                        </span>
+                      </div>
+                      <div className="perfil-compra-datos">
+                        <span className="perfil-compra-monto">{monto}</span>
+                        {c.moneda?.code && c.moneda.code !== 'USD' && (
+                          <span className="perfil-compra-ref">≈ {formatearUSD(c.totalUSD)} USD</span>
+                        )}
+                        {c.referencia && (
+                          <span className="perfil-compra-ref">Ref: {c.referencia}</span>
+                        )}
+                      </div>
+                    </div>
+
+                    {reembolso && (
+                      <div className={`perfil-reembolso perfil-reembolso-${reembolso.estado || 'en_proceso'}`}>
+                        <div className="perfil-reembolso-cabecera">
+                          <strong>
+                            {reembolso.estado === 'aprobado'
+                              ? 'Reembolso exitoso'
+                              : reembolso.estado === 'rechazado'
+                                ? 'Solicitud de reembolso rechazada'
+                                : 'Reembolso en proceso'}
+                          </strong>
+                          {fechaSolicitud > 0 && (
+                            <span>Solicitado: {formatearFechaMs(fechaSolicitud)}</span>
+                          )}
+                        </div>
+                        {reembolso.motivoLabel && (
+                          <p className="perfil-reembolso-linea">
+                            <span>Motivo:</span> {reembolso.motivoLabel}
+                          </p>
+                        )}
+                        {reembolso.motivo && (
+                          <p className="perfil-reembolso-texto">“{reembolso.motivo}”</p>
+                        )}
+                        {reembolso.estado === 'en_proceso' && (
+                          <p className="perfil-reembolso-nota">
+                            Tu solicitud está en gestión. Cuando el administrador la resuelva, aquí
+                            verás “Reembolso exitoso” o volverá a “Compra exitosa”.
+                          </p>
+                        )}
+                        {reembolso.respuestaGestor && (
+                          <p className="perfil-reembolso-respuesta">
+                            <span>Respuesta del gestor:</span> {reembolso.respuestaGestor}
+                          </p>
+                        )}
+                        {fechaResolucion > 0 && (
+                          <small className="perfil-reembolso-fecha">
+                            Respondido: {formatearFechaMs(fechaResolucion)}
+                          </small>
+                        )}
+                      </div>
+                    )}
+
+                    <div className="perfil-compra-pie">
+                      <p className="perfil-compra-descripcion">{info.descripcion}</p>
+                      {puedeReembolsar && (
+                        <button
+                          type="button"
+                          className="perfil-boton-reembolso"
+                          onClick={() => abrirReembolso(c)}
+                        >
+                          {rechazado ? 'Solicitar reembolso nuevamente' : 'Solicitar reembolso'}
+                        </button>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>
       </div>
+
+      {/* ---------- Modal de solicitud de reembolso ---------- */}
+      {pedidoReembolso &&
+        createPortal(
+          <div
+            className="perfil-modal-overlay"
+            onClick={cerrarReembolso}
+            role="presentation"
+          >
+            <div
+              className="perfil-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="reembolso-titulo"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="perfil-modal-cabecera">
+                <div>
+                  <span className="perfil-modal-eyebrow">SOLICITUD DE REEMBOLSO</span>
+                  <h2 id="reembolso-titulo">
+                    Pedido {pedidoReembolso.numero || pedidoReembolso.id}
+                  </h2>
+                  <p>
+                    {resumenItemsPedido(pedidoReembolso)} ·{' '}
+                    <strong>{formatearMontoPedido(pedidoReembolso)}</strong>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="perfil-modal-cerrar"
+                  onClick={cerrarReembolso}
+                  aria-label="Cerrar solicitud de reembolso"
+                  disabled={enviandoReembolso}
+                >
+                  ✕
+                </button>
+              </div>
+
+              <form className="perfil-modal-form" onSubmit={enviarReembolso}>
+                <fieldset className="perfil-motivos">
+                  <legend>¿Cuál es el motivo de tu reembolso?</legend>
+                  <div className="perfil-motivos-lista">
+                    {MOTIVOS_REEMBOLSO.map((motivo) => (
+                      <label
+                        key={motivo.id}
+                        className={`perfil-motivo ${
+                          motivoId === motivo.id ? 'perfil-motivo-activo' : ''
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="motivoReembolso"
+                          value={motivo.id}
+                          checked={motivoId === motivo.id}
+                          onChange={() => elegirMotivo(motivo)}
+                          disabled={enviandoReembolso}
+                        />
+                        <span>{motivo.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <div className="perfil-campo">
+                  <label htmlFor="reembolso-descripcion">Describe el motivo *</label>
+                  <textarea
+                    id="reembolso-descripcion"
+                    value={motivoTexto}
+                    onChange={(e) => {
+                      setMotivoTexto(e.target.value);
+                      setErrorReembolso('');
+                    }}
+                    placeholder="Explícanos qué ocurrió con tu pedido…"
+                    rows={4}
+                    maxLength={600}
+                    disabled={enviandoReembolso}
+                  />
+                  <span className="perfil-contador">{motivoTexto.length}/600</span>
+                </div>
+
+                <p className="perfil-modal-aviso">
+                  🔎 Al enviar la solicitud, tu pedido pasará a <strong>Reembolso en proceso</strong>{' '}
+                  y el gestor de compras la revisará. El resultado se reflejará en tu historial.
+                </p>
+
+                {errorReembolso && (
+                  <p className="perfil-mensaje perfil-mensaje-error" role="alert">
+                    ⚠️ {errorReembolso}
+                  </p>
+                )}
+
+                <div className="perfil-modal-acciones">
+                  <button
+                    type="button"
+                    className="perfil-boton perfil-boton-cancelar"
+                    onClick={cerrarReembolso}
+                    disabled={enviandoReembolso}
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    className="perfil-boton perfil-boton-guardar"
+                    disabled={enviandoReembolso}
+                  >
+                    {enviandoReembolso ? 'Enviando solicitud…' : 'Enviar solicitud de reembolso'}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 };

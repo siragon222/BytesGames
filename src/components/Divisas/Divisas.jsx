@@ -1,7 +1,6 @@
 import React, { useState, useContext, useEffect, useRef } from 'react';
 import './Divisas.css';
 import { CurrencyContext } from '../../context/CurrencyContext';
-import { TASAS_DOLAR } from '../../config/tasasDolar';
 
 // Inline SVG for flags
 const VenezuelaFlagSVG = (
@@ -50,7 +49,7 @@ const UsaFlagSVG = (
 const Divisas = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768); // Assuming 768px as mobile breakpoint
-  const { selectedCurrency, updateCurrency } = useContext(CurrencyContext);
+  const { selectedCurrency, updateCurrency, tasas } = useContext(CurrencyContext);
   const dropdownRef = useRef(null);
 
   useEffect(() => {
@@ -65,8 +64,8 @@ const Divisas = () => {
   }, []);
 
   const currencyOptions = [
-    { name: 'Venezuela', code: 'BS', flag: VenezuelaFlagSVG, factor: TASAS_DOLAR.BS, symbol: 'Bs' },
-    { name: 'Colombia', code: 'COP', flag: ColombiaFlagSVG, factor: TASAS_DOLAR.COP, symbol: 'COP' },
+    { name: 'Venezuela', code: 'BS', flag: VenezuelaFlagSVG, factor: tasas.BS, symbol: 'Bs' },
+    { name: 'Colombia', code: 'COP', flag: ColombiaFlagSVG, factor: tasas.COP, symbol: 'COP' },
     { name: 'USA', code: 'USD', flag: UsaFlagSVG, factor: 1, symbol: '$' }, // Base currency
   ];
 

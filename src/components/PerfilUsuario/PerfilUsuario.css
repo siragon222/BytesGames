@@ -313,3 +313,549 @@
     align-items: flex-start;
   }
 }
+
+/* ============================================================
+   HISTORIAL DE COMPRAS CON ESTADOS Y REEMBOLSOS
+   ============================================================ */
+.perfil-tarjeta {
+  width: min(860px, 100%);
+}
+
+.perfil-mensaje-exito {
+  color: #8ce99a;
+  margin: 0 0 14px;
+}
+
+.perfil-mensaje-error {
+  color: #ffb3b8;
+  margin: 12px 0 0;
+  line-height: 1.5;
+}
+
+.perfil-historial-resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.perfil-resumen-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #2f2f2f;
+  background: #101010;
+  color: #b5b5b5;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.perfil-resumen-chip strong {
+  color: #ffffff;
+}
+
+.perfil-resumen-chip-proceso {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.08);
+  color: #fcd34d;
+}
+
+.perfil-resumen-chip-exito {
+  border-color: rgba(34, 197, 94, 0.4);
+  background: rgba(34, 197, 94, 0.08);
+  color: #86efac;
+}
+
+.perfil-resumen-chip-reembolso {
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(56, 189, 248, 0.08);
+  color: #7dd3fc;
+}
+
+.perfil-lista-compras {
+  gap: 14px;
+}
+
+.perfil-compra {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  background: #0f0f0f;
+  border: 1px solid #262626;
+  border-left: 4px solid #2f2f2f;
+  border-radius: 12px;
+  padding: 15px 16px;
+  text-align: left;
+}
+
+.perfil-compra-proceso {
+  border-left-color: #f59e0b;
+}
+
+.perfil-compra-exito {
+  border-left-color: #22c55e;
+}
+
+.perfil-compra-reembolso {
+  border-left-color: #38bdf8;
+}
+
+.perfil-compra-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.perfil-compra-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.perfil-compra-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.perfil-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.perfil-estado-proceso {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.42);
+}
+
+.perfil-estado-exito {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.42);
+}
+
+.perfil-estado-reembolso {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+.perfil-estado-rechazo {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.perfil-estado-neutro {
+  color: #a3a3a3;
+  background: rgba(255, 255, 255, 0.05);
+  border-color: #3a3a3a;
+}
+
+.perfil-compra-numero {
+  color: #8f8f8f;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.perfil-compra-titulo {
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.perfil-compra-fecha {
+  color: #7f7f7f;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.perfil-compra-datos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.perfil-compra-monto {
+  color: #ffd75e;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.perfil-compra-ref {
+  color: #8a8a8a;
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+.perfil-reembolso {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid #2a2a2a;
+  background: #141414;
+  font-size: 0.82rem;
+}
+
+.perfil-reembolso-en_proceso {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.06);
+}
+
+.perfil-reembolso-aprobado {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.06);
+}
+
+.perfil-reembolso-rechazado {
+  border-color: rgba(239, 68, 68, 0.3);
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.perfil-reembolso-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.perfil-reembolso-cabecera strong {
+  color: #ffffff;
+  font-size: 0.82rem;
+}
+
+.perfil-reembolso-cabecera span {
+  color: #8a8a8a;
+  font-size: 0.72rem;
+}
+
+.perfil-reembolso-linea,
+.perfil-reembolso-texto,
+.perfil-reembolso-respuesta,
+.perfil-reembolso-nota {
+  margin: 0;
+  color: #c9c9c9;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.perfil-reembolso-linea span,
+.perfil-reembolso-respuesta span {
+  color: #8f8f8f;
+  font-weight: 700;
+}
+
+.perfil-reembolso-texto {
+  font-style: italic;
+  color: #e5e5e5;
+}
+
+.perfil-reembolso-nota {
+  color: #b5b5b5;
+}
+
+.perfil-reembolso-respuesta {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #2c2c2c;
+  color: #f1f1f1;
+}
+
+.perfil-reembolso-fecha {
+  color: #7f7f7f;
+  font-size: 0.72rem;
+}
+
+.perfil-compra-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px dashed #262626;
+}
+
+.perfil-compra-descripcion {
+  margin: 0;
+  flex: 1 1 220px;
+  color: #8f8f8f;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.perfil-boton-reembolso {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  background: transparent;
+  color: #fcd34d;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.perfil-boton-reembolso:hover {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: #fbbf24;
+  color: #ffffff;
+}
+
+/* ---------- Modal de reembolso ---------- */
+.perfil-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+  text-align: left;
+}
+
+.perfil-modal {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  padding: 22px;
+  background: #141414;
+  color: #ffffff;
+  border: 1px solid #303030;
+  border-top: 3px solid #e50914;
+  border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+  animation: perfilModalEntrada 0.2s ease-out;
+}
+
+@keyframes perfilModalEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.perfil-modal-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.perfil-modal-eyebrow {
+  color: #ff7b82;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.perfil-modal-cabecera h2 {
+  margin: 4px 0;
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.perfil-modal-cabecera p {
+  margin: 0;
+  color: #a3a3a3;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.perfil-modal-cabecera p strong {
+  color: #ffd75e;
+}
+
+.perfil-modal-cerrar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #3a3a3a;
+  background: #1f1f1f;
+  color: #cccccc;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.perfil-modal-cerrar:hover:not(:disabled) {
+  background: #2a2a2a;
+  border-color: #e50914;
+  color: #ffffff;
+}
+
+.perfil-motivos {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+
+.perfil-motivos legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: #b5b5b5;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.perfil-motivos-lista {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.perfil-motivo {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 11px;
+  border-radius: 9px;
+  border: 1px solid #303030;
+  background: #0f0f0f;
+  color: #d4d4d4;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.perfil-motivo:hover {
+  border-color: #4a4a4a;
+}
+
+.perfil-motivo input {
+  margin-top: 2px;
+  accent-color: #e50914;
+}
+
+.perfil-motivo-activo {
+  border-color: #e50914;
+  background: rgba(229, 9, 20, 0.12);
+  color: #ffffff;
+}
+
+.perfil-modal-form .perfil-campo {
+  margin-bottom: 22px;
+}
+
+.perfil-modal-aviso {
+  margin: 4px 0 14px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  background: rgba(245, 158, 11, 0.08);
+  color: #fde68a;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.perfil-modal-aviso strong {
+  color: #ffffff;
+}
+
+.perfil-modal-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.perfil-boton-cancelar {
+  background: transparent;
+  border: 1px solid #3a3a3a;
+  color: #cccccc;
+}
+
+.perfil-boton-cancelar:hover:not(:disabled) {
+  border-color: #666666;
+  color: #ffffff;
+}
+
+@media (max-width: 620px) {
+  .perfil-compra {
+    align-items: stretch;
+    padding: 14px;
+  }
+
+  .perfil-compra-datos {
+    align-items: flex-start;
+  }
+
+  .perfil-compra-pie {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .perfil-boton-reembolso {
+    width: 100%;
+    padding: 11px 14px;
+  }
+
+  .perfil-motivos-lista {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-modal {
+    padding: 18px 15px;
+  }
+
+  .perfil-modal-acciones {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .perfil-modal-acciones .perfil-boton {
+    width: 100%;
+  }
+}

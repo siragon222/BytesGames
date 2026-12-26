@@ -1,0 +1,76 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ⚠️ IMPORTANTE:
+    // Reemplaza 'TU_CORREO_ADMIN@gmail.com' por el correo de Google
+    // autorizado (el mismo que pongas en src/config/admin.js) y publica
+    // estas reglas en Firebase Console → Firestore Database → Rules.
+
+    function esAdmin() {
+      return request.auth != null
+        && request.auth.token.email in [
+          'TU_CORREO_ADMIN@gmail.com'
+        ];
+    }
+
+    function esDueno(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // ---------- Perfil y compras antiguas del usuario ----------
+    match /usuarios/{uid} {
+      allow read: if esDueno(uid) || esAdmin();
+      allow create, update: if esDueno(uid) || esAdmin();
+      allow delete: if esAdmin();
+
+      match /compras/{compraId} {
+        allow read: if esDueno(uid) || esAdmin();
+        allow create, update: if esDueno(uid) || esAdmin();
+        allow delete: if esAdmin();
+      }
+    }
+
+    // ---------- Pedidos (fuente principal del panel de gestión) ----------
+    match /pedidos/{pedidoId} {
+      // El admin ve todos los pedidos; cada cliente solo los suyos.
+      allow read: if esAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+
+      // El cliente crea su pedido al finalizar el pago (siempre nace "en_proceso").
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.estado == 'en_proceso'
+        && request.resource.data.reembolso == null;
+
+      // El admin gestiona cualquier pedido. El cliente solo puede solicitar
+      // un reembolso sobre sus propios pedidos y sin tocar otros campos.
+      allow update: if esAdmin() || (
+        request.auth != null
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == resource.data.uid
+        && resource.data.estado in ['en_proceso', 'completado']
+        && request.resource.data.estado == 'reembolso_en_proceso'
+        && request.resource.data.reembolso != null
+        && request.resource.data.reembolso.estado == 'en_proceso'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+          ['estado', 'reembolso', 'fechaActualizacion']
+        )
+      );
+
+      allow delete: if esAdmin();
+    }
+
+    // ---------- Configuración pública de divisas ----------
+    // Cualquier visitante puede leer las tasas; solo el admin las actualiza.
+    match /configuracion/divisas {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+
+    // ---------- Valoraciones de juegos ----------
+    match /valoraciones/{juegoId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}

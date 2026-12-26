@@ -824,6 +824,85 @@
   overflow-wrap: anywhere;
 }
 
+/* ---------- Botón de la pasarela de pago (paso 3) ---------- */
+.checkout-pasarela-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.checkout-boton-pasarela {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 420px;
+  padding: 16px 22px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff1e27 0%, #e50914 45%, #a8060e 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.05em;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(229, 9, 20, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.checkout-boton-pasarela:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(229, 9, 20, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.checkout-boton-pasarela:active {
+  transform: scale(0.98);
+}
+
+.checkout-pasarela-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.checkout-pasarela-sello {
+  color: #9a9a9a;
+  font-size: 0.76em;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.checkout-separador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 420px;
+  margin: 0 auto 16px;
+  color: #7d7d7d;
+  font-size: 0.78em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.checkout-separador::before,
+.checkout-separador::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #2c2c2c;
+}
+
 .checkout-boton-whatsapp {
   width: 100%;
   max-width: 420px;
@@ -988,4 +1067,33 @@
 
 .checkout-bloqueo-cancelar:hover {
   color: #fff;
+}
+
+/* ---------- Aviso de factura enviada / pedido guardado ---------- */
+.checkout-boton-whatsapp:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+.checkout-aviso-factura {
+  margin: 12px 0 0;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.checkout-aviso-factura-ok {
+  border-color: rgba(34, 197, 94, 0.4);
+  background: rgba(34, 197, 94, 0.09);
+  color: #bbf7d0;
+}
+
+.checkout-aviso-factura-error {
+  border-color: rgba(239, 68, 68, 0.42);
+  background: rgba(239, 68, 68, 0.1);
+  color: #fecaca;
 }

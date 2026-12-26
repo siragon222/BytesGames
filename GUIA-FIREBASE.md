@@ -68,19 +68,65 @@ const firebaseConfig = {
 
 ### Reglas de seguridad (copiar y pegar)
 
-En **Firestore → Rules**, reemplaza todo por esto y pulsa **Publish**:
+El archivo **`firestore.rules`** de la raíz del proyecto ya contiene las reglas actualizadas. Cópialo tal cual en **Firestore → Rules** y pulsa **Publish**, cambiando antes `TU_CORREO_ADMIN@gmail.com` por el correo de Google del administrador (el mismo que pongas en `src/config/admin.js`):
 
 ```
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function esAdmin() {
+      return request.auth != null
+        && request.auth.token.email in [
+          'TU_CORREO_ADMIN@gmail.com'
+        ];
+    }
+
+    function esDueno(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
     match /usuarios/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read: if esDueno(uid) || esAdmin();
+      allow create, update: if esDueno(uid) || esAdmin();
+      allow delete: if esAdmin();
 
       match /compras/{compraId} {
-        allow read, write: if request.auth != null && request.auth.uid == uid;
+        allow read: if esDueno(uid) || esAdmin();
+        allow create, update: if esDueno(uid) || esAdmin();
+        allow delete: if esAdmin();
       }
     }
+
+    match /pedidos/{pedidoId} {
+      allow read: if esAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.estado == 'en_proceso'
+        && request.resource.data.reembolso == null;
+
+      allow update: if esAdmin() || (
+        request.auth != null
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == resource.data.uid
+        && resource.data.estado in ['en_proceso', 'completado']
+        && request.resource.data.estado == 'reembolso_en_proceso'
+        && request.resource.data.reembolso != null
+        && request.resource.data.reembolso.estado == 'en_proceso'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+          ['estado', 'reembolso', 'fechaActualizacion']
+        )
+      );
+
+      allow delete: if esAdmin();
+    }
+
+    match /configuracion/divisas {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+
     match /valoraciones/{juegoId} {
       allow read: if true;
       allow write: if request.auth != null;
@@ -91,9 +137,11 @@ service cloud.firestore {
 
 Esto significa:
 
-- Cada usuario solo ve **su perfil y sus compras**.
+- Cada usuario solo ve **su perfil, sus compras y sus pedidos**.
 - Cualquier usuario **logueado** puede valorar con estrellas.
-- Nadie puede leer los datos de otros usuarios.
+- Solo el **administrador autorizado** puede leer todos los pedidos y clientes, y cambiar estados o resolver reembolsos.
+- Un cliente solo puede **crear su propio pedido** (siempre nace `en_proceso`) y **solicitar un reembolso** sobre sus propios pedidos.
+- Cualquier visitante puede **leer las tasas de cambio** (`configuracion/divisas`), pero solo el administrador puede modificarlas.
 
 ---
 
@@ -148,14 +196,60 @@ Firebase bloquea el login en dominios no autorizados.
 
 ---
 
-## 📦 Cómo ver los datos (usuarios, compras, valoraciones)
+## 🛠️ Panel de gestión interno (pedidos, clientes, caja y reembolsos)
 
-En la consola de Firebase:
+El panel está en una URL interna no enlazada en la tienda:
 
-- **Firestore Database → Collections**
-  - `usuarios` → lista de usuarios registrados (nombre, email, país, teléfono, bio, nº de compras)
-  - `usuarios/{uid}/compras` → historial de compras de cada usuario
-  - `valoraciones/{juegoId}` → `suma`, `total` y `votos` de cada juego
+`https://tudominio/#/gestion-interna-b8f3c1e7`
+
+La ruta exacta se define en **`src/config/admin.js`** (`ADMIN_RUTA`). Para habilitar a un administrador:
+
+1. Abre **`src/config/admin.js`** y agrega el correo de Google autorizado en `ADMIN_EMAILS`, por ejemplo:
+   ```js
+   export const ADMIN_EMAILS = ['tucorreo@gmail.com'];
+   ```
+2. Abre **`firestore.rules`** y pon el **mismo correo** dentro de la función `esAdmin()`.
+3. Publica las reglas en **Firebase Console → Firestore Database → Rules → Publish**.
+4. Entra a la URL del panel e inicia sesión con esa cuenta de Google.
+
+> 🔒 La ruta oculta no es la seguridad: el acceso real lo controlan las reglas de Firestore y la verificación de la sesión de Firebase Auth. Si cambias el correo en un sitio y no en el otro, el panel mostrará error de permisos.
+
+### Qué incluye el panel
+
+- **Pedidos y facturas:** todos los pedidos en tiempo real (de la pasarela demo y de las facturas enviadas por WhatsApp). Cada uno abre su factura completa y permite:
+  - **Finalizar compra con éxito** (`en_proceso` → `completado`).
+  - Aprobar o rechazar una **solicitud de reembolso** (`reembolso_en_proceso` → `reembolsado` o vuelve a `completado`).
+  - **Reembolsar directamente** un pedido completado.
+  - Escribir una respuesta al cliente (con respuestas rápidas predeterminadas) y abrir WhatsApp con el cliente.
+- **Clientes:** usuarios registrados con sus datos, número de pedidos, pedidos en proceso, compras exitosas, total neto y acceso directo a sus pedidos.
+- **Caja:** ventas cobradas, reembolsos pagados, neto en caja y ticket promedio, filtrables por **mes** y por **día**. Los pedidos en proceso se muestran aparte y no suman a caja hasta finalizarse.
+- **Divisas:** actualiza cuántos **bolívares (BS)** y **pesos colombianos (COP)** equivalen a 1 dólar (USD, moneda base). Las tasas se guardan en Firebase (`configuracion/divisas`) y toda la tienda las aplica en tiempo real.
+
+### Elegir la divisa desde la URL
+
+La tienda también acepta la divisa en la URL:
+
+- `https://bytesgames.co/?divisa=USD` → dólares
+- `https://bytesgames.co/?divisa=BS` → bolívares
+- `https://bytesgames.co/?divisa=COP` → pesos colombianos
+
+También funciona con rutas del hash: `/#/carrito?divisa=COP`. Al cambiar la divisa desde el selector del header, la URL se actualiza automáticamente con `?divisa=...`.
+
+### Colecciones de Firestore
+
+- `usuarios` → lista de usuarios registrados (nombre, email, país, teléfono, bio, nº de compras)
+- `usuarios/{uid}/compras` → compras antiguas (se siguen mostrando como respaldo en el perfil)
+- `pedidos/{pedidoId}` → pedidos nuevos con factura completa, estado (`en_proceso`, `completado`, `reembolso_en_proceso`, `reembolsado`), datos del pago y objeto `reembolso`
+- `configuracion/divisas` → tasas vigentes `{ USD: 1, COP, BS, actualizadoPor, fechaActualizacion... }`
+- `valoraciones/{juegoId}` → `suma`, `total` y `votos` de cada juego
+
+### Estados que ve el cliente en su perfil
+
+- **En proceso** → el gestor aún no finaliza el pedido.
+- **Compra exitosa** → el gestor lo finalizó con éxito.
+- **Reembolso en proceso** → el cliente envió la solicitud desde su historial.
+- **Reembolso exitoso** → el gestor aprobó el reembolso.
+- Si el gestor rechaza la solicitud, el pedido vuelve a su estado anterior y el cliente ve la respuesta en su historial.
 
 ---
 

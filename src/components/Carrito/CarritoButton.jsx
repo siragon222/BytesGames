@@ -21,8 +21,9 @@ const CarritoButton = () => {
   const { pathname } = useLocation();
   const [abierto, setAbierto] = useState(false);
 
-  // No se muestra en la pantalla de acceso ni dentro del checkout
-  if (!usuario || pathname === '/carrito') return null;
+  // No se muestra en la pantalla de acceso, en el checkout ni en la pasarela/factura
+  const rutasOcultas = ['/carrito', '/pasarela-pago', '/pago-exitoso', '/pago-resultado'];
+  if (!usuario || rutasOcultas.includes(pathname)) return null;
 
   return createPortal(
     <>
