@@ -824,83 +824,91 @@
   overflow-wrap: anywhere;
 }
 
-/* ---------- Botón de la pasarela de pago (paso 3) ---------- */
-.checkout-pasarela-cta {
+/* ---------- Confirmación del pedido (paso 3) ---------- */
+.checkout-confirmar-cta {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 18px;
+  gap: 12px;
 }
 
-.checkout-boton-pasarela {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+.checkout-boton-confirmar {
   width: 100%;
   max-width: 420px;
-  padding: 16px 22px;
-  border: none;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #ff1e27 0%, #e50914 45%, #a8060e 100%);
-  color: #ffffff;
-  font-family: inherit;
+  padding: 15px;
   font-size: 1.05em;
-  font-weight: 800;
-  letter-spacing: 0.2px;
-  cursor: pointer;
-  box-shadow: 0 12px 26px rgba(229, 9, 20, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
 }
 
-.checkout-boton-pasarela:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 32px rgba(229, 9, 20, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+.checkout-boton-confirmar:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
 }
 
-.checkout-boton-pasarela:active {
-  transform: scale(0.98);
-}
-
-.checkout-pasarela-icono {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  flex-shrink: 0;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-}
-
-.checkout-pasarela-sello {
-  color: #9a9a9a;
-  font-size: 0.76em;
-  font-weight: 600;
-  letter-spacing: 0.2px;
-}
-
-.checkout-separador {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.checkout-confirmar-nota {
   max-width: 420px;
-  margin: 0 auto 16px;
-  color: #7d7d7d;
+  margin: 0;
+  color: #9a9a9a;
   font-size: 0.78em;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
+  line-height: 1.5;
 }
 
-.checkout-separador::before,
-.checkout-separador::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: #2c2c2c;
+.checkout-confirmado {
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  border-radius: 12px;
+  padding: 18px;
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+.checkout-confirmado-cabecera {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.checkout-confirmado-icono {
+  font-size: 1.4em;
+  line-height: 1;
+}
+
+.checkout-confirmado-cabecera h3 {
+  margin: 0 0 4px;
+  color: #fff;
+  font-size: 1.05em;
+}
+
+.checkout-confirmado-cabecera p {
+  margin: 0;
+  color: #ccc;
+  font-size: 0.88em;
+  line-height: 1.45;
+}
+
+.checkout-confirmado-texto {
+  margin: 0 0 14px;
+  color: #aaa;
+  font-size: 0.84em;
+  line-height: 1.5;
+}
+
+.checkout-confirmado-acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkout-confirmado-acciones .checkout-boton-whatsapp {
+  margin-bottom: 0;
+}
+
+.checkout-confirmado-acciones .checkout-boton-secundario {
+  width: 100%;
+  max-width: 420px;
 }
 
 .checkout-boton-whatsapp {
@@ -921,11 +929,6 @@
 .checkout-boton-whatsapp:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
-}
-
-.checkout-finalizar {
-  max-width: 420px;
-  width: 100%;
 }
 
 /* ---------- Responsive ---------- */

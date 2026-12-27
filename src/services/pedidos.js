@@ -21,13 +21,21 @@ import {
 } from 'firebase/firestore';
 import { db } from '../config/firebase';
 import { normalizarEstado, obtenerInfoEstado } from '../config/pedidos';
-import { generarIdOrden } from './pasarelaPago';
 import { TASAS_DOLAR } from '../config/tasasDolar';
 
 const requerirDb = () => {
   if (!db) throw new Error('Firebase no está configurado. Revisa GUIA-FIREBASE.md');
   return db;
 };
+
+export function generarIdOrden() {
+  const ahora = new Date();
+  const y = ahora.getFullYear();
+  const m = String(ahora.getMonth() + 1).padStart(2, '0');
+  const d = String(ahora.getDate()).padStart(2, '0');
+  const aleatorio = Math.random().toString(36).slice(2, 6).toUpperCase();
+  return `BG-${y}${m}${d}-${aleatorio}`;
+}
 
 export const mensajeErrorFirestore = (error, contexto = 'operación') => {
   const code = error?.code || '';
@@ -185,7 +193,7 @@ export async function crearPedido(uid, datos = {}) {
       concepto: String(pagoDatos.concepto || datos.concepto || ''),
       fecha: String(pagoDatos.fecha || fechaPagoISO),
     },
-    origen: String(datos.origen || 'pasarela_demo'),
+    origen: String(datos.origen || 'web'),
     estado: 'en_proceso',
     reembolso: null,
     fechaPagoISO,

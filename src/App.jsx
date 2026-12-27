@@ -18,8 +18,6 @@ import VentanaMantenimiento from './components/VentanaMantenimiento/VentanaMante
 import EfectosTemporada from './efectos de temporada/EfectosTemporada';
 import { CartProvider } from './context/CartContext';
 import CarritoCheckout from './components/Carrito/CarritoCheckout';
-import PasarelaPago from './components/Pasarela/PasarelaPago';
-import ResultadoPago from './components/Pasarela/ResultadoPago';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import PantallaInicio from './components/PantallaInicio/PantallaInicio';
 import PerfilUsuario from './components/PerfilUsuario/PerfilUsuario';
@@ -90,10 +88,6 @@ function ContenidoApp() {
             <Route path="/playstation-plus" element={<MembresiasPlaystationPlus />} /> 
             <Route path="/mantenimiento" element={<VentanaMantenimiento />} />
             <Route path="/carrito" element={<CarritoCheckout />} />
-            {/* Pasarela de pago demo (prueba local, sin pago real) */}
-            <Route path="/pasarela-pago" element={<PasarelaPago />} />
-            <Route path="/pago-exitoso" element={<ResultadoPago />} />
-            <Route path="/pago-resultado" element={<ResultadoPago />} />
             <Route path="/perfil" element={<PerfilUsuario />} />
           </Routes>
           <Footer />

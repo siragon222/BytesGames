@@ -41,6 +41,14 @@ const FILTROS_ESTADO = [
   { id: 'reembolsado', label: 'Reembolso exitoso' },
 ];
 
+const etiquetaOrigenPedido = (origen) => {
+  if (origen === 'web') return 'Pedido desde la web';
+  if (origen === 'whatsapp') return 'Factura por WhatsApp';
+  if (origen === 'pasarela_demo') return 'Registro anterior';
+  if (origen === 'legacy') return 'Compra anterior';
+  return 'Pedido desde la web';
+};
+
 const GestionPedidos = ({
   pedidos,
   adminEmail,
@@ -182,7 +190,7 @@ const GestionPedidos = ({
           <h3>{pedidos.length === 0 ? 'Aún no hay pedidos registrados' : 'Sin resultados'}</h3>
           <p>
             {pedidos.length === 0
-              ? 'Cuando un cliente pague en la pasarela o envíe su factura por WhatsApp, el pedido aparecerá aquí automáticamente.'
+              ? 'Cuando un cliente confirme su pedido desde la tienda, aparecerá aquí automáticamente para gestionarlo.'
               : 'Prueba con otro texto de búsqueda o cambia el filtro de estado.'}
           </p>
         </div>
@@ -207,6 +215,9 @@ const GestionPedidos = ({
                   <div className="pg-badges">
                     <span className={`pg-badge pg-badge-${info.tono}`}>{info.etiqueta}</span>
                     {rechazado && <span className="pg-badge pg-badge-rechazo">Reembolso rechazado</span>}
+                    {pedido.origen === 'web' && (
+                      <span className="pg-badge pg-badge-neutro">Pedido web</span>
+                    )}
                     {pedido.origen === 'whatsapp' && (
                       <span className="pg-badge pg-badge-neutro">WhatsApp</span>
                     )}
@@ -447,7 +458,7 @@ const DetallePedido = ({ pedido, adminEmail, onCerrar }) => {
             )}
             {pedido.concepto && <p>Concepto: {pedido.concepto}</p>}
             <p className="pg-modal-tenue">
-              Origen: {pedido.origen === 'whatsapp' ? 'Factura por WhatsApp' : 'Pasarela de pago'}
+              Origen: {etiquetaOrigenPedido(pedido.origen)}
             </p>
           </section>
         </div>

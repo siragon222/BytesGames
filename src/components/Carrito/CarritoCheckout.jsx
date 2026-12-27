@@ -3,7 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { CartContext } from '../../context/CartContext';
 import { CurrencyContext } from '../../context/CurrencyContext';
 import { useAuth } from '../../context/AuthContext';
-import { crearPedido, mensajeErrorFirestore } from '../../services/pedidos';
+import {
+  crearPedido,
+  generarIdOrden,
+  mensajeErrorFirestore,
+} from '../../services/pedidos';
 import { obtenerPortadaRegalo } from '../../utils/regalos';
 import {
   formatearGB,
@@ -13,13 +17,7 @@ import {
   pesoTotalItem,
 } from '../../utils/peso';
 import { PAISES } from '../../data/paises';
-import {
-  WHATSAPP_EMPRESA,
-  METODOS_PAGO,
-  CUENTAS_PAGO,
-  obtenerBancoPasarela,
-} from '../../config/pagos';
-import { guardarOrdenPendiente, generarIdOrden } from '../../services/pasarelaPago';
+import { WHATSAPP_EMPRESA, METODOS_PAGO, CUENTAS_PAGO } from '../../config/pagos';
 import './Carrito.css';
 
 // ============================================================
@@ -27,7 +25,8 @@ import './Carrito.css';
 //    1. Carrito    → revisa y modifica el pedido
 //    2. Tus datos  → nombre, apellido, correo, telefono,
 //                    pais y metodo de pago
-//    3. Listo      → boton "Enviar factura al WhatsApp"
+//    3. Listo      → resumen, datos de pago y confirmacion
+//                    del pedido (panel interno + WhatsApp)
 //  Un INVITADO no puede pasar del paso 1 al 2: se le pide
 //  iniciar sesión con Google para finalizar la compra.
 // ============================================================
@@ -46,8 +45,9 @@ const CarritoCheckout = () => {
   const [errorLogin, setErrorLogin] = useState('');
   const [entrando, setEntrando] = useState(false);
   const [guardandoCompra, setGuardandoCompra] = useState(false);
+  const [pedidoConfirmado, setPedidoConfirmado] = useState(null); // { id, numero, whatsappUrl }
   const [avisoFactura, setAvisoFactura] = useState(null); // { tipo: 'ok' | 'error', texto }
-  const enviandoFacturaRef = useRef(false);
+  const confirmandoRef = useRef(false);
   const [datos, setDatos] = useState({
     nombre: '',
     apellido: '',
@@ -134,25 +134,35 @@ const CarritoCheckout = () => {
     }
   };
 
-  // ---------- Mensaje de factura para WhatsApp ----------
-  const enviarFactura = async () => {
-    // Un invitado jamás llega aquí (bloqueo en el paso 1), por seguridad
-    if (esInvitado) {
-      setBloqueoInvitado(true);
-      return;
+  // ---------- Datos de la cuenta elegida para guardarlos en el pedido ----------
+  const obtenerDatosPago = () => {
+    if (!cuentaPagoSeleccionada) {
+      return { concepto: `Pago con ${metodoPagoSeleccionado}` };
     }
-    // Evita crear pedidos duplicados si se pulsa varias veces seguidas
-    if (enviandoFacturaRef.current) return;
-    enviandoFacturaRef.current = true;
-    setAvisoFactura(null);
+    const primerBloque = (cuentaPagoSeleccionada.bloques || [
+      { campos: cuentaPagoSeleccionada.campos || [] },
+    ])[0];
+    const campos = primerBloque?.campos || [];
+    const buscar = (...etiquetas) =>
+      campos.find((campo) =>
+        etiquetas.includes(String(campo.etiqueta || '').trim().toLowerCase())
+      )?.valor || '';
+    return {
+      entidad: cuentaPagoSeleccionada.titulo || '',
+      titular: buscar('a nombre de', 'titular'),
+      cuenta: buscar('cuenta de ahorro', 'cuenta', 'correo', 'email', 'pay id', 'número'),
+      tipoCuenta: primerBloque?.subtitulo || '',
+      concepto: `Pago con ${metodoPagoSeleccionado}`,
+    };
+  };
 
+  // ---------- Mensaje de factura para WhatsApp ----------
+  const construirMensajeFactura = (numeroPedido) => {
     const metodo = METODOS_PAGO.find((m) => m.id === datos.metodoPago)?.label || datos.metodoPago;
-    const numeroPedido = generarIdOrden();
-
     let msg = '🧾 *FACTURA / PEDIDO - BytesGames*\n';
     msg += '━━━━━━━━━━━━━━━━━\n\n';
     msg += `Factura N.º: ${numeroPedido}\n`;
-    msg += `Estado: Pago en verificación (en proceso)\n\n`;
+    msg += 'Estado: En proceso (pendiente de verificación)\n\n';
     msg += '👤 *DATOS DEL CLIENTE*\n';
     msg += `Nombre: ${datos.nombre} ${datos.apellido}\n`;
     msg += `Correo: ${datos.correo}\n`;
@@ -194,106 +204,87 @@ const CarritoCheckout = () => {
     if (totalGB > 0) msg += `💾 *PESO TOTAL EN DISCO: ${formatearGB(totalGB)}*\n`;
     msg += `Moneda: ${selectedCurrency.code}\n\n`;
     msg += '¡Gracias por tu compra!';
-
-    const url = `https://wa.me/${WHATSAPP_EMPRESA.replace(/\D/g, '')}?text=${encodeURIComponent(
-      msg
-    )}`;
-    window.open(url, '_blank');
-
-    // Registra el pedido en Firestore para que llegue al panel de gestión
-    // y aparezca en el perfil del cliente como "En proceso".
-    if (esGoogle && configurado && usuario?.uid) {
-      setGuardandoCompra(true);
-      try {
-        await crearPedido(usuario.uid, {
-          numero: numeroPedido,
-          cliente: {
-            nombre: datos.nombre.trim(),
-            apellido: datos.apellido.trim(),
-            correo: datos.correo.trim(),
-            telefono: datos.telefono.trim(),
-            pais: datos.pais,
-          },
-          items,
-          totalUSD,
-          totalTexto: formatear(totalUSD),
-          moneda: selectedCurrency,
-          unidades: totalUnidades,
-          totalGB,
-          metodo,
-          metodoId: datos.metodoPago,
-          referencia: '',
-          concepto: 'Pedido enviado por WhatsApp',
-          pago: { fecha: new Date().toISOString() },
-          fechaPagoISO: new Date().toISOString(),
-          origen: 'whatsapp',
-        });
-        setAvisoFactura({
-          tipo: 'ok',
-          texto: `Pedido ${numeroPedido} guardado en tu historial y enviado al gestor. Aparecerá como “En proceso”.`,
-        });
-      } catch (e) {
-        setAvisoFactura({
-          tipo: 'error',
-          texto: `La factura se abrió en WhatsApp, pero no se pudo guardar el pedido: ${mensajeErrorFirestore(
-            e,
-            'registro del pedido'
-          )}`,
-        });
-      } finally {
-        setGuardandoCompra(false);
-      }
-    }
-
-    enviandoFacturaRef.current = false;
+    return msg;
   };
 
-  // ---------- Ir a la pasarela de pago (DEMO LOCAL) ----------
-  // Guarda un snapshot completo del pedido para que la pasarela
-  // externa pueda mostrar los datos, el monto y los juegos, y luego
-  // BytesGames detecte si la transferencia fue exitosa.
-  const irAPasarela = () => {
+  const urlWhatsApp = (mensaje) =>
+    `https://wa.me/${WHATSAPP_EMPRESA.replace(/\D/g, '')}?text=${encodeURIComponent(mensaje)}`;
+
+  // ---------- Confirmar pedido y registrarlo en la gestión interna ----------
+  const confirmarPedido = async () => {
+    // Un invitado jamás llega aquí (bloqueo en el paso 1), por seguridad
     if (esInvitado) {
       setBloqueoInvitado(true);
       return;
     }
+    // Evita crear pedidos duplicados si se pulsa varias veces seguidas
+    if (confirmandoRef.current || pedidoConfirmado) return;
     if (!items.length) return;
+    if (!esGoogle || !configurado || !usuario?.uid) {
+      setAvisoFactura({
+        tipo: 'error',
+        texto: 'Inicia sesión con Google para registrar tu pedido.',
+      });
+      return;
+    }
 
-    const bancoPasarela = obtenerBancoPasarela(datos.metodoPago);
-    const orden = {
-      id: generarIdOrden(),
-      creadaEn: new Date().toISOString(),
-      estado: 'pendiente',
-      cliente: {
-        nombre: datos.nombre.trim(),
-        apellido: datos.apellido.trim(),
-        correo: datos.correo.trim(),
-        telefono: datos.telefono.trim(),
-        pais: datos.pais,
-      },
-      metodoPago: datos.metodoPago,
-      metodoLabel: metodoPagoSeleccionado,
-      bancoPasarela: {
-        nombre: bancoPasarela.nombre,
-        entidad: bancoPasarela.entidad,
-        titular: bancoPasarela.titular,
-        cuenta: bancoPasarela.cuenta,
-        tipoCuenta: bancoPasarela.tipoCuenta,
-      },
-      cuenta: cuentaPagoSeleccionada || null,
-      moneda: {
-        code: selectedCurrency.code,
-        symbol: selectedCurrency.symbol,
-        factor: selectedCurrency.factor,
-      },
-      totalUSD,
-      totalUnidades,
-      totalGB,
-      items: items.map((item) => ({ ...item })),
-    };
+    confirmandoRef.current = true;
+    setGuardandoCompra(true);
+    setAvisoFactura(null);
 
-    guardarOrdenPendiente(orden);
-    navigate('/pasarela-pago');
+    const numeroPedido = generarIdOrden();
+    const metodo = METODOS_PAGO.find((m) => m.id === datos.metodoPago)?.label || datos.metodoPago;
+    const ahoraISO = new Date().toISOString();
+
+    try {
+      const resultado = await crearPedido(usuario.uid, {
+        numero: numeroPedido,
+        cliente: {
+          nombre: datos.nombre.trim(),
+          apellido: datos.apellido.trim(),
+          correo: datos.correo.trim(),
+          telefono: datos.telefono.trim(),
+          pais: datos.pais,
+        },
+        items,
+        totalUSD,
+        totalTexto: formatear(totalUSD),
+        moneda: selectedCurrency,
+        unidades: totalUnidades,
+        totalGB,
+        metodo,
+        metodoId: datos.metodoPago,
+        referencia: '',
+        concepto: 'Pedido confirmado en la tienda',
+        pago: {
+          ...obtenerDatosPago(),
+          fecha: ahoraISO,
+        },
+        fechaPagoISO: ahoraISO,
+        origen: 'web',
+      });
+      const numeroFinal = resultado.numero || numeroPedido;
+      const mensaje = construirMensajeFactura(numeroFinal);
+      setPedidoConfirmado({
+        id: resultado.id,
+        numero: numeroFinal,
+        whatsappUrl: urlWhatsApp(mensaje),
+      });
+    } catch (e) {
+      setAvisoFactura({
+        tipo: 'error',
+        texto: mensajeErrorFirestore(e, 'registro del pedido'),
+      });
+    } finally {
+      setGuardandoCompra(false);
+      confirmandoRef.current = false;
+    }
+  };
+
+  // ---------- Enviar la factura del pedido ya registrado por WhatsApp ----------
+  const enviarFacturaWhatsApp = () => {
+    if (!pedidoConfirmado?.whatsappUrl) return;
+    window.open(pedidoConfirmado.whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
   const vaciarYSalir = () => {
@@ -549,9 +540,9 @@ const CarritoCheckout = () => {
             <div className="checkout-check">✓</div>
             <h2>¡Todo listo, {datos.nombre}!</h2>
             <p className="checkout-listo-texto">
-              Revisa tu pedido y paga ahora en la pasarela segura: tus datos y el monto se
-              completan automáticamente. Al finalizar la transferencia volverás aquí para ver tu
-              factura y enviarla por WhatsApp.
+              Revisa tu pedido, realiza el pago con el método que elegiste y confirma para
+              registrarlo. Nuestro equipo verificará el pago desde la gestión interna de BytesGames
+              y podrás seguir el estado en tu perfil.
             </p>
 
             <div className="checkout-resumen-final">
@@ -599,8 +590,9 @@ const CarritoCheckout = () => {
               {cuentaPagoSeleccionada ? (
                 <>
                   <p className="checkout-pago-intro">
-                    Paga con el método que seleccionaste usando los siguientes datos y envía tu
-                    comprobante junto con la factura.
+                    Realiza el pago con el método que seleccionaste usando los siguientes datos.
+                    Después confirma tu pedido y, si lo deseas, envía la factura y tu comprobante
+                    por WhatsApp.
                   </p>
                   <div className="checkout-pago-grid unico">
                     <div className="checkout-pago-card seleccionado">
@@ -630,36 +622,77 @@ const CarritoCheckout = () => {
               ) : (
                 <p className="checkout-pago-intro">
                   Solicita los datos de pago de <strong>{metodoPagoSeleccionado}</strong> por
-                  WhatsApp al enviar tu factura.
+                  WhatsApp al confirmar tu pedido.
                 </p>
               )}
             </div>
 
-            <div className="checkout-pasarela-cta">
-              <button className="checkout-boton-pasarela" onClick={irAPasarela}>
-                <span className="checkout-pasarela-icono" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="4" y="10" width="16" height="11" rx="2.5" />
-                    <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-                    <circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none" />
-                  </svg>
-                </span>
-                Pagar ahora en la pasarela segura →
-              </button>
-              <span className="checkout-pasarela-sello">🔒 Simulación de pago · Prueba local</span>
-            </div>
-
-            <div className="checkout-separador">
-              <span>o también</span>
-            </div>
-
-            <button
-              className="checkout-boton-whatsapp"
-              onClick={enviarFactura}
-              disabled={guardandoCompra}
-            >
-              {guardandoCompra ? 'Guardando pedido…' : '📲 Enviar factura al WhatsApp'}
-            </button>
+            {pedidoConfirmado ? (
+              <div className="checkout-confirmado" role="status">
+                <div className="checkout-confirmado-cabecera">
+                  <span className="checkout-confirmado-icono" aria-hidden="true">
+                    ✅
+                  </span>
+                  <div>
+                    <h3>Pedido {pedidoConfirmado.numero} registrado</h3>
+                    <p>
+                      Estado: <strong>En proceso</strong>. El gestor ya recibió tu pedido en el
+                      panel interno.
+                    </p>
+                  </div>
+                </div>
+                <p className="checkout-confirmado-texto">
+                  Envía la factura por WhatsApp para agilizar la verificación de tu pago. También
+                  puedes consultar el estado en tu perfil.
+                </p>
+                <div className="checkout-confirmado-acciones">
+                  <button
+                    type="button"
+                    className="checkout-boton-whatsapp"
+                    onClick={enviarFacturaWhatsApp}
+                  >
+                    📲 Enviar factura al WhatsApp
+                  </button>
+                  <button
+                    type="button"
+                    className="checkout-boton-secundario"
+                    onClick={() => navigate('/perfil')}
+                  >
+                    Ver mi pedido en el perfil
+                  </button>
+                  <button
+                    type="button"
+                    className="checkout-boton-secundario"
+                    onClick={vaciarYSalir}
+                  >
+                    Finalizar y vaciar carrito
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="checkout-confirmar-cta">
+                <button
+                  type="button"
+                  className="checkout-boton-principal checkout-boton-confirmar"
+                  onClick={confirmarPedido}
+                  disabled={guardandoCompra}
+                >
+                  {guardandoCompra ? 'Registrando pedido…' : 'Confirmar pedido'}
+                </button>
+                <p className="checkout-confirmar-nota">
+                  Al confirmar, tu pedido queda registrado como “En proceso” y aparece en el panel
+                  interno del gestor. No se realiza ningún cobro automático.
+                </p>
+                <button
+                  type="button"
+                  className="checkout-boton-secundario"
+                  onClick={anterior}
+                  disabled={guardandoCompra}
+                >
+                  ← Volver a mis datos
+                </button>
+              </div>
+            )}
 
             {avisoFactura && (
               <p
@@ -670,10 +703,6 @@ const CarritoCheckout = () => {
                 {avisoFactura.texto}
               </p>
             )}
-
-            <button className="checkout-boton-secundario checkout-finalizar" onClick={vaciarYSalir}>
-              Finalizar y vaciar carrito
-            </button>
           </div>
         )}
 

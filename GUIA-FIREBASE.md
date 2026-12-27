@@ -220,7 +220,7 @@ La ruta exacta se define en **`src/config/admin.js`** (`ADMIN_RUTA`). Para habil
 
 ### Qué incluye el panel
 
-- **Pedidos y facturas:** todos los pedidos en tiempo real (de la pasarela demo y de las facturas enviadas por WhatsApp). Cada uno abre su factura completa y permite:
+- **Pedidos y facturas:** todos los pedidos en tiempo real (confirmados desde la tienda y enviados al panel interno, además de las facturas históricas de WhatsApp). Cada uno abre su factura completa y permite:
   - **Finalizar compra con éxito** (`en_proceso` → `completado`).
   - Aprobar o rechazar una **solicitud de reembolso** (`reembolso_en_proceso` → `reembolsado` o vuelve a `completado`).
   - **Reembolsar directamente** un pedido completado.
