@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { firebaseConfigListo } from '../../config/firebase';
 import { useAuth } from '../../context/AuthContext';
 import { useFirebaseAuthUsuario } from '../../hooks/useFirebaseAuth';
@@ -7,15 +7,25 @@ import {
   hayAdminConfigurado,
   normalizarEmail,
 } from '../../config/admin';
-import { normalizarEstado } from '../../config/pedidos';
+import { ESTADOS_PENDIENTES, normalizarEstado } from '../../config/pedidos';
 import {
   mensajeErrorFirestore,
   suscribirClientes,
   suscribirTodosPedidos,
 } from '../../services/pedidos';
+import { suscribirBitacora } from '../../services/bitacora';
+import { suscribirAnalitica } from '../../services/analitica';
+import { normalizarPlantillas, suscribirPlantillas } from '../../services/plantillas';
+import { suscribirCupones } from '../../services/cupones';
+import { formatearUSD, nombreClientePedido } from '../../utils/pedidos';
+import GestionDashboard from './GestionDashboard';
 import GestionPedidos from './GestionPedidos';
 import GestionClientes from './GestionClientes';
+import GestionCatalogo from './GestionCatalogo';
+import GestionCupones from './GestionCupones';
 import GestionCaja from './GestionCaja';
+import GestionPlantillas from './GestionPlantillas';
+import GestionBitacora from './GestionBitacora';
 import GestionDivisas from './GestionDivisas';
 import './PanelGestion.css';
 
@@ -25,6 +35,15 @@ import './PanelGestion.css';
 //  Solo entran las cuentas autorizadas en ADMIN_EMAILS/ADMIN_UIDS
 //  y, de forma definitiva, las reglas de Firestore (firestore.rules).
 // ============================================================
+
+const ESTADOS_PENDIENTES_SET = new Set(ESTADOS_PENDIENTES);
+const TABS_CON_CARGA = ['dashboard', 'pedidos', 'clientes', 'caja'];
+
+const memoriaNotificacionesVacia = () => ({
+  iniciado: false,
+  pedidos: new Set(),
+  reembolsos: new Set(),
+});
 
 const IconoGoogle = () => (
   <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true">
@@ -47,6 +66,18 @@ const IconoGoogle = () => (
   </svg>
 );
 
+const horaCorta = (ms) => {
+  if (!ms) return '';
+  try {
+    return new Date(ms).toLocaleTimeString('es-VE', {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  } catch {
+    return '';
+  }
+};
+
 const PanelGestion = () => {
   const {
     usuario,
@@ -58,9 +89,13 @@ const PanelGestion = () => {
     cerrarSesion,
   } = useAuth();
 
-  const [tab, setTab] = useState('pedidos');
+  const [tab, setTab] = useState('dashboard');
   const [pedidos, setPedidos] = useState([]);
   const [clientes, setClientes] = useState([]);
+  const [bitacora, setBitacora] = useState([]);
+  const [analitica, setAnalitica] = useState([]);
+  const [cupones, setCupones] = useState([]);
+  const [plantillasDatos, setPlantillasDatos] = useState(() => normalizarPlantillas({}));
   const [cargandoDatos, setCargandoDatos] = useState(false);
   const [errorDatos, setErrorDatos] = useState('');
   const { listo: fbListo, usuario: fbUsuario } = useFirebaseAuthUsuario();
@@ -68,6 +103,11 @@ const PanelGestion = () => {
   const [errorLogin, setErrorLogin] = useState('');
   const [busquedaPedidos, setBusquedaPedidos] = useState('');
   const [clienteFiltro, setClienteFiltro] = useState(null);
+  const [notificaciones, setNotificaciones] = useState([]);
+  const [campanaAbierta, setCampanaAbierta] = useState(false);
+  const [toast, setToast] = useState(null);
+  const refCampana = useRef(null);
+  const refNotificaciones = useRef(memoriaNotificacionesVacia());
 
   // Se valida contra la sesión REAL de Firebase Auth (no solo contra
   // localStorage), de modo que nadie pueda simular ser admin editando
@@ -88,12 +128,39 @@ const PanelGestion = () => {
     };
   }, []);
 
-  // Suscripción en tiempo real a pedidos y clientes (solo admin autorizado)
+  // El toast de notificación se cierra solo a los pocos segundos.
+  useEffect(() => {
+    if (!toast) return undefined;
+    const temporizador = setTimeout(() => setToast(null), 6500);
+    return () => clearTimeout(temporizador);
+  }, [toast]);
+
+  // Cerrar la campana al hacer clic fuera o pulsar Escape.
+  useEffect(() => {
+    if (!campanaAbierta) return undefined;
+    const alPulsarFuera = (e) => {
+      if (refCampana.current && !refCampana.current.contains(e.target)) {
+        setCampanaAbierta(false);
+      }
+    };
+    const alPulsarTecla = (e) => {
+      if (e.key === 'Escape') setCampanaAbierta(false);
+    };
+    document.addEventListener('mousedown', alPulsarFuera);
+    document.addEventListener('keydown', alPulsarTecla);
+    return () => {
+      document.removeEventListener('mousedown', alPulsarFuera);
+      document.removeEventListener('keydown', alPulsarTecla);
+    };
+  }, [campanaAbierta]);
+
+  // Suscripción principal en tiempo real a pedidos y clientes (solo admin).
   useEffect(() => {
     if (!autorizado || !fbListo) {
       setPedidos([]);
       setClientes([]);
       setCargandoDatos(false);
+      refNotificaciones.current = memoriaNotificacionesVacia();
       return undefined;
     }
 
@@ -110,6 +177,65 @@ const PanelGestion = () => {
           setPedidos(lista);
           setErrorDatos('');
           setCargandoDatos(false);
+
+          const memoria = refNotificaciones.current;
+          const ahora = Date.now();
+          if (!memoria.iniciado) {
+            memoria.iniciado = true;
+            memoria.pedidos = new Set(lista.map((pedido) => pedido.id));
+            memoria.reembolsos = new Set(
+              lista
+                .filter((pedido) => normalizarEstado(pedido.estado) === 'reembolso_en_proceso')
+                .map((pedido) => pedido.id)
+            );
+            return;
+          }
+
+          const nuevas = [];
+          lista.forEach((pedido) => {
+            const estado = normalizarEstado(pedido.estado);
+            if (!memoria.pedidos.has(pedido.id)) {
+              memoria.pedidos.add(pedido.id);
+              nuevas.push({
+                id: `pedido-${pedido.id}-${ahora}`,
+                tipo: 'pedido',
+                titulo: 'Nuevo pedido recibido',
+                texto: `${pedido.numero || 'Pedido'} · ${nombreClientePedido(
+                  pedido
+                )} · ${formatearUSD(pedido.totalUSD)}`,
+                ms: ahora,
+                leida: false,
+                pedidoId: pedido.id,
+                numero: pedido.numero || '',
+              });
+            }
+
+            if (estado === 'reembolso_en_proceso') {
+              if (!memoria.reembolsos.has(pedido.id)) {
+                memoria.reembolsos.add(pedido.id);
+                nuevas.push({
+                  id: `reembolso-${pedido.id}-${ahora}`,
+                  tipo: 'reembolso',
+                  titulo: 'Nueva solicitud de reembolso',
+                  texto: `${pedido.numero || 'Pedido'} · ${nombreClientePedido(
+                    pedido
+                  )} · ${formatearUSD(pedido.totalUSD)}`,
+                  ms: ahora,
+                  leida: false,
+                  pedidoId: pedido.id,
+                  numero: pedido.numero || '',
+                });
+              }
+            } else {
+              memoria.reembolsos.delete(pedido.id);
+            }
+          });
+
+          if (nuevas.length) {
+            nuevas.reverse();
+            setNotificaciones((prev) => [...nuevas, ...prev].slice(0, 40));
+            setToast(nuevas[0]);
+          }
         },
         (error) => {
           if (!activo) return;
@@ -139,14 +265,96 @@ const PanelGestion = () => {
     };
   }, [autorizado, fbListo]);
 
+  // Suscripciones auxiliares: tolerantes a errores para no bloquear el panel.
+  useEffect(() => {
+    if (!autorizado || !fbListo) {
+      setBitacora([]);
+      setAnalitica([]);
+      setCupones([]);
+      setPlantillasDatos(normalizarPlantillas({}));
+      return undefined;
+    }
+
+    let activo = true;
+    const bajas = [];
+    const avisar = (error, contexto) => {
+      if (!activo) return;
+      setErrorDatos((previo) => previo || mensajeErrorFirestore(error, contexto));
+    };
+    const suscribirSeguro = (crear, contexto) => {
+      try {
+        const baja = crear();
+        if (typeof baja === 'function') bajas.push(baja);
+      } catch (error) {
+        avisar(error, contexto);
+      }
+    };
+
+    suscribirSeguro(
+      () =>
+        suscribirBitacora(
+          (lista) => {
+            if (activo) setBitacora(lista);
+          },
+          (error) => avisar(error, 'carga de bitácora')
+        ),
+      'conexión con la bitácora'
+    );
+
+    suscribirSeguro(
+      () =>
+        suscribirAnalitica(
+          (lista) => {
+            if (activo) setAnalitica(lista);
+          },
+          (error) => avisar(error, 'carga de analítica')
+        ),
+      'conexión con la analítica'
+    );
+
+    suscribirSeguro(
+      () =>
+        suscribirPlantillas(
+          (datos) => {
+            if (activo) setPlantillasDatos(datos);
+          },
+          (error) => avisar(error, 'carga de plantillas de WhatsApp')
+        ),
+      'conexión con las plantillas de WhatsApp'
+    );
+
+    suscribirSeguro(
+      () =>
+        suscribirCupones(
+          (lista) => {
+            if (activo) setCupones(lista);
+          },
+          (error) => avisar(error, 'carga de cupones')
+        ),
+      'conexión con los cupones'
+    );
+
+    return () => {
+      activo = false;
+      bajas.forEach((baja) => {
+        try {
+          baja();
+        } catch {
+          /* sin conexión */
+        }
+      });
+    };
+  }, [autorizado, fbListo]);
+
   const pendientesPorGestionar = useMemo(
     () =>
-      pedidos.filter((pedido) => {
-        const estado = normalizarEstado(pedido.estado);
-        return estado === 'en_proceso' || estado === 'reembolso_en_proceso';
-      }).length,
+      pedidos.filter((pedido) =>
+        ESTADOS_PENDIENTES_SET.has(normalizarEstado(pedido.estado))
+      ).length,
     [pedidos]
   );
+
+  const noLeidas = notificaciones.filter((notificacion) => !notificacion.leida).length;
 
   const entrarConGoogle = async () => {
     if (entrando) return;
@@ -165,10 +373,18 @@ const PanelGestion = () => {
     await cerrarSesion();
     setPedidos([]);
     setClientes([]);
-    setTab('pedidos');
+    setBitacora([]);
+    setAnalitica([]);
+    setCupones([]);
+    setPlantillasDatos(normalizarPlantillas({}));
+    setTab('dashboard');
     setBusquedaPedidos('');
     setClienteFiltro(null);
     setErrorDatos('');
+    setNotificaciones([]);
+    setCampanaAbierta(false);
+    setToast(null);
+    refNotificaciones.current = memoriaNotificacionesVacia();
   };
 
   const cambiarBusqueda = (valor) => {
@@ -186,7 +402,35 @@ const PanelGestion = () => {
     setTab('pedidos');
   };
 
+  const irAPedidosConBusqueda = (texto) => {
+    setClienteFiltro(null);
+    setBusquedaPedidos(texto || '');
+    setTab('pedidos');
+    setCampanaAbierta(false);
+    setToast(null);
+  };
+
+  const abrirNotificacion = (notificacion) => {
+    if (!notificacion) return;
+    setNotificaciones((prev) =>
+      prev.map((item) =>
+        item.id === notificacion.id ? { ...item, leida: true } : item
+      )
+    );
+    irAPedidosConBusqueda(notificacion.numero || notificacion.pedidoId || '');
+  };
+
+  const alternarCampana = () => {
+    if (!campanaAbierta) {
+      setNotificaciones((prev) =>
+        prev.map((item) => (item.leida ? item : { ...item, leida: true }))
+      );
+    }
+    setCampanaAbierta((abierta) => !abierta);
+  };
+
   const tabs = [
+    { id: 'dashboard', icono: '📊', label: 'Dashboard' },
     {
       id: 'pedidos',
       icono: '🧾',
@@ -195,9 +439,77 @@ const PanelGestion = () => {
       tonoBadge: 'proceso',
     },
     { id: 'clientes', icono: '👥', label: 'Clientes', badge: clientes.length },
+    { id: 'catalogo', icono: '🎮', label: 'Catálogo' },
+    { id: 'cupones', icono: '🏷️', label: 'Cupones', badge: cupones.length },
     { id: 'caja', icono: '💵', label: 'Caja' },
+    { id: 'plantillas', icono: '💬', label: 'Plantillas' },
+    {
+      id: 'bitacora',
+      icono: '📜',
+      label: 'Bitácora',
+      badge: bitacora.length,
+    },
     { id: 'divisas', icono: '💱', label: 'Divisas' },
   ];
+
+  const renderSeccion = () => {
+    if (tab === 'dashboard') {
+      return (
+        <GestionDashboard
+          pedidos={pedidos}
+          clientes={clientes}
+          analitica={analitica}
+          onIrATab={(destino) => {
+            setClienteFiltro(null);
+            setTab(destino);
+          }}
+          onVerPedido={(pedido) =>
+            irAPedidosConBusqueda(pedido?.numero || pedido?.id || '')
+          }
+        />
+      );
+    }
+    if (tab === 'pedidos') {
+      return (
+        <GestionPedidos
+          pedidos={pedidos}
+          adminEmail={emailAdmin}
+          busqueda={busquedaPedidos}
+          onBusqueda={cambiarBusqueda}
+          clienteFiltro={clienteFiltro}
+          onQuitarClienteFiltro={() => setClienteFiltro(null)}
+          plantillas={plantillasDatos.plantillas}
+        />
+      );
+    }
+    if (tab === 'clientes') {
+      return (
+        <GestionClientes
+          clientes={clientes}
+          pedidos={pedidos}
+          onVerPedidos={verPedidosDeCliente}
+        />
+      );
+    }
+    if (tab === 'catalogo') {
+      return <GestionCatalogo adminEmail={emailAdmin} />;
+    }
+    if (tab === 'cupones') {
+      return (
+        <GestionCupones cupones={cupones} pedidos={pedidos} adminEmail={emailAdmin} />
+      );
+    }
+    if (tab === 'caja') {
+      return <GestionCaja pedidos={pedidos} adminEmail={emailAdmin} />;
+    }
+    if (tab === 'plantillas') {
+      return <GestionPlantillas datos={plantillasDatos} adminEmail={emailAdmin} />;
+    }
+    if (tab === 'bitacora') {
+      return <GestionBitacora entradas={bitacora} />;
+    }
+    return <GestionDivisas adminEmail={emailAdmin} />;
+  };
 
   // ---------- Firebase no configurado ----------
   if (!firebaseConfigListo) {
@@ -356,6 +668,64 @@ const PanelGestion = () => {
           <span className="pg-live">
             <span className="pg-live-dot" aria-hidden="true" /> En vivo
           </span>
+
+          <div className="pg-campana" ref={refCampana}>
+            <button
+              type="button"
+              className={`pg-campana-btn ${campanaAbierta ? 'pg-campana-btn-activa' : ''}`}
+              onClick={alternarCampana}
+              aria-label={
+                noLeidas > 0
+                  ? `Notificaciones: ${noLeidas} sin leer`
+                  : 'Notificaciones'
+              }
+              aria-expanded={campanaAbierta}
+            >
+              <span aria-hidden="true">🔔</span>
+              {noLeidas > 0 && (
+                <span className="pg-campana-badge">{noLeidas > 9 ? '9+' : noLeidas}</span>
+              )}
+            </button>
+
+            {campanaAbierta && (
+              <div className="pg-campana-panel" role="dialog" aria-label="Notificaciones">
+                <div className="pg-campana-cabecera">
+                  <strong>Notificaciones</strong>
+                  <span>Pedidos y reembolsos en tiempo real</span>
+                </div>
+                {notificaciones.length === 0 ? (
+                  <p className="pg-campana-vacia">
+                    Sin novedades por ahora. Los pedidos y solicitudes de reembolso nuevos
+                    aparecerán aquí automáticamente.
+                  </p>
+                ) : (
+                  <ul className="pg-campana-lista">
+                    {notificaciones.map((notificacion) => (
+                      <li key={notificacion.id}>
+                        <button
+                          type="button"
+                          className={`pg-campana-item ${
+                            notificacion.leida ? '' : 'pg-campana-item-nueva'
+                          }`}
+                          onClick={() => abrirNotificacion(notificacion)}
+                        >
+                          <span className="pg-campana-icono" aria-hidden="true">
+                            {notificacion.tipo === 'reembolso' ? '↩️' : '🧾'}
+                          </span>
+                          <span className="pg-campana-texto">
+                            <strong>{notificacion.titulo}</strong>
+                            <span>{notificacion.texto}</span>
+                            <small>{horaCorta(notificacion.ms)}</small>
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </div>
+
           <span className="pg-admin-email" title={emailAdmin}>
             {normalizarEmail(emailAdmin) || emailAdmin}
           </span>
@@ -379,8 +749,12 @@ const PanelGestion = () => {
             <span aria-hidden="true">{item.icono}</span>
             <span>{item.label}</span>
             {item.badge > 0 && (
-              <span className={`pg-tab-badge ${item.tonoBadge === 'proceso' ? 'pg-tab-badge-proceso' : ''}`}>
-                {item.badge}
+              <span
+                className={`pg-tab-badge ${
+                  item.tonoBadge === 'proceso' ? 'pg-tab-badge-proceso' : ''
+                }`}
+              >
+                {item.badge > 99 ? '99+' : item.badge}
               </span>
             )}
           </button>
@@ -395,29 +769,12 @@ const PanelGestion = () => {
           </div>
         )}
 
-        {cargandoDatos ? (
+        {cargandoDatos && TABS_CON_CARGA.includes(tab) ? (
           <div className="pg-cargando">
             <span className="pg-spinner" aria-hidden="true" /> Cargando pedidos y clientes…
           </div>
-        ) : tab === 'pedidos' ? (
-          <GestionPedidos
-            pedidos={pedidos}
-            adminEmail={emailAdmin}
-            busqueda={busquedaPedidos}
-            onBusqueda={cambiarBusqueda}
-            clienteFiltro={clienteFiltro}
-            onQuitarClienteFiltro={() => setClienteFiltro(null)}
-          />
-        ) : tab === 'clientes' ? (
-          <GestionClientes
-            clientes={clientes}
-            pedidos={pedidos}
-            onVerPedidos={verPedidosDeCliente}
-          />
-        ) : tab === 'caja' ? (
-          <GestionCaja pedidos={pedidos} />
         ) : (
-          <GestionDivisas adminEmail={emailAdmin} />
+          renderSeccion()
         )}
       </main>
 
@@ -425,6 +782,41 @@ const PanelGestion = () => {
         Panel interno de BytesGames · Los cambios se guardan en Firestore y se reflejan en el perfil
         del cliente.
       </footer>
+
+      {toast && (
+        <div
+          className={`pg-toast ${
+            toast.tipo === 'reembolso' ? 'pg-toast-reembolso' : 'pg-toast-pedido'
+          }`}
+          role="status"
+          aria-live="polite"
+        >
+          <span className="pg-toast-icono" aria-hidden="true">
+            {toast.tipo === 'reembolso' ? '↩️' : '🧾'}
+          </span>
+          <div className="pg-toast-cuerpo">
+            <strong>{toast.titulo}</strong>
+            <span>{toast.texto}</span>
+          </div>
+          <div className="pg-toast-acciones">
+            <button
+              type="button"
+              className="pg-btn-mini"
+              onClick={() => abrirNotificacion(toast)}
+            >
+              Ver
+            </button>
+            <button
+              type="button"
+              className="pg-btn-mini"
+              onClick={() => setToast(null)}
+              aria-label="Cerrar notificación"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

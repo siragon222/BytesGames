@@ -4,9 +4,10 @@ import Card from '../Card'; // Import the Card component
 import './SliderRecomendados.css'; // Import the CSS file
 import Swiper from 'swiper'; // Import Swiper
 import 'swiper/swiper-bundle.css'; // Import Swiper styles
-import { games } from '../../WebLinks/DataBaseGames/GameDatabase'; // Import the games list
+import { useCatalogo } from '../../context/CatalogoContext';
 
 const SliderRecomendados = ({ selectedGame }) => {
+  const { games } = useCatalogo();
   const [filteredGames, setFilteredGames] = React.useState([]);
   const navigate = useNavigate();
 

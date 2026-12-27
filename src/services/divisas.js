@@ -8,6 +8,7 @@
 import { doc, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore';
 import { db } from '../config/firebase';
 import { TASAS_POR_DEFECTO } from '../config/tasasDolar';
+import { registrarBitacora } from './bitacora';
 
 export const RUTA_CONFIG_DIVISAS = ['configuracion', 'divisas'];
 
@@ -85,6 +86,16 @@ export async function actualizarDivisas({ COP, BS } = {}, adminEmail = '') {
     },
     { merge: true }
   );
+
+  registrarBitacora({
+    accion: 'divisas_actualizadas',
+    entidad: 'configuracion',
+    entidadId: 'divisas',
+    descripcion: `Tasas actualizadas: 1 USD = Bs ${bs.toLocaleString('es-VE')} = COP ${cop.toLocaleString('es-VE')}`,
+    adminEmail,
+    actorRol: 'admin',
+    meta: { BS: bs, COP: cop },
+  }).catch(() => {});
 
   return { USD: 1, COP: cop, BS: bs };
 }

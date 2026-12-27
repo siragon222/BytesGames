@@ -10,6 +10,7 @@ import VerDetallesComponente from './components/VerDetallesComponente/VerDetalle
 import VerDetallesDLC from './components/VerDetallesDLC/VerDetallesDLC';
 import { GameProvider } from './context/GameContext';
 import { CurrencyProvider } from './context/CurrencyContext';
+import { CatalogoProvider } from './context/CatalogoContext';
 import PreguntasFrecuentes from './components/PreguntasFrecuentes/PreguntasFrecuentes';
 import ScrollToTop from './components/ScrollToTop';
 import Separator from './components/Separator';
@@ -100,13 +101,15 @@ function ContenidoApp() {
 function App() {
   return (
     <CurrencyProvider>
-      <CartProvider>
-        <AuthProvider>
-          <HashRouter>
-            <ContenidoApp />
-          </HashRouter>
-        </AuthProvider>
-      </CartProvider>
+      <CatalogoProvider>
+        <CartProvider>
+          <AuthProvider>
+            <HashRouter>
+              <ContenidoApp />
+            </HashRouter>
+          </AuthProvider>
+        </CartProvider>
+      </CatalogoProvider>
     </CurrencyProvider>
   );
 }

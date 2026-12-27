@@ -1,8 +1,9 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CartContext } from '../../context/CartContext';
 import { CurrencyContext } from '../../context/CurrencyContext';
 import { obtenerPortadaRegalo } from '../../utils/regalos';
+import { etiquetaValorCupon } from '../../services/cupones';
 import {
   formatearGB,
   resolverPesoItem,
@@ -15,15 +16,33 @@ import './Carrito.css';
 // ============================================================
 //  VENTANA DEL CARRITO
 //  Muestra todos los juegos acumulados con sus especificaciones,
-//  permite quitar productos y ver la sumatoria en la moneda
-//  seleccionada. El boton "Realizar compra" lleva al proceso
-//  en 3 partes: Carrito / Tus datos / Listo
+//  permite quitar productos, aplicar cupones y ver la sumatoria
+//  en la moneda seleccionada. El boton "Realizar compra" lleva al
+//  proceso en 3 partes: Carrito / Tus datos / Listo
 // ============================================================
 
 const CarritoModal = ({ onClose }) => {
-  const { items, removeItem, updateCantidad, totalUSD, totalUnidades, totalGB } = useContext(CartContext);
+  const {
+    items,
+    removeItem,
+    updateCantidad,
+    totalUSD,
+    subtotalUSD,
+    subtotalOriginalUSD,
+    ahorroCatalogoUSD,
+    descuentoUSD,
+    cupon,
+    aplicarCupon,
+    quitarCupon,
+    totalUnidades,
+    totalGB,
+  } = useContext(CartContext);
   const { selectedCurrency } = useContext(CurrencyContext);
   const navigate = useNavigate();
+
+  const [codigoCupon, setCodigoCupon] = useState('');
+  const [errorCupon, setErrorCupon] = useState('');
+  const [validandoCupon, setValidandoCupon] = useState(false);
 
   const formatear = (usd) =>
     `${selectedCurrency.symbol}${(usd * selectedCurrency.factor).toLocaleString(undefined, {
@@ -35,6 +54,32 @@ const CarritoModal = ({ onClose }) => {
     onClose();
     navigate('/carrito');
   };
+
+  const manejarAplicarCupon = async (e) => {
+    e.preventDefault();
+    if (validandoCupon) return;
+    setErrorCupon('');
+    const codigo = codigoCupon.trim();
+    if (!codigo) {
+      setErrorCupon('Escribe un código de cupón.');
+      return;
+    }
+    setValidandoCupon(true);
+    try {
+      const resultado = await aplicarCupon(codigo);
+      if (resultado.ok) {
+        setCodigoCupon('');
+      } else {
+        setErrorCupon(resultado.error || 'No se pudo aplicar el cupón.');
+      }
+    } catch (err) {
+      setErrorCupon(err?.message || 'No se pudo validar el cupón.');
+    } finally {
+      setValidandoCupon(false);
+    }
+  };
+
+  const mostrarDesglose = ahorroCatalogoUSD > 0 || descuentoUSD > 0 || Boolean(cupon);
 
   return (
     <div className="carrito-overlay" onClick={onClose}>
@@ -62,62 +107,71 @@ const CarritoModal = ({ onClose }) => {
               const pesoRegalo = resolverPesoRegaloItem(item);
               const pesoUnitario = resolverPesoUnitarioItem(item);
               const pesoLinea = pesoTotalItem(item);
+              const tieneAhorro =
+                Number(item.precioOriginalUSD) > Number(item.precioUSD);
               return (
-              <div className="carrito-item" key={item.key}>
-                <div className="carrito-item-portadas">
-                  <img src={item.image} alt={item.title} className="carrito-item-img" />
-                  {item.regalo && (
-                    <div className="carrito-item-regalo">
-                      {portadaRegalo && (
-                        <img
-                          src={portadaRegalo}
-                          alt={`Regalo: ${item.regalo}`}
-                          className="carrito-item-img carrito-item-img-regalo"
-                        />
-                      )}
-                      <span className="carrito-regalo-texto">REGALO</span>
-                    </div>
-                  )}
-                </div>
-
-                <div className="carrito-item-info">
-                  <h3>{item.title}</h3>
-                  <ul className="carrito-item-specs">
-                    {item.plataforma && <li>Plataforma: {item.plataforma}</li>}
-                    {item.consola && <li>Consola/Launcher: {item.consola}</li>}
-                    {item.tipo && <li>{item.tipo}: {item.opcion}</li>}
-                    {item.idioma && <li>Idioma: {item.idioma}</li>}
-                    {item.regalo && <li>Regalo: {item.regalo}</li>}
-                    {Number.isFinite(pesoUnitario) && (
-                      <li className="carrito-item-peso">
-                        Peso: {formatearGB(pesoUnitario)}
-                        {Number.isFinite(pesoRegalo) && Number.isFinite(pesoJuego) && (
-                          <span className="carrito-item-peso-regalo">
-                            {' '}(juego {formatearGB(pesoJuego)} + regalo {formatearGB(pesoRegalo)})
-                          </span>
+                <div className="carrito-item" key={item.key}>
+                  <div className="carrito-item-portadas">
+                    <img src={item.image} alt={item.title} className="carrito-item-img" />
+                    {item.regalo && (
+                      <div className="carrito-item-regalo">
+                        {portadaRegalo && (
+                          <img
+                            src={portadaRegalo}
+                            alt={`Regalo: ${item.regalo}`}
+                            className="carrito-item-img carrito-item-img-regalo"
+                          />
                         )}
-                        {item.cantidad > 1 && Number.isFinite(pesoLinea) && (
-                          <span className="carrito-item-peso-cantidad">
-                            {' '}× {item.cantidad} = <strong>{formatearGB(pesoLinea)}</strong>
-                          </span>
-                        )}
-                      </li>
+                        <span className="carrito-regalo-texto">REGALO</span>
+                      </div>
                     )}
-                  </ul>
-                  <p className="carrito-item-precio">{formatear(item.precioUSD)}</p>
-                </div>
-
-                <div className="carrito-item-controles">
-                  <div className="carrito-cantidad">
-                    <button onClick={() => updateCantidad(item.key, item.cantidad - 1)}>−</button>
-                    <span>{item.cantidad}</span>
-                    <button onClick={() => updateCantidad(item.key, item.cantidad + 1)}>+</button>
                   </div>
-                  <button className="carrito-quitar" onClick={() => removeItem(item.key)}>
-                    Quitar
-                  </button>
+
+                  <div className="carrito-item-info">
+                    <h3>{item.title}</h3>
+                    <ul className="carrito-item-specs">
+                      {item.plataforma && <li>Plataforma: {item.plataforma}</li>}
+                      {item.consola && <li>Consola/Launcher: {item.consola}</li>}
+                      {item.tipo && <li>{item.tipo}: {item.opcion}</li>}
+                      {item.idioma && <li>Idioma: {item.idioma}</li>}
+                      {item.regalo && <li>Regalo: {item.regalo}</li>}
+                      {Number.isFinite(pesoUnitario) && (
+                        <li className="carrito-item-peso">
+                          Peso: {formatearGB(pesoUnitario)}
+                          {Number.isFinite(pesoRegalo) && Number.isFinite(pesoJuego) && (
+                            <span className="carrito-item-peso-regalo">
+                              {' '}(juego {formatearGB(pesoJuego)} + regalo {formatearGB(pesoRegalo)})
+                            </span>
+                          )}
+                          {item.cantidad > 1 && Number.isFinite(pesoLinea) && (
+                            <span className="carrito-item-peso-cantidad">
+                              {' '}× {item.cantidad} = <strong>{formatearGB(pesoLinea)}</strong>
+                            </span>
+                          )}
+                        </li>
+                      )}
+                    </ul>
+                    <p className="carrito-item-precio">
+                      {tieneAhorro && (
+                        <span className="carrito-item-precio-original">
+                          {formatear(item.precioOriginalUSD)}
+                        </span>
+                      )}
+                      {formatear(item.precioUSD)}
+                    </p>
+                  </div>
+
+                  <div className="carrito-item-controles">
+                    <div className="carrito-cantidad">
+                      <button onClick={() => updateCantidad(item.key, item.cantidad - 1)}>−</button>
+                      <span>{item.cantidad}</span>
+                      <button onClick={() => updateCantidad(item.key, item.cantidad + 1)}>+</button>
+                    </div>
+                    <button className="carrito-quitar" onClick={() => removeItem(item.key)}>
+                      Quitar
+                    </button>
+                  </div>
                 </div>
-              </div>
               );
             })
           )}
@@ -125,9 +179,86 @@ const CarritoModal = ({ onClose }) => {
 
         {items.length > 0 && (
           <div className="carrito-footer">
+            <form className="carrito-cupon" onSubmit={manejarAplicarCupon}>
+              {cupon ? (
+                <div className="carrito-cupon-aplicado">
+                  <div>
+                    <strong>🏷️ Cupón {cupon.codigo}</strong>
+                    <span>
+                      {cupon.descripcion || etiquetaValorCupon(cupon)} · −{formatear(descuentoUSD)}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className="carrito-cupon-quitar"
+                    onClick={() => {
+                      quitarCupon();
+                      setErrorCupon('');
+                    }}
+                  >
+                    Quitar
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="carrito-cupon-fila">
+                    <input
+                      type="text"
+                      value={codigoCupon}
+                      onChange={(e) => {
+                        setCodigoCupon(e.target.value.toUpperCase());
+                        setErrorCupon('');
+                      }}
+                      placeholder="Código de cupón o promoción 2x1"
+                      aria-label="Código de cupón"
+                      disabled={validandoCupon}
+                    />
+                    <button type="submit" disabled={validandoCupon}>
+                      {validandoCupon ? 'Validando…' : 'Aplicar'}
+                    </button>
+                  </div>
+                  {errorCupon && (
+                    <span className="carrito-cupon-error" role="alert">
+                      ⚠️ {errorCupon}
+                    </span>
+                  )}
+                </>
+              )}
+            </form>
+
+            {mostrarDesglose && (
+              <div className="carrito-desglose">
+                {ahorroCatalogoUSD > 0 && (
+                  <>
+                    <div className="carrito-desglose-fila">
+                      <span>Precio original</span>
+                      <span>{formatear(subtotalOriginalUSD)}</span>
+                    </div>
+                    <div className="carrito-desglose-fila carrito-desglose-ahorro">
+                      <span>Ahorro por promociones del catálogo</span>
+                      <span>− {formatear(ahorroCatalogoUSD)}</span>
+                    </div>
+                  </>
+                )}
+                {descuentoUSD > 0 && (
+                  <div className="carrito-desglose-fila carrito-desglose-ahorro">
+                    <span>
+                      Cupón {cupon?.codigo ? `(${cupon.codigo})` : ''}
+                    </span>
+                    <span>− {formatear(descuentoUSD)}</span>
+                  </div>
+                )}
+              </div>
+            )}
+
             <div className="carrito-total">
               <span>Total ({totalUnidades} {totalUnidades === 1 ? 'producto' : 'productos'}):</span>
-              <strong>{formatear(totalUSD)}</strong>
+              <div className="carrito-total-cifras">
+                {mostrarDesglose && subtotalUSD !== totalUSD && (
+                  <span className="carrito-total-subtotal">{formatear(subtotalUSD)}</span>
+                )}
+                <strong>{formatear(totalUSD)}</strong>
+              </div>
             </div>
             <div className="carrito-peso-total">
               <span>Peso total en disco:</span>

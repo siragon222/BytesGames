@@ -78,6 +78,7 @@ const PlusPlans = () => {
       idioma: '',
       regalo: '',
       precioUSD: plan.precio,
+      precioOriginalUSD: plan.precio,
     });
     setAnadido(plan.id);
   };

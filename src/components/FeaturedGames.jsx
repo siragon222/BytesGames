@@ -2,9 +2,10 @@ import React, { useRef, useState, useEffect } from 'react';
 import Card from './Card'; // Importar el componente Card
 import imagen1 from '../assets/imagen1.jpg'; // Importar la imagen desde assets
 import './FeaturedGames.css'; // Importar el archivo CSS para el carrusel
-import { games } from '../../WebLinks/DataBaseGames/GameDatabase'; // Import the games list
+import { useCatalogo } from '../context/CatalogoContext';
 
 const FeaturedGames = () => {
+  const { games } = useCatalogo();
   const sliderRef = useRef(null); // Referencia al contenedor del carrusel
   const [currentIndex, setCurrentIndex] = useState(0); // Estado para controlar el índice actual
   const [isMobile, setIsMobile] = useState(false); // Estado para detectar si es móvil

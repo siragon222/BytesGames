@@ -5,8 +5,7 @@ import PortadaComponente from '../PortadaComponente/PortadaComponente';
 import DescripcionComponente from '../DescripcionComponente/DescripcionComponente';
 import SeleccionaComponente from '../SeleccionaComponente/SeleccionaComponente';
 import { GameContext } from '../../context/GameContext';
-import { games } from '../../WebLinks/DataBaseGames/GameDatabase';
-import { combos } from '../../WebLinks/DataBaseGames/CombosDatabase';
+import { useCatalogo } from '../../context/CatalogoContext';
 import { dlcGames } from '../../WebLinks/DataBaseGames/DLCdatabase';
 import { productoAgotado } from '../../utils/stock';
 import Card from '../Card';
@@ -16,6 +15,7 @@ import SliderRecomendados from '../SliderRecomendados/SliderRecomendados';
 import './VerDetallesComponente.css';
 
 const VerDetallesComponente = () => {
+  const { games, combos } = useCatalogo();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const gameName = searchParams.get('q');
@@ -71,7 +71,7 @@ const VerDetallesComponente = () => {
       setSelectedGiftGameForDisplay(null); // Reset selected gift game when gameName changes
       setIsLoading(false); // Set loading to false after game is selected
     }
-  }, [gameName, setSelectedGame]);
+  }, [gameName, setSelectedGame, games, combos]);
 
   // Scroll to the gift card when selectedGiftGameForDisplay changes and the ref is available
   React.useEffect(() => {

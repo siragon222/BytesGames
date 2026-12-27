@@ -4,12 +4,13 @@ import './OfertasSlider.css'; // Import the CSS file
 import './OfertasGames.css'; // Import the OfertasGames CSS file
 import Swiper from 'swiper'; // Import Swiper
 import 'swiper/swiper-bundle.css'; // Import Swiper styles
-import { games } from '../../WebLinks/DataBaseGames/GameDatabase'; // Import the games list
+import { useCatalogo } from '../../context/CatalogoContext';
 import { useNavigate } from 'react-router-dom'; // Import useNavigate
 import HeroButton from '../HeroButton/HeroButton'; // Import HeroButton
 import { ofertaVigente } from '../../utils/discountDate';
 
 const OfertasSlider = () => {
+  const { games } = useCatalogo();
   // Filtra las ofertas con porcentaje o vigentes por fecha de finalización
   const gamesWithDiscount = games.filter(
     game => game.discount !== "" || ofertaVigente(game.discountDate)

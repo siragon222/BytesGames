@@ -8,6 +8,14 @@ import {
   generarIdOrden,
   mensajeErrorFirestore,
 } from '../../services/pedidos';
+import { obtenerUsuario } from '../../services/baseDatos';
+import { etiquetaValorCupon } from '../../services/cupones';
+import { registrarEventoAnalitica } from '../../services/analitica';
+import { generarFacturaPDF } from '../../services/facturaPdf';
+import {
+  leerComprobanteArchivo,
+  urlComprobanteValida,
+} from '../../utils/comprobante';
 import { obtenerPortadaRegalo } from '../../utils/regalos';
 import {
   formatearGB,
@@ -22,20 +30,52 @@ import './Carrito.css';
 
 // ============================================================
 //  PROCESO DE COMPRA EN 3 PARTES
-//    1. Carrito    → revisa y modifica el pedido
-//    2. Tus datos  → nombre, apellido, correo, telefono,
-//                    pais y metodo de pago
-//    3. Listo      → resumen, datos de pago y confirmacion
-//                    del pedido (panel interno + WhatsApp)
+//    1. Carrito    → revisa, aplica cupones y ve el desglose
+//    2. Tus datos  → datos guardados, validaciones y método de pago
+//    3. Listo      → datos de pago, referencia/comprobante y
+//                    confirmación del pedido (panel interno + WhatsApp)
 //  Un INVITADO no puede pasar del paso 1 al 2: se le pide
 //  iniciar sesión con Google para finalizar la compra.
 // ============================================================
 
 const PASOS = ['Carrito', 'Tus datos', 'Listo'];
+const CLAVE_DATOS_GUARDADOS = 'bytesgames_datos_compra';
+
+const leerDatosGuardados = () => {
+  try {
+    const raw = localStorage.getItem(CLAVE_DATOS_GUARDADOS);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+};
+
+const guardarDatosLocales = (datos) => {
+  try {
+    localStorage.setItem(CLAVE_DATOS_GUARDADOS, JSON.stringify(datos));
+  } catch {
+    /* modo privado: se ignora */
+  }
+};
 
 const CarritoCheckout = () => {
-  const { items, removeItem, updateCantidad, clearCart, totalUSD, totalUnidades, totalGB } =
-    useContext(CartContext);
+  const {
+    items,
+    removeItem,
+    updateCantidad,
+    clearCart,
+    totalUSD,
+    subtotalUSD,
+    subtotalOriginalUSD,
+    ahorroCatalogoUSD,
+    descuentoUSD,
+    cupon,
+    aplicarCupon,
+    quitarCupon,
+    totalUnidades,
+    totalGB,
+    carritoId,
+  } = useContext(CartContext);
   const { selectedCurrency } = useContext(CurrencyContext);
   const { usuario, esInvitado, esGoogle, configurado, iniciarConGoogle } = useAuth();
   const navigate = useNavigate();
@@ -45,7 +85,7 @@ const CarritoCheckout = () => {
   const [errorLogin, setErrorLogin] = useState('');
   const [entrando, setEntrando] = useState(false);
   const [guardandoCompra, setGuardandoCompra] = useState(false);
-  const [pedidoConfirmado, setPedidoConfirmado] = useState(null); // { id, numero, whatsappUrl }
+  const [pedidoConfirmado, setPedidoConfirmado] = useState(null); // { id, numero, whatsappUrl, pedido }
   const [avisoFactura, setAvisoFactura] = useState(null); // { tipo: 'ok' | 'error', texto }
   const confirmandoRef = useRef(false);
   const [datos, setDatos] = useState({
@@ -54,25 +94,82 @@ const CarritoCheckout = () => {
     correo: '',
     telefono: '',
     pais: '',
+    documento: '',
     metodoPago: 'zelle',
   });
   const [errores, setErrores] = useState({});
 
-  // Rellena los datos con el perfil de Google si está vacío
+  // Cupón dentro del paso 1
+  const [codigoCupon, setCodigoCupon] = useState('');
+  const [errorCupon, setErrorCupon] = useState('');
+  const [validandoCupon, setValidandoCupon] = useState(false);
+
+  // Referencia y comprobante de pago (paso 3)
+  const [referencia, setReferencia] = useState('');
+  const [comprobanteUrl, setComprobanteUrl] = useState('');
+  const [comprobanteArchivo, setComprobanteArchivo] = useState(null);
+  const [errorComprobante, setErrorComprobante] = useState('');
+  const [leyendoComprobante, setLeyendoComprobante] = useState(false);
+
+  // Rellena los datos con los datos guardados, Google o Firestore
   useEffect(() => {
-    if (!esGoogle || !usuario) return;
-    setDatos((prev) => ({
-      ...prev,
-      nombre: prev.nombre || (usuario.nombre || '').split(' ')[0] || '',
-      apellido:
-        prev.apellido ||
-        (usuario.nombre || '').split(' ').slice(1).join(' ') ||
-        '',
-      correo: prev.correo || usuario.email || '',
-      telefono: prev.telefono || String(usuario.telefono || '').replace(/\D/g, ''),
-      pais: prev.pais || (PAISES.includes(usuario.pais) ? usuario.pais : ''),
-    }));
-  }, [esGoogle, usuario]);
+    if (!esGoogle || !usuario) return undefined;
+    let activo = true;
+
+    const rellenar = (prev, fuente = {}) => {
+      const siguiente = { ...prev };
+      const campos = ['nombre', 'apellido', 'correo', 'telefono', 'pais', 'documento', 'metodoPago'];
+      campos.forEach((campo) => {
+        const valor = fuente[campo];
+        if (!siguiente[campo] && valor) siguiente[campo] = String(valor);
+      });
+      return siguiente;
+    };
+
+    const guardadoLocal = leerDatosGuardados();
+    const nombreCompleto = String(usuario.nombre || '').trim();
+    const desdeGoogle = {
+      nombre: nombreCompleto.split(' ')[0] || '',
+      apellido: nombreCompleto.split(' ').slice(1).join(' ') || '',
+      correo: usuario.email || '',
+      telefono: String(usuario.telefono || '').replace(/\D/g, ''),
+      pais: PAISES.includes(usuario.pais) ? usuario.pais : '',
+    };
+
+    setDatos((prev) =>
+      rellenar(rellenar(rellenar(prev, guardadoLocal || {}), desdeGoogle), {})
+    );
+
+    (async () => {
+      try {
+        const perfil = await obtenerUsuario(usuario.uid);
+        const datosCompra = perfil?.datosCompra;
+        if (!activo || !datosCompra) return;
+        setDatos((prev) => rellenar(prev, datosCompra));
+      } catch {
+        /* sin conexión: se conservan los datos locales y de Google */
+      }
+    })();
+
+    return () => {
+      activo = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [esGoogle, usuario?.uid]);
+
+  // Analítica: registra la entrada a cada paso del checkout
+  useEffect(() => {
+    if (!items.length) return;
+    registrarEventoAnalitica('checkout_paso', {
+      carritoId,
+      paso: PASOS[paso].toLowerCase(),
+      pasoNumero: paso + 1,
+      uid: usuario?.uid || '',
+      items: totalUnidades,
+      totalUSD,
+    }).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paso]);
 
   const formatear = (usd) =>
     `${selectedCurrency.symbol}${(usd * selectedCurrency.factor).toLocaleString(undefined, {
@@ -95,12 +192,28 @@ const CarritoCheckout = () => {
     const errs = {};
     if (!datos.nombre.trim()) errs.nombre = 'Obligatorio';
     if (!datos.apellido.trim()) errs.apellido = 'Obligatorio';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo)) errs.correo = 'Correo inválido';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo.trim())) {
+      errs.correo = 'Correo inválido';
+    }
     if (!datos.telefono.trim()) errs.telefono = 'Obligatorio';
     else if (!/^\d+$/.test(datos.telefono)) errs.telefono = 'Solo números';
-    if (!datos.pais.trim()) errs.pais = 'Obligatorio';
+    else if (datos.telefono.length < 7) errs.telefono = 'Teléfono incompleto';
+    if (!datos.pais.trim()) errs.pais = 'Selecciona tu país';
+    if (!METODOS_PAGO.some((m) => m.id === datos.metodoPago)) {
+      errs.metodoPago = 'Selecciona un método de pago';
+    }
+    if (datos.documento && datos.documento.trim().length < 4) {
+      errs.documento = 'Documento inválido (o déjalo vacío)';
+    }
+    if (items.some((item) => !item.plataforma || !item.tipo || !item.opcion)) {
+      errs.items = 'Hay un producto sin plataforma u opción seleccionada. Revísalo en el carrito.';
+    }
     setErrores(errs);
     return Object.keys(errs).length === 0;
+  };
+
+  const registrarPaso = (nuevoPaso) => {
+    setPaso(nuevoPaso);
   };
 
   const siguiente = () => {
@@ -111,13 +224,35 @@ const CarritoCheckout = () => {
         setBloqueoInvitado(true);
         return;
       }
-      setPaso(1);
+      registrarPaso(1);
     } else if (paso === 1) {
-      if (validarDatos()) setPaso(2);
+      if (validarDatos()) registrarPaso(2);
     }
   };
 
   const anterior = () => setPaso((p) => Math.max(0, p - 1));
+
+  // ---------- Cupón ----------
+  const manejarAplicarCupon = async (e) => {
+    e.preventDefault();
+    if (validandoCupon) return;
+    setErrorCupon('');
+    const codigo = codigoCupon.trim();
+    if (!codigo) {
+      setErrorCupon('Escribe un código de cupón.');
+      return;
+    }
+    setValidandoCupon(true);
+    try {
+      const resultado = await aplicarCupon(codigo);
+      if (resultado.ok) setCodigoCupon('');
+      else setErrorCupon(resultado.error || 'No se pudo aplicar el cupón.');
+    } catch (err) {
+      setErrorCupon(err?.message || 'No se pudo validar el cupón.');
+    } finally {
+      setValidandoCupon(false);
+    }
+  };
 
   // ---------- Login desde el aviso de bloqueo ----------
   const entrarGoogle = async () => {
@@ -153,22 +288,72 @@ const CarritoCheckout = () => {
       cuenta: buscar('cuenta de ahorro', 'cuenta', 'correo', 'email', 'pay id', 'número'),
       tipoCuenta: primerBloque?.subtitulo || '',
       concepto: `Pago con ${metodoPagoSeleccionado}`,
+      referencia: referencia.trim(),
     };
   };
 
+  // ---------- Comprobante ----------
+  const manejarArchivoComprobante = async (e) => {
+    const archivo = e.target.files?.[0];
+    if (!archivo) return;
+    setErrorComprobante('');
+    setLeyendoComprobante(true);
+    try {
+      const leido = await leerComprobanteArchivo(archivo);
+      setComprobanteArchivo(leido);
+    } catch (err) {
+      setErrorComprobante(err?.message || 'No se pudo leer la imagen.');
+      setComprobanteArchivo(null);
+    } finally {
+      setLeyendoComprobante(false);
+      e.target.value = '';
+    }
+  };
+
+  const construirComprobante = () => {
+    const url = comprobanteUrl.trim();
+    if (url && !urlComprobanteValida(url)) return null;
+    if (!url && !comprobanteArchivo) return null;
+    return {
+      url,
+      dataUrl: comprobanteArchivo?.dataUrl || '',
+      nombreArchivo: comprobanteArchivo?.nombreArchivo || (url ? 'enlace-comprobante' : ''),
+    };
+  };
+
+  const comprobanteValido = () => {
+    const url = comprobanteUrl.trim();
+    if (url && !urlComprobanteValida(url)) {
+      setErrorComprobante('El enlace del comprobante debe iniciar con http:// o https://');
+      return false;
+    }
+    return true;
+  };
+
   // ---------- Mensaje de factura para WhatsApp ----------
-  const construirMensajeFactura = (numeroPedido) => {
+  const construirMensajeFactura = (numeroPedido, comprobante = null) => {
     const metodo = METODOS_PAGO.find((m) => m.id === datos.metodoPago)?.label || datos.metodoPago;
+    let enlaceSeguimiento = '#/perfil';
+    try {
+      enlaceSeguimiento = `${window.location.origin}${window.location.pathname}#/perfil?pedido=${encodeURIComponent(
+        numeroPedido
+      )}`;
+    } catch {
+      /* se usa el hash relativo */
+    }
     let msg = '🧾 *FACTURA / PEDIDO - BytesGames*\n';
     msg += '━━━━━━━━━━━━━━━━━\n\n';
     msg += `Factura N.º: ${numeroPedido}\n`;
-    msg += 'Estado: En proceso (pendiente de verificación)\n\n';
+    msg += 'Estado: Pago por verificar (pendiente de verificación)\n\n';
     msg += '👤 *DATOS DEL CLIENTE*\n';
     msg += `Nombre: ${datos.nombre} ${datos.apellido}\n`;
     msg += `Correo: ${datos.correo}\n`;
     msg += `Teléfono: ${datos.telefono}\n`;
+    if (datos.documento.trim()) msg += `Documento: ${datos.documento.trim()}\n`;
     msg += `País: ${datos.pais}\n`;
-    msg += `Método de pago: ${metodo}\n\n`;
+    msg += `Método de pago: ${metodo}\n`;
+    if (referencia.trim()) msg += `Referencia: ${referencia.trim()}\n\n`;
+    else msg += '\n';
     msg += '🎮 *PRODUCTOS*\n';
 
     items.forEach((item, i) => {
@@ -198,12 +383,30 @@ const CarritoCheckout = () => {
     });
 
     msg += `\n━━━━━━━━━━━━━━━━━\n`;
+    msg += '💵 *DESGLOSE*\n';
+    if (ahorroCatalogoUSD > 0) {
+      msg += `Precio original: ${formatear(subtotalOriginalUSD)}\n`;
+      msg += `Ahorro por promociones: − ${formatear(ahorroCatalogoUSD)}\n`;
+    }
+    if (descuentoUSD > 0) {
+      msg += `Cupón${cupon?.codigo ? ` (${cupon.codigo})` : ''}: − ${formatear(descuentoUSD)}\n`;
+    }
     msg += `💰 *TOTAL: ${formatear(totalUSD)}* (${totalUnidades} ${
       totalUnidades === 1 ? 'producto' : 'productos'
     })\n`;
+    if (selectedCurrency.code !== 'USD') {
+      msg += `Moneda: ${selectedCurrency.code} · Tasa: 1 USD = ${selectedCurrency.factor.toLocaleString(
+        'en-US',
+        { maximumFractionDigits: 4 }
+      )} ${selectedCurrency.code}\n`;
+    } else {
+      msg += 'Moneda: USD\n';
+    }
     if (totalGB > 0) msg += `💾 *PESO TOTAL EN DISCO: ${formatearGB(totalGB)}*\n`;
-    msg += `Moneda: ${selectedCurrency.code}\n\n`;
-    msg += '¡Gracias por tu compra!';
+    if (comprobante?.url) msg += `🧾 Comprobante: ${comprobante.url}\n`;
+    else if (comprobante?.dataUrl) msg += '🧾 Comprobante: captura adjunta en la web\n';
+    msg += `\n🔎 Seguimiento de tu pedido: ${enlaceSeguimiento}\n`;
+    msg += '\n¡Gracias por tu compra!';
     return msg;
   };
 
@@ -227,6 +430,10 @@ const CarritoCheckout = () => {
       });
       return;
     }
+    if (!comprobanteValido()) {
+      setAvisoFactura({ tipo: 'error', texto: errorComprobante || 'Revisa el comprobante.' });
+      return;
+    }
 
     confirmandoRef.current = true;
     setGuardandoCompra(true);
@@ -235,18 +442,32 @@ const CarritoCheckout = () => {
     const numeroPedido = generarIdOrden();
     const metodo = METODOS_PAGO.find((m) => m.id === datos.metodoPago)?.label || datos.metodoPago;
     const ahoraISO = new Date().toISOString();
+    const comprobante = construirComprobante();
+    const clienteDatos = {
+      nombre: datos.nombre.trim(),
+      apellido: datos.apellido.trim(),
+      correo: datos.correo.trim(),
+      telefono: datos.telefono.trim(),
+      pais: datos.pais,
+      documento: datos.documento.trim(),
+    };
 
     try {
       const resultado = await crearPedido(usuario.uid, {
         numero: numeroPedido,
-        cliente: {
-          nombre: datos.nombre.trim(),
-          apellido: datos.apellido.trim(),
-          correo: datos.correo.trim(),
-          telefono: datos.telefono.trim(),
-          pais: datos.pais,
-        },
+        cliente: clienteDatos,
         items,
+        subtotalOriginalUSD,
+        ahorroCatalogoUSD,
+        descuentoUSD,
+        cupon: cupon
+          ? {
+              codigo: cupon.codigo,
+              tipo: cupon.tipo,
+              valor: cupon.valor,
+              descripcion: cupon.descripcion || etiquetaValorCupon(cupon),
+            }
+          : null,
         totalUSD,
         totalTexto: formatear(totalUSD),
         moneda: selectedCurrency,
@@ -254,22 +475,55 @@ const CarritoCheckout = () => {
         totalGB,
         metodo,
         metodoId: datos.metodoPago,
-        referencia: '',
-        concepto: 'Pedido confirmado en la tienda',
+        referencia: referencia.trim(),
+        concepto: `Pago con ${metodoPagoSeleccionado}`,
         pago: {
           ...obtenerDatosPago(),
           fecha: ahoraISO,
         },
+        comprobante,
         fechaPagoISO: ahoraISO,
         origen: 'web',
       });
       const numeroFinal = resultado.numero || numeroPedido;
-      const mensaje = construirMensajeFactura(numeroFinal);
+      const mensaje = construirMensajeFactura(numeroFinal, comprobante);
+
+      guardarDatosLocales({
+        ...clienteDatos,
+        metodoPago: datos.metodoPago,
+      });
+
+      const pedidoGuardado = {
+        ...(resultado.pedido || {}),
+        id: resultado.id,
+        numero: numeroFinal,
+        comprobante,
+        referencia: referencia.trim(),
+      };
       setPedidoConfirmado({
         id: resultado.id,
         numero: numeroFinal,
         whatsappUrl: urlWhatsApp(mensaje),
+        pedido: pedidoGuardado,
       });
+
+      registrarEventoAnalitica('pedido_creado', {
+        carritoId,
+        uid: usuario.uid,
+        items: totalUnidades,
+        totalUSD,
+        pedidoId: resultado.id,
+        numero: numeroFinal,
+      }).catch(() => {});
+      if (comprobante) {
+        registrarEventoAnalitica('pago_comprobante', {
+          carritoId,
+          uid: usuario.uid,
+          totalUSD,
+          pedidoId: resultado.id,
+          numero: numeroFinal,
+        }).catch(() => {});
+      }
     } catch (e) {
       setAvisoFactura({
         tipo: 'error',
@@ -287,10 +541,34 @@ const CarritoCheckout = () => {
     window.open(pedidoConfirmado.whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
+  const descargarFactura = async () => {
+    if (!pedidoConfirmado?.pedido) return;
+    setAvisoFactura(null);
+    try {
+      await generarFacturaPDF(pedidoConfirmado.pedido);
+    } catch (err) {
+      setAvisoFactura({
+        tipo: 'error',
+        texto: err?.message || 'No se pudo generar la factura PDF.',
+      });
+    }
+  };
+
+  const irAlPerfilPedido = () => {
+    if (!pedidoConfirmado?.numero) {
+      navigate('/perfil');
+      return;
+    }
+    navigate(`/perfil?pedido=${encodeURIComponent(pedidoConfirmado.numero)}`);
+  };
+
   const vaciarYSalir = () => {
     clearCart();
     navigate('/');
   };
+
+  const mostrarDesglose = ahorroCatalogoUSD > 0 || descuentoUSD > 0 || Boolean(cupon);
+  const comprobanteVistaPrevia = comprobanteArchivo?.dataUrl || '';
 
   // ---------- Render ----------
   return (
@@ -330,73 +608,172 @@ const CarritoCheckout = () => {
                     const pesoRegalo = resolverPesoRegaloItem(item);
                     const pesoUnitario = resolverPesoUnitarioItem(item);
                     const pesoLinea = pesoTotalItem(item);
+                    const tieneAhorro = Number(item.precioOriginalUSD) > Number(item.precioUSD);
                     return (
-                    <div className="carrito-item" key={item.key}>
-                      <div className="carrito-item-portadas">
-                        <img src={item.image} alt={item.title} className="carrito-item-img" />
-                        {item.regalo && (
-                          <div className="carrito-item-regalo">
-                            {portadaRegalo && (
-                              <img
-                                src={portadaRegalo}
-                                alt={`Regalo: ${item.regalo}`}
-                                className="carrito-item-img carrito-item-img-regalo"
-                              />
-                            )}
-                            <span className="carrito-regalo-texto">REGALO</span>
-                          </div>
-                        )}
-                      </div>
-                      <div className="carrito-item-info">
-                        <h3>{item.title}</h3>
-                        <ul className="carrito-item-specs">
-                          {item.plataforma && <li>Plataforma: {item.plataforma}</li>}
-                          {item.consola && <li>Consola/Launcher: {item.consola}</li>}
-                          {item.tipo && (
-                            <li>
-                              {item.tipo}: {item.opcion}
-                            </li>
-                          )}
-                          {item.idioma && <li>Idioma: {item.idioma}</li>}
-                          {item.regalo && <li>Regalo: {item.regalo}</li>}
-                          {Number.isFinite(pesoUnitario) && (
-                            <li className="carrito-item-peso">
-                              Peso: {formatearGB(pesoUnitario)}
-                              {Number.isFinite(pesoRegalo) && Number.isFinite(pesoJuego) && (
-                                <span className="carrito-item-peso-regalo">
-                                  {' '}(juego {formatearGB(pesoJuego)} + regalo {formatearGB(pesoRegalo)})
-                                </span>
+                      <div className="carrito-item" key={item.key}>
+                        <div className="carrito-item-portadas">
+                          <img src={item.image} alt={item.title} className="carrito-item-img" />
+                          {item.regalo && (
+                            <div className="carrito-item-regalo">
+                              {portadaRegalo && (
+                                <img
+                                  src={portadaRegalo}
+                                  alt={`Regalo: ${item.regalo}`}
+                                  className="carrito-item-img carrito-item-img-regalo"
+                                />
                               )}
-                              {item.cantidad > 1 && Number.isFinite(pesoLinea) && (
-                                <span className="carrito-item-peso-cantidad">
-                                  {' '}× {item.cantidad} = <strong>{formatearGB(pesoLinea)}</strong>
-                                </span>
-                              )}
-                            </li>
+                              <span className="carrito-regalo-texto">REGALO</span>
+                            </div>
                           )}
-                        </ul>
-                        <p className="carrito-item-precio">{formatear(item.precioUSD)}</p>
-                      </div>
-                      <div className="carrito-item-controles">
-                        <div className="carrito-cantidad">
-                          <button onClick={() => updateCantidad(item.key, item.cantidad - 1)}>−</button>
-                          <span>{item.cantidad}</span>
-                          <button onClick={() => updateCantidad(item.key, item.cantidad + 1)}>+</button>
                         </div>
-                        <button className="carrito-quitar" onClick={() => removeItem(item.key)}>
-                          Quitar
-                        </button>
+                        <div className="carrito-item-info">
+                          <h3>{item.title}</h3>
+                          <ul className="carrito-item-specs">
+                            {item.plataforma && <li>Plataforma: {item.plataforma}</li>}
+                            {item.consola && <li>Consola/Launcher: {item.consola}</li>}
+                            {item.tipo && (
+                              <li>
+                                {item.tipo}: {item.opcion}
+                              </li>
+                            )}
+                            {item.idioma && <li>Idioma: {item.idioma}</li>}
+                            {item.regalo && <li>Regalo: {item.regalo}</li>}
+                            {Number.isFinite(pesoUnitario) && (
+                              <li className="carrito-item-peso">
+                                Peso: {formatearGB(pesoUnitario)}
+                                {Number.isFinite(pesoRegalo) && Number.isFinite(pesoJuego) && (
+                                  <span className="carrito-item-peso-regalo">
+                                    {' '}(juego {formatearGB(pesoJuego)} + regalo {formatearGB(pesoRegalo)})
+                                  </span>
+                                )}
+                                {item.cantidad > 1 && Number.isFinite(pesoLinea) && (
+                                  <span className="carrito-item-peso-cantidad">
+                                    {' '}× {item.cantidad} = <strong>{formatearGB(pesoLinea)}</strong>
+                                  </span>
+                                )}
+                              </li>
+                            )}
+                          </ul>
+                          <p className="carrito-item-precio">
+                            {tieneAhorro && (
+                              <span className="carrito-item-precio-original">
+                                {formatear(item.precioOriginalUSD)}
+                              </span>
+                            )}
+                            {formatear(item.precioUSD)}
+                          </p>
+                        </div>
+                        <div className="carrito-item-controles">
+                          <div className="carrito-cantidad">
+                            <button onClick={() => updateCantidad(item.key, item.cantidad - 1)}>−</button>
+                            <span>{item.cantidad}</span>
+                            <button onClick={() => updateCantidad(item.key, item.cantidad + 1)}>+</button>
+                          </div>
+                          <button className="carrito-quitar" onClick={() => removeItem(item.key)}>
+                            Quitar
+                          </button>
+                        </div>
                       </div>
-                    </div>
                     );
                   })}
                 </div>
 
-                <div className="carrito-total checkout-total">
-                  <span>
-                    Total ({totalUnidades} {totalUnidades === 1 ? 'producto' : 'productos'}):
-                  </span>
-                  <strong>{formatear(totalUSD)}</strong>
+                {errores.items && (
+                  <p className="checkout-error" role="alert">
+                    ⚠️ {errores.items}
+                  </p>
+                )}
+
+                <form className="carrito-cupon checkout-cupon" onSubmit={manejarAplicarCupon}>
+                  {cupon ? (
+                    <div className="carrito-cupon-aplicado">
+                      <div>
+                        <strong>🏷️ Cupón {cupon.codigo}</strong>
+                        <span>
+                          {cupon.descripcion || etiquetaValorCupon(cupon)} · −{formatear(descuentoUSD)}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        className="carrito-cupon-quitar"
+                        onClick={() => {
+                          quitarCupon();
+                          setErrorCupon('');
+                        }}
+                      >
+                        Quitar
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="carrito-cupon-fila">
+                        <input
+                          type="text"
+                          value={codigoCupon}
+                          onChange={(e) => {
+                            setCodigoCupon(e.target.value.toUpperCase());
+                            setErrorCupon('');
+                          }}
+                          placeholder="Código de cupón o promoción 2x1"
+                          aria-label="Código de cupón"
+                          disabled={validandoCupon}
+                        />
+                        <button type="submit" disabled={validandoCupon}>
+                          {validandoCupon ? 'Validando…' : 'Aplicar cupón'}
+                        </button>
+                      </div>
+                      {errorCupon && (
+                        <span className="carrito-cupon-error" role="alert">
+                          ⚠️ {errorCupon}
+                        </span>
+                      )}
+                    </>
+                  )}
+                </form>
+
+                <div className="checkout-desglose">
+                  {ahorroCatalogoUSD > 0 && (
+                    <>
+                      <div className="checkout-desglose-fila">
+                        <span>Precio original</span>
+                        <span>{formatear(subtotalOriginalUSD)}</span>
+                      </div>
+                      <div className="checkout-desglose-fila checkout-desglose-ahorro">
+                        <span>Ahorro por promociones del catálogo</span>
+                        <span>− {formatear(ahorroCatalogoUSD)}</span>
+                      </div>
+                    </>
+                  )}
+                  {mostrarDesglose && (
+                    <div className="checkout-desglose-fila">
+                      <span>Subtotal</span>
+                      <span>{formatear(subtotalUSD)}</span>
+                    </div>
+                  )}
+                  {descuentoUSD > 0 && (
+                    <div className="checkout-desglose-fila checkout-desglose-ahorro">
+                      <span>Cupón {cupon?.codigo ? `(${cupon.codigo})` : ''}</span>
+                      <span>− {formatear(descuentoUSD)}</span>
+                    </div>
+                  )}
+                  <div className="checkout-desglose-fila checkout-desglose-total">
+                    <span>
+                      Total ({totalUnidades} {totalUnidades === 1 ? 'producto' : 'productos'})
+                    </span>
+                    <strong>{formatear(totalUSD)}</strong>
+                  </div>
+                  {selectedCurrency.code !== 'USD' && (
+                    <div className="checkout-desglose-tasa">
+                      <span>
+                        Tasa de cambio: 1 USD ={' '}
+                        {selectedCurrency.factor.toLocaleString('en-US', {
+                          maximumFractionDigits: 4,
+                        })}{' '}
+                        {selectedCurrency.code}
+                      </span>
+                      <span>Total en USD: {totalUSD.toFixed(2)}</span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="carrito-peso-total checkout-peso-total">
@@ -475,20 +852,33 @@ const CarritoCheckout = () => {
                 </div>
               </div>
 
-              <div className="checkout-campo">
-                <label>País *</label>
-                <select
-                  value={datos.pais}
-                  onChange={(e) => cambiarDato('pais', e.target.value)}
-                >
-                  <option value="">Selecciona tu país</option>
-                  {PAISES.map((pais) => (
-                    <option key={pais} value={pais}>
-                      {pais}
-                    </option>
-                  ))}
-                </select>
-                {errores.pais && <span className="checkout-error">{errores.pais}</span>}
+              <div className="checkout-campo-row">
+                <div className="checkout-campo">
+                  <label>País *</label>
+                  <select
+                    value={datos.pais}
+                    onChange={(e) => cambiarDato('pais', e.target.value)}
+                  >
+                    <option value="">Selecciona tu país</option>
+                    {PAISES.map((pais) => (
+                      <option key={pais} value={pais}>
+                        {pais}
+                      </option>
+                    ))}
+                  </select>
+                  {errores.pais && <span className="checkout-error">{errores.pais}</span>}
+                </div>
+                <div className="checkout-campo">
+                  <label>Documento / Cédula (opcional)</label>
+                  <input
+                    type="text"
+                    value={datos.documento}
+                    onChange={(e) => cambiarDato('documento', e.target.value)}
+                    placeholder="Ej: V-12345678"
+                    maxLength={25}
+                  />
+                  {errores.documento && <span className="checkout-error">{errores.documento}</span>}
+                </div>
               </div>
 
               <div className="checkout-campo">
@@ -510,7 +900,14 @@ const CarritoCheckout = () => {
                     </label>
                   ))}
                 </div>
+                {errores.metodoPago && (
+                  <span className="checkout-error">{errores.metodoPago}</span>
+                )}
               </div>
+
+              <p className="checkout-datos-guardados">
+                💾 Guardamos tus datos para rellenar automáticamente tu próxima compra.
+              </p>
 
               <div className="checkout-resumen-mini">
                 <span>
@@ -557,6 +954,11 @@ const CarritoCheckout = () => {
                 <li>
                   <span>Teléfono:</span> {datos.telefono}
                 </li>
+                {datos.documento.trim() && (
+                  <li>
+                    <span>Documento:</span> {datos.documento.trim()}
+                  </li>
+                )}
                 <li>
                   <span>País:</span> {datos.pais}
                 </li>
@@ -573,16 +975,47 @@ const CarritoCheckout = () => {
                   </li>
                 )}
               </ul>
-              <div className="carrito-total">
-                <span>Total:</span>
-                <strong>{formatear(totalUSD)}</strong>
-              </div>
-              {totalGB > 0 && (
-                <div className="carrito-peso-total">
-                  <span>Peso total en disco:</span>
-                  <strong>{formatearGB(totalGB)}</strong>
+
+              <div className="checkout-desglose checkout-desglose-final">
+                {ahorroCatalogoUSD > 0 && (
+                  <>
+                    <div className="checkout-desglose-fila">
+                      <span>Precio original</span>
+                      <span>{formatear(subtotalOriginalUSD)}</span>
+                    </div>
+                    <div className="checkout-desglose-fila checkout-desglose-ahorro">
+                      <span>Ahorro por promociones del catálogo</span>
+                      <span>− {formatear(ahorroCatalogoUSD)}</span>
+                    </div>
+                  </>
+                )}
+                {mostrarDesglose && (
+                  <div className="checkout-desglose-fila">
+                    <span>Subtotal</span>
+                    <span>{formatear(subtotalUSD)}</span>
+                  </div>
+                )}
+                {descuentoUSD > 0 && (
+                  <div className="checkout-desglose-fila checkout-desglose-ahorro">
+                    <span>Cupón {cupon?.codigo ? `(${cupon.codigo})` : ''}</span>
+                    <span>− {formatear(descuentoUSD)}</span>
+                  </div>
+                )}
+                <div className="checkout-desglose-fila checkout-desglose-total">
+                  <span>Total:</span>
+                  <strong>{formatear(totalUSD)}</strong>
                 </div>
-              )}
+                {selectedCurrency.code !== 'USD' && (
+                  <div className="checkout-desglose-tasa">
+                    <span>
+                      Tasa: 1 USD ={' '}
+                      {selectedCurrency.factor.toLocaleString('en-US', { maximumFractionDigits: 4 })}{' '}
+                      {selectedCurrency.code}
+                    </span>
+                    <span>Total en USD: {totalUSD.toFixed(2)}</span>
+                  </div>
+                )}
+              </div>
             </div>
 
             <div className="checkout-pago-info">
@@ -627,6 +1060,81 @@ const CarritoCheckout = () => {
               )}
             </div>
 
+            {!pedidoConfirmado && (
+              <div className="checkout-comprobante">
+                <h3>Referencia y comprobante de pago</h3>
+                <p className="checkout-comprobante-intro">
+                  Opcional pero recomendado: agrega la referencia de tu pago o una captura para que
+                  el gestor verifique tu pedido más rápido. También puedes completarlo luego desde
+                  tu perfil.
+                </p>
+                <div className="checkout-campo-row">
+                  <div className="checkout-campo">
+                    <label htmlFor="checkout-referencia">Referencia de pago</label>
+                    <input
+                      id="checkout-referencia"
+                      type="text"
+                      value={referencia}
+                      onChange={(e) => setReferencia(e.target.value)}
+                      placeholder="Ej: 0012345678"
+                      maxLength={80}
+                      disabled={guardandoCompra}
+                    />
+                  </div>
+                  <div className="checkout-campo">
+                    <label htmlFor="checkout-comprobante-url">Enlace del comprobante</label>
+                    <input
+                      id="checkout-comprobante-url"
+                      type="url"
+                      value={comprobanteUrl}
+                      onChange={(e) => {
+                        setComprobanteUrl(e.target.value);
+                        setErrorComprobante('');
+                      }}
+                      placeholder="https://…"
+                      disabled={guardandoCompra || leyendoComprobante}
+                    />
+                  </div>
+                </div>
+                <div className="checkout-comprobante-archivo">
+                  <label htmlFor="checkout-comprobante-archivo">
+                    O adjunta una captura (JPG, PNG o WebP)
+                  </label>
+                  <input
+                    id="checkout-comprobante-archivo"
+                    type="file"
+                    accept="image/*"
+                    onChange={manejarArchivoComprobante}
+                    disabled={guardandoCompra || leyendoComprobante}
+                  />
+                  {leyendoComprobante && <span>Procesando imagen…</span>}
+                  {comprobanteArchivo && (
+                    <div className="checkout-comprobante-preview">
+                      {comprobanteVistaPrevia && (
+                        <img src={comprobanteVistaPrevia} alt="Comprobante de pago" />
+                      )}
+                      <div>
+                        <span>{comprobanteArchivo.nombreArchivo}</span>
+                        <button
+                          type="button"
+                          className="checkout-boton-secundario"
+                          onClick={() => setComprobanteArchivo(null)}
+                          disabled={guardandoCompra}
+                        >
+                          Quitar captura
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                  {errorComprobante && (
+                    <p className="checkout-error" role="alert">
+                      ⚠️ {errorComprobante}
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
+
             {pedidoConfirmado ? (
               <div className="checkout-confirmado" role="status">
                 <div className="checkout-confirmado-cabecera">
@@ -636,14 +1144,15 @@ const CarritoCheckout = () => {
                   <div>
                     <h3>Pedido {pedidoConfirmado.numero} registrado</h3>
                     <p>
-                      Estado: <strong>En proceso</strong>. El gestor ya recibió tu pedido en el
-                      panel interno.
+                      Estado: <strong>Pago por verificar</strong>. El gestor ya recibió tu pedido
+                      en el panel interno.
                     </p>
                   </div>
                 </div>
                 <p className="checkout-confirmado-texto">
                   Envía la factura por WhatsApp para agilizar la verificación de tu pago. También
-                  puedes consultar el estado en tu perfil.
+                  puedes descargar tu factura en PDF y seguir el estado en tiempo real desde tu
+                  perfil.
                 </p>
                 <div className="checkout-confirmado-acciones">
                   <button
@@ -656,7 +1165,14 @@ const CarritoCheckout = () => {
                   <button
                     type="button"
                     className="checkout-boton-secundario"
-                    onClick={() => navigate('/perfil')}
+                    onClick={descargarFactura}
+                  >
+                    📄 Descargar factura PDF
+                  </button>
+                  <button
+                    type="button"
+                    className="checkout-boton-secundario"
+                    onClick={irAlPerfilPedido}
                   >
                     Ver mi pedido en el perfil
                   </button>
@@ -675,13 +1191,13 @@ const CarritoCheckout = () => {
                   type="button"
                   className="checkout-boton-principal checkout-boton-confirmar"
                   onClick={confirmarPedido}
-                  disabled={guardandoCompra}
+                  disabled={guardandoCompra || leyendoComprobante}
                 >
                   {guardandoCompra ? 'Registrando pedido…' : 'Confirmar pedido'}
                 </button>
                 <p className="checkout-confirmar-nota">
-                  Al confirmar, tu pedido queda registrado como “En proceso” y aparece en el panel
-                  interno del gestor. No se realiza ningún cobro automático.
+                  Al confirmar, tu pedido queda registrado como “Pago por verificar” y aparece en el
+                  panel interno del gestor. No se realiza ningún cobro automático.
                 </p>
                 <button
                   type="button"

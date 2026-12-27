@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useAuth } from '../../context/AuthContext';
 import { actualizarPerfil, obtenerUsuario } from '../../services/baseDatos';
 import {
+  actualizarComprobantePedido,
   convertirMs,
   fechaPagoMsPedido,
   mensajeErrorFirestore,
@@ -10,8 +11,10 @@ import {
   solicitarReembolso,
   suscribirPedidosUsuario,
 } from '../../services/pedidos';
+import { generarFacturaPDF } from '../../services/facturaPdf';
 import {
   MOTIVOS_REEMBOLSO,
+  PASOS_SEGUIMIENTO,
   normalizarEstado,
   obtenerInfoEstado,
   obtenerMotivoReembolso,
@@ -25,22 +28,28 @@ import {
   formatearUSD,
   resumenItemsPedido,
 } from '../../utils/pedidos';
-import { useNavigate } from 'react-router-dom';
+import { leerComprobanteArchivo, urlComprobanteValida } from '../../utils/comprobante';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import './PerfilUsuario.css';
 
 // ============================================================
 //  PERFIL DEL USUARIO
 //  - Datos personalizables (nombre, país, teléfono, bio)
 //  - Historial de compras en tiempo real (Firestore: pedidos)
-//    · En proceso / Compra exitosa / Reembolso en proceso /
-//      Reembolso exitoso
-//  - Botón para solicitar reembolso con motivos frecuentes
-//  - Botón cerrar sesión
+//    · Pago por verificar / Pago confirmado / En entrega /
+//      Entregado / Reembolso en proceso / Reembolso exitoso
+//  - Seguimiento paso a paso, factura PDF, comprobante de pago,
+//    desglose de precios, cupón y tasa de cambio
+//  - Solicitud de reembolso con motivos frecuentes
 // ============================================================
+
+const ESTADOS_EN_PROCESO = ['pago_por_verificar', 'en_proceso', 'pago_confirmado', 'en_entrega'];
 
 const PerfilUsuario = () => {
   const { usuario, esGoogle, esInvitado, cerrarSesion, actualizarSesion, configurado } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const pedidoParam = searchParams.get('pedido') || '';
   const { listo: fbListo, usuario: fbUsuario } = useFirebaseAuthUsuario();
   // Solo se consulta Firestore cuando la sesión real de Firebase ya está
   // restaurada y coincide con el usuario de la tienda.
@@ -57,6 +66,9 @@ const PerfilUsuario = () => {
   const [cargaLegacy, setCargaLegacy] = useState(true);
   const [errorHistorial, setErrorHistorial] = useState('');
   const [mensajeHistorial, setMensajeHistorial] = useState('');
+  const [avisoPdf, setAvisoPdf] = useState(null);
+  const [pdfCargandoId, setPdfCargandoId] = useState('');
+  const [pedidoResaltado, setPedidoResaltado] = useState('');
 
   // Modal de solicitud de reembolso
   const [pedidoReembolso, setPedidoReembolso] = useState(null);
@@ -64,6 +76,14 @@ const PerfilUsuario = () => {
   const [motivoTexto, setMotivoTexto] = useState(MOTIVOS_REEMBOLSO[0].texto);
   const [enviandoReembolso, setEnviandoReembolso] = useState(false);
   const [errorReembolso, setErrorReembolso] = useState('');
+
+  // Modal de comprobante de pago
+  const [pedidoComprobante, setPedidoComprobante] = useState(null);
+  const [compUrl, setCompUrl] = useState('');
+  const [compArchivo, setCompArchivo] = useState(null);
+  const [leyendoComp, setLeyendoComp] = useState(false);
+  const [guardandoComp, setGuardandoComp] = useState(false);
+  const [errorComp, setErrorComp] = useState('');
 
   // Carga datos del usuario
   useEffect(() => {
@@ -187,8 +207,8 @@ const PerfilUsuario = () => {
     return compras.reduce(
       (acc, pedido) => {
         const estado = normalizarEstado(pedido.estado);
-        if (estado === 'en_proceso') acc.enProceso += 1;
-        else if (estado === 'completado') acc.comprasExitosas += 1;
+        if (ESTADOS_EN_PROCESO.includes(estado)) acc.enProceso += 1;
+        else if (estado === 'entregado' || estado === 'completado') acc.comprasExitosas += 1;
         else if (estado === 'reembolso_en_proceso') acc.reembolsosEnProceso += 1;
         else if (estado === 'reembolsado') acc.reembolsosExitosos += 1;
         return acc;
@@ -199,15 +219,43 @@ const PerfilUsuario = () => {
 
   const cargandoCompras = esGoogle && configurado && (!sesionFirebaseLista || cargaNube || cargaLegacy);
 
-  // Bloquea el scroll del fondo mientras el modal de reembolso está abierto
+  // Resalta el pedido indicado en la URL (#/perfil?pedido=BG-...)
   useEffect(() => {
-    if (!pedidoReembolso) return undefined;
+    if (!pedidoParam || cargandoCompras || compras.length === 0) return undefined;
+    const encontrado = compras.find(
+      (pedido) =>
+        String(pedido.numero || '') === pedidoParam ||
+        String(pedido.id || '') === pedidoParam ||
+        String(pedido.id || '').replace(/^legacy_/, '') === pedidoParam
+    );
+    if (!encontrado) {
+      setPedidoResaltado('');
+      return undefined;
+    }
+    setPedidoResaltado(String(encontrado.id));
+    const temporizador = setTimeout(() => {
+      const elemento = document.getElementById(`perfil-pedido-${encontrado.id}`);
+      if (elemento && typeof elemento.scrollIntoView === 'function') {
+        elemento.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 250);
+    return () => clearTimeout(temporizador);
+  }, [pedidoParam, compras, cargandoCompras]);
+
+  // Bloquea el scroll del fondo mientras algún modal está abierto
+  useEffect(() => {
+    if (!pedidoReembolso && !pedidoComprobante) return undefined;
     const anterior = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const alPulsarTecla = (e) => {
-      if (e.key === 'Escape' && !enviandoReembolso) {
+      if (e.key !== 'Escape') return;
+      if (pedidoReembolso && !enviandoReembolso) {
         setPedidoReembolso(null);
         setErrorReembolso('');
+      }
+      if (pedidoComprobante && !guardandoComp) {
+        setPedidoComprobante(null);
+        setErrorComp('');
       }
     };
     document.addEventListener('keydown', alPulsarTecla);
@@ -215,7 +263,7 @@ const PerfilUsuario = () => {
       document.body.style.overflow = anterior;
       document.removeEventListener('keydown', alPulsarTecla);
     };
-  }, [pedidoReembolso, enviandoReembolso]);
+  }, [pedidoReembolso, pedidoComprobante, enviandoReembolso, guardandoComp]);
 
   const manejarCambio = (e) => {
     const { name, value } = e.target;
@@ -242,6 +290,92 @@ const PerfilUsuario = () => {
   const salir = async () => {
     await cerrarSesion();
     navigate('/');
+  };
+
+  // ---------- Factura PDF ----------
+  const descargarFactura = async (pedido) => {
+    if (pdfCargandoId) return;
+    setAvisoPdf(null);
+    setPdfCargandoId(String(pedido.id));
+    try {
+      await generarFacturaPDF(pedido);
+      setAvisoPdf({ tipo: 'ok', texto: 'Factura PDF generada correctamente.' });
+    } catch (err) {
+      setAvisoPdf({
+        tipo: 'error',
+        texto: err?.message || 'No se pudo generar la factura PDF.',
+      });
+    } finally {
+      setPdfCargandoId('');
+    }
+  };
+
+  // ---------- Comprobante de pago ----------
+  const abrirComprobante = (pedido) => {
+    const actual = pedido.comprobante || {};
+    setPedidoComprobante(pedido);
+    setCompUrl(actual.url || '');
+    setCompArchivo(null);
+    setErrorComp('');
+    setMensajeHistorial('');
+    setAvisoPdf(null);
+  };
+
+  const cerrarComprobante = () => {
+    if (guardandoComp || leyendoComp) return;
+    setPedidoComprobante(null);
+    setErrorComp('');
+  };
+
+  const elegirArchivoComprobante = async (e) => {
+    const archivo = e.target.files?.[0];
+    if (!archivo) return;
+    setErrorComp('');
+    setLeyendoComp(true);
+    try {
+      const leido = await leerComprobanteArchivo(archivo);
+      setCompArchivo(leido);
+    } catch (err) {
+      setErrorComp(err?.message || 'No se pudo leer la imagen.');
+      setCompArchivo(null);
+    } finally {
+      setLeyendoComp(false);
+      e.target.value = '';
+    }
+  };
+
+  const guardarComprobante = async (e) => {
+    e.preventDefault();
+    if (!pedidoComprobante || guardandoComp) return;
+    const url = compUrl.trim();
+    if (url && !urlComprobanteValida(url)) {
+      setErrorComp('El enlace debe iniciar con http:// o https://');
+      return;
+    }
+    const actual = pedidoComprobante.comprobante || {};
+    const dataUrl = compArchivo?.dataUrl || (url ? '' : actual.dataUrl || '');
+    if (!url && !dataUrl) {
+      setErrorComp('Indica una URL o adjunta una captura del comprobante.');
+      return;
+    }
+    setGuardandoComp(true);
+    setErrorComp('');
+    try {
+      await actualizarComprobantePedido(pedidoComprobante, {
+        url,
+        dataUrl,
+        nombreArchivo:
+          compArchivo?.nombreArchivo || (url ? 'enlace-comprobante' : actual.nombreArchivo || ''),
+      });
+      setPedidoComprobante(null);
+      setMensajeHistorial(
+        `Comprobante guardado para el pedido ${pedidoComprobante.numero || pedidoComprobante.id}.`
+      );
+    } catch (err) {
+      setErrorComp(mensajeErrorFirestore(err, 'actualización del comprobante'));
+    } finally {
+      setGuardandoComp(false);
+    }
   };
 
   // ---------- Reembolsos ----------
@@ -443,6 +577,17 @@ const PerfilUsuario = () => {
               ✅ {mensajeHistorial}
             </p>
           )}
+          {avisoPdf && (
+            <p
+              className={`perfil-mensaje ${
+                avisoPdf.tipo === 'error' ? 'perfil-mensaje-error' : 'perfil-mensaje-exito'
+              }`}
+              role={avisoPdf.tipo === 'error' ? 'alert' : 'status'}
+            >
+              {avisoPdf.tipo === 'error' ? '⚠️ ' : '✅ '}
+              {avisoPdf.texto}
+            </p>
+          )}
           {errorHistorial && (
             <p className="perfil-mensaje perfil-mensaje-error" role="alert">
               ⚠️ {errorHistorial}
@@ -456,6 +601,7 @@ const PerfilUsuario = () => {
           ) : (
             <ul className="perfil-lista-compras">
               {compras.map((c) => {
+                const estadoNorm = normalizarEstado(c.estado);
                 const info = obtenerInfoEstado(c.estado);
                 const rechazado = reembolsoFueRechazado(c);
                 const reembolso = c.reembolso;
@@ -463,6 +609,34 @@ const PerfilUsuario = () => {
                 const titulos = resumenItemsPedido(c);
                 const monto = formatearMontoPedido(c);
                 const fecha = formatearFechaMs(fechaPagoMsPedido(c));
+                const resaltado = String(c.id) === pedidoResaltado;
+                const esReembolso = estadoNorm === 'reembolso_en_proceso' || estadoNorm === 'reembolsado';
+                const pasoActual = info.paso || 0;
+                const comprobante = c.comprobante || null;
+                const tieneComprobante = Boolean(
+                  comprobante && (comprobante.url || comprobante.dataUrl || comprobante.nombreArchivo)
+                );
+                const compReembolso = reembolso?.comprobanteReembolso || null;
+                const subtotalOriginalUSD =
+                  Number(c.subtotalOriginalUSD) ||
+                  (Array.isArray(c.items)
+                    ? c.items.reduce(
+                        (suma, item) =>
+                          suma +
+                          (Number(item.precioOriginalUSD) || Number(item.precioUSD) || 0) *
+                            (Number(item.cantidad) || 1),
+                        0
+                      )
+                    : 0) ||
+                  Number(c.totalUSD) ||
+                  0;
+                const descuentoUSD = Number(c.descuentoUSD) || 0;
+                const ahorroCatalogoUSD =
+                  Number(c.ahorroCatalogoUSD) ||
+                  Math.max(0, subtotalOriginalUSD - descuentoUSD - (Number(c.totalUSD) || 0));
+                const moneda = c.moneda || { code: 'USD', symbol: '$ ', factor: 1 };
+                const mostrarDesglose =
+                  ahorroCatalogoUSD > 0 || descuentoUSD > 0 || Boolean(c.cupon) || Boolean(comprobante);
                 const fechaSolicitud = reembolso
                   ? convertirMs(reembolso.fechaSolicitudMs) ||
                     convertirMs(reembolso.fechaSolicitudISO)
@@ -475,7 +649,13 @@ const PerfilUsuario = () => {
                   : 0;
 
                 return (
-                  <li key={c.id} className={`perfil-compra perfil-compra-${info.tono}`}>
+                  <li
+                    key={c.id}
+                    id={`perfil-pedido-${c.id}`}
+                    className={`perfil-compra perfil-compra-${info.tono} ${
+                      resaltado ? 'perfil-compra-resaltada' : ''
+                    }`}
+                  >
                     <div className="perfil-compra-cabecera">
                       <div className="perfil-compra-info">
                         <div className="perfil-compra-etiquetas">
@@ -501,7 +681,7 @@ const PerfilUsuario = () => {
                       </div>
                       <div className="perfil-compra-datos">
                         <span className="perfil-compra-monto">{monto}</span>
-                        {c.moneda?.code && c.moneda.code !== 'USD' && (
+                        {moneda.code && moneda.code !== 'USD' && (
                           <span className="perfil-compra-ref">≈ {formatearUSD(c.totalUSD)} USD</span>
                         )}
                         {c.referencia && (
@@ -509,6 +689,104 @@ const PerfilUsuario = () => {
                         )}
                       </div>
                     </div>
+
+                    {/* ---------- Seguimiento paso a paso ---------- */}
+                    {pasoActual > 0 && !esReembolso && (
+                      <ol className="perfil-pasos" aria-label="Seguimiento del pedido">
+                        {PASOS_SEGUIMIENTO.map((paso, indice) => {
+                          const numeroPaso = indice + 1;
+                          const finalizado = pasoActual > numeroPaso || pasoActual >= 4;
+                          const actual = !finalizado && pasoActual === numeroPaso;
+                          return (
+                            <li
+                              key={paso.id}
+                              className={`perfil-paso ${
+                                finalizado ? 'perfil-paso-completado' : ''
+                              } ${actual ? 'perfil-paso-actual' : ''}`}
+                            >
+                              <span className="perfil-paso-marca" aria-hidden="true">
+                                {finalizado ? '✓' : numeroPaso}
+                              </span>
+                              <span className="perfil-paso-etiqueta">{paso.etiqueta}</span>
+                            </li>
+                          );
+                        })}
+                      </ol>
+                    )}
+
+                    {/* ---------- Desglose de precio, cupón y tasa ---------- */}
+                    {(mostrarDesglose || (moneda.code && moneda.code !== 'USD')) && (
+                      <div className="perfil-desglose">
+                        {ahorroCatalogoUSD > 0 && (
+                          <>
+                            <div className="perfil-desglose-fila">
+                              <span>Precio original</span>
+                              <span>{formatearUSD(subtotalOriginalUSD)}</span>
+                            </div>
+                            <div className="perfil-desglose-fila perfil-desglose-ahorro">
+                              <span>Ahorro por promociones</span>
+                              <span>− {formatearUSD(ahorroCatalogoUSD)}</span>
+                            </div>
+                          </>
+                        )}
+                        {descuentoUSD > 0 && (
+                          <div className="perfil-desglose-fila perfil-desglose-ahorro">
+                            <span>
+                              Cupón {c.cupon?.codigo ? `(${c.cupon.codigo})` : ''}
+                              {c.cupon?.descripcion ? ` · ${c.cupon.descripcion}` : ''}
+                            </span>
+                            <span>− {formatearUSD(descuentoUSD)}</span>
+                          </div>
+                        )}
+                        <div className="perfil-desglose-fila perfil-desglose-total">
+                          <span>Total</span>
+                          <strong>{monto}</strong>
+                        </div>
+                        {moneda.code && moneda.code !== 'USD' && (
+                          <div className="perfil-desglose-tasa">
+                            <span>
+                              Tasa: 1 USD ={' '}
+                              {(Number(moneda.factor) || 1).toLocaleString('en-US', {
+                                maximumFractionDigits: 4,
+                              })}{' '}
+                              {moneda.code}
+                            </span>
+                            <span>Total en USD: {formatearUSD(c.totalUSD)}</span>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* ---------- Comprobante de pago ---------- */}
+                    {tieneComprobante && (
+                      <div className="perfil-comprobante">
+                        <span className="perfil-comprobante-etiqueta">🧾 Comprobante de pago:</span>
+                        {comprobante.url && (
+                          <a
+                            href={comprobante.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="perfil-comprobante-enlace"
+                          >
+                            Ver enlace
+                          </a>
+                        )}
+                        {comprobante.dataUrl && (
+                          <a
+                            href={comprobante.dataUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="perfil-comprobante-miniatura"
+                            title="Abrir captura del comprobante"
+                          >
+                            <img src={comprobante.dataUrl} alt="Comprobante de pago" />
+                          </a>
+                        )}
+                        {!comprobante.url && !comprobante.dataUrl && comprobante.nombreArchivo && (
+                          <span>{comprobante.nombreArchivo}</span>
+                        )}
+                      </div>
+                    )}
 
                     {reembolso && (
                       <div className={`perfil-reembolso perfil-reembolso-${reembolso.estado || 'en_proceso'}`}>
@@ -538,10 +816,46 @@ const PerfilUsuario = () => {
                             verás “Reembolso exitoso” o volverá a “Compra exitosa”.
                           </p>
                         )}
+                        {reembolso.motivoResolucion && (
+                          <p className="perfil-reembolso-respuesta">
+                            <span>Resolución:</span> {reembolso.motivoResolucion}
+                          </p>
+                        )}
                         {reembolso.respuestaGestor && (
                           <p className="perfil-reembolso-respuesta">
                             <span>Respuesta del gestor:</span> {reembolso.respuestaGestor}
                           </p>
+                        )}
+                        {reembolso.aprobadoPor && (
+                          <p className="perfil-reembolso-linea">
+                            <span>Gestionado por:</span> {reembolso.aprobadoPor}
+                          </p>
+                        )}
+                        {compReembolso && (compReembolso.url || compReembolso.dataUrl) && (
+                          <div className="perfil-reembolso-comprobante">
+                            <span>Comprobante del reembolso:</span>
+                            {compReembolso.url && (
+                              <a
+                                href={compReembolso.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="perfil-comprobante-enlace"
+                              >
+                                Ver comprobante
+                              </a>
+                            )}
+                            {compReembolso.dataUrl && (
+                              <a
+                                href={compReembolso.dataUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="perfil-comprobante-miniatura"
+                                title="Abrir comprobante del reembolso"
+                              >
+                                <img src={compReembolso.dataUrl} alt="Comprobante del reembolso" />
+                              </a>
+                            )}
+                          </div>
                         )}
                         {fechaResolucion > 0 && (
                           <small className="perfil-reembolso-fecha">
@@ -553,23 +867,173 @@ const PerfilUsuario = () => {
 
                     <div className="perfil-compra-pie">
                       <p className="perfil-compra-descripcion">{info.descripcion}</p>
-                      {puedeReembolsar && (
+                      <div className="perfil-compra-acciones">
                         <button
                           type="button"
-                          className="perfil-boton-reembolso"
-                          onClick={() => abrirReembolso(c)}
+                          className="perfil-boton-secundario"
+                          onClick={() => descargarFactura(c)}
+                          disabled={Boolean(pdfCargandoId)}
                         >
-                          {rechazado ? 'Solicitar reembolso nuevamente' : 'Solicitar reembolso'}
+                          {pdfCargandoId === String(c.id)
+                            ? 'Generando PDF…'
+                            : '📄 Descargar factura PDF'}
                         </button>
-                      )}
+                        {!c.legacy && (
+                          <button
+                            type="button"
+                            className="perfil-boton-secundario"
+                            onClick={() => abrirComprobante(c)}
+                          >
+                            {tieneComprobante
+                              ? '🧾 Actualizar comprobante'
+                              : '🧾 Agregar comprobante'}
+                          </button>
+                        )}
+                        {puedeReembolsar && (
+                          <button
+                            type="button"
+                            className="perfil-boton-reembolso"
+                            onClick={() => abrirReembolso(c)}
+                          >
+                            {rechazado ? 'Solicitar reembolso nuevamente' : 'Solicitar reembolso'}
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </li>
                 );
               })}
             </ul>
           )}
+
+          {pedidoParam && !cargandoCompras && compras.length > 0 && !pedidoResaltado && (
+            <p className="perfil-texto perfil-aviso-pedido">
+              No encontramos el pedido <strong>{pedidoParam}</strong> en tu historial.
+            </p>
+          )}
         </div>
       </div>
+
+      {/* ---------- Modal de comprobante de pago ---------- */}
+      {pedidoComprobante &&
+        createPortal(
+          <div className="perfil-modal-overlay" onClick={cerrarComprobante} role="presentation">
+            <div
+              className="perfil-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="comprobante-titulo"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="perfil-modal-cabecera">
+                <div>
+                  <span className="perfil-modal-eyebrow">COMPROBANTE DE PAGO</span>
+                  <h2 id="comprobante-titulo">
+                    Pedido {pedidoComprobante.numero || pedidoComprobante.id}
+                  </h2>
+                  <p>
+                    {resumenItemsPedido(pedidoComprobante)} ·{' '}
+                    <strong>{formatearMontoPedido(pedidoComprobante)}</strong>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="perfil-modal-cerrar"
+                  onClick={cerrarComprobante}
+                  aria-label="Cerrar comprobante"
+                  disabled={guardandoComp || leyendoComp}
+                >
+                  ✕
+                </button>
+              </div>
+
+              <form className="perfil-modal-form" onSubmit={guardarComprobante}>
+                <p className="perfil-modal-aviso">
+                  📎 Adjunta una URL o una captura de tu comprobante para que el gestor verifique tu
+                  pago más rápido.
+                </p>
+
+                <div className="perfil-campo">
+                  <label htmlFor="perfil-comp-url">Enlace del comprobante</label>
+                  <input
+                    id="perfil-comp-url"
+                    type="url"
+                    value={compUrl}
+                    onChange={(e) => {
+                      setCompUrl(e.target.value);
+                      setErrorComp('');
+                    }}
+                    placeholder="https://…"
+                    disabled={guardandoComp || leyendoComp}
+                  />
+                </div>
+
+                <div className="perfil-campo">
+                  <label htmlFor="perfil-comp-archivo">
+                    O adjunta una captura (JPG, PNG o WebP)
+                  </label>
+                  <input
+                    id="perfil-comp-archivo"
+                    type="file"
+                    accept="image/*"
+                    onChange={elegirArchivoComprobante}
+                    disabled={guardandoComp || leyendoComp}
+                  />
+                  {leyendoComp && <span className="perfil-contador">Procesando imagen…</span>}
+                </div>
+
+                {(compArchivo?.dataUrl || pedidoComprobante.comprobante?.dataUrl) && (
+                  <div className="perfil-comp-vista">
+                    <img
+                      src={compArchivo?.dataUrl || pedidoComprobante.comprobante.dataUrl}
+                      alt="Vista previa del comprobante"
+                    />
+                    <span>
+                      {compArchivo?.nombreArchivo ||
+                        pedidoComprobante.comprobante?.nombreArchivo ||
+                        'Captura adjunta'}
+                    </span>
+                    {compArchivo && (
+                      <button
+                        type="button"
+                        className="perfil-boton perfil-boton-cancelar"
+                        onClick={() => setCompArchivo(null)}
+                        disabled={guardandoComp}
+                      >
+                        Quitar nueva captura
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                {errorComp && (
+                  <p className="perfil-mensaje perfil-mensaje-error" role="alert">
+                    ⚠️ {errorComp}
+                  </p>
+                )}
+
+                <div className="perfil-modal-acciones">
+                  <button
+                    type="button"
+                    className="perfil-boton perfil-boton-cancelar"
+                    onClick={cerrarComprobante}
+                    disabled={guardandoComp || leyendoComp}
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    className="perfil-boton perfil-boton-guardar"
+                    disabled={guardandoComp || leyendoComp}
+                  >
+                    {guardandoComp ? 'Guardando…' : 'Guardar comprobante'}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>,
+          document.body
+        )}
 
       {/* ---------- Modal de solicitud de reembolso ---------- */}
       {pedidoReembolso &&

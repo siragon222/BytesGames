@@ -20,8 +20,22 @@ import {
   where,
 } from 'firebase/firestore';
 import { db } from '../config/firebase';
-import { normalizarEstado, obtenerInfoEstado } from '../config/pedidos';
+import {
+  ESTADOS_PEDIDO,
+  ESTADOS_REEMBOLSABLES,
+  normalizarEstado,
+  obtenerInfoEstado,
+} from '../config/pedidos';
 import { TASAS_DOLAR } from '../config/tasasDolar';
+import { registrarBitacora } from './bitacora';
+import {
+  enviarCorreoEstadoPedido,
+  enviarCorreoPedidoCreado,
+  enviarCorreoReembolsoResuelto,
+  enviarCorreoSolicitudReembolso,
+  notificarAdminNuevoPedido,
+  notificarAdminReembolso,
+} from './correos';
 
 const requerirDb = () => {
   if (!db) throw new Error('Firebase no está configurado. Revisa GUIA-FIREBASE.md');
@@ -76,10 +90,12 @@ export const fechaPagoMsPedido = (pedido) =>
   convertirMs(pedido?.fechaCreacion) ||
   0;
 
-// Fecha en que el pedido entra a caja: cuando el gestor lo finaliza.
+// Fecha en que el pedido entra a caja: cuando el gestor lo entrega/finaliza.
 export const fechaVentaMsPedido = (pedido) =>
   convertirMs(pedido?.fechaCompletadoMs) ||
   convertirMs(pedido?.fechaCompletadoISO) ||
+  convertirMs(pedido?.fechaEntregaMs) ||
+  convertirMs(pedido?.fechaEntregaISO) ||
   fechaPagoMsPedido(pedido);
 
 // Fecha en que el reembolso sale de caja: cuando se aprueba/resuelve.
@@ -115,22 +131,27 @@ const limpiarParaFirestore = (valor) => {
   return valor;
 };
 
-const normalizarItem = (item = {}) => ({
-  key: String(item.key || ''),
-  gameId: String(item.gameId ?? ''),
-  title: String(item.title || item.nombre || 'Producto'),
-  nombre: String(item.nombre || item.title || 'Producto'),
-  image: typeof item.image === 'string' ? item.image : '',
-  plataforma: String(item.plataforma || ''),
-  consola: String(item.consola || ''),
-  tipo: String(item.tipo || ''),
-  opcion: String(item.opcion || ''),
-  idioma: String(item.idioma || ''),
-  regalo: String(item.regalo || ''),
-  precioUSD: Number(item.precioUSD) || 0,
-  cantidad: Math.max(1, Number(item.cantidad) || 1),
-  pesoGB: typeof item.pesoGB === 'number' ? item.pesoGB : null,
-});
+const normalizarItem = (item = {}) => {
+  const precioUSD = Number(item.precioUSD) || 0;
+  const precioOriginalUSD = Number(item.precioOriginalUSD) || precioUSD;
+  return {
+    key: String(item.key || ''),
+    gameId: String(item.gameId ?? ''),
+    title: String(item.title || item.nombre || 'Producto'),
+    nombre: String(item.nombre || item.title || 'Producto'),
+    image: typeof item.image === 'string' ? item.image : '',
+    plataforma: String(item.plataforma || ''),
+    consola: String(item.consola || ''),
+    tipo: String(item.tipo || ''),
+    opcion: String(item.opcion || ''),
+    idioma: String(item.idioma || ''),
+    regalo: String(item.regalo || ''),
+    precioUSD,
+    precioOriginalUSD: Math.max(precioOriginalUSD, precioUSD),
+    cantidad: Math.max(1, Number(item.cantidad) || 1),
+    pesoGB: typeof item.pesoGB === 'number' ? item.pesoGB : null,
+  };
+};
 
 const normalizarMoneda = (moneda) => {
   if (moneda && typeof moneda === 'object') {
@@ -145,6 +166,43 @@ const normalizarMoneda = (moneda) => {
   if (code === 'COP') return { code, symbol: 'COP ', factor: TASAS_DOLAR.COP };
   return { code: 'USD', symbol: '$ ', factor: 1 };
 };
+
+const normalizarComprobante = (comprobante) => {
+  if (!comprobante || typeof comprobante !== 'object') return null;
+  const url = String(comprobante.url || '').trim();
+  const dataUrl = typeof comprobante.dataUrl === 'string' ? comprobante.dataUrl : '';
+  const nombreArchivo = String(comprobante.nombreArchivo || '').trim();
+  if (!url && !dataUrl && !nombreArchivo) return null;
+  return {
+    url,
+    dataUrl,
+    nombreArchivo,
+    fechaISO: String(comprobante.fechaISO || new Date().toISOString()),
+  };
+};
+
+const construirEntradaHistorial = (estado, { adminEmail = '', nota = '', origen = 'sistema' } = {}) => {
+  const ahora = Date.now();
+  return {
+    estado,
+    etiqueta: obtenerInfoEstado(estado).etiqueta,
+    fechaISO: new Date(ahora).toISOString(),
+    fechaMs: ahora,
+    adminEmail: String(adminEmail || ''),
+    nota: String(nota || ''),
+    origen,
+  };
+};
+
+const datosClienteCompra = (cliente = {}, extra = {}) => ({
+  nombre: String(cliente.nombre || '').trim(),
+  apellido: String(cliente.apellido || '').trim(),
+  correo: String(cliente.correo || '').trim(),
+  telefono: String(cliente.telefono || '').trim(),
+  pais: String(cliente.pais || '').trim(),
+  documento: String(cliente.documento || '').trim(),
+  ...extra,
+});
 
 // ---------- Crear un pedido nuevo ----------
 export async function crearPedido(uid, datos = {}) {
@@ -162,6 +220,37 @@ export async function crearPedido(uid, datos = {}) {
   const numero = String(datos.numero || datos.id || generarIdOrden()).trim();
   const clienteDatos = datos.cliente && typeof datos.cliente === 'object' ? datos.cliente : {};
   const pagoDatos = datos.pago && typeof datos.pago === 'object' ? datos.pago : {};
+  const moneda = normalizarMoneda(datos.moneda);
+  const subtotalOriginalUSD =
+    Number(datos.subtotalOriginalUSD) ||
+    items.reduce((suma, i) => suma + i.precioOriginalUSD * i.cantidad, 0) ||
+    Number(datos.totalUSD) ||
+    0;
+  const descuentoUSD = Math.max(0, Number(datos.descuentoUSD) || 0);
+  const ahorroCatalogoUSD = Math.max(
+    0,
+    Number(datos.ahorroCatalogoUSD) ||
+      Math.max(0, subtotalOriginalUSD - descuentoUSD - (Number(datos.totalUSD) || 0))
+  );
+  const cupon =
+    datos.cupon && typeof datos.cupon === 'object' && datos.cupon.codigo
+      ? {
+          codigo: String(datos.cupon.codigo).toUpperCase(),
+          tipo: String(datos.cupon.tipo || ''),
+          valor: Number(datos.cupon.valor) || 0,
+          descripcion: String(datos.cupon.descripcion || ''),
+        }
+      : null;
+  const estadoInicial = 'pago_por_verificar';
+  const historialInicial = [
+    construirEntradaHistorial(estadoInicial, {
+      nota:
+        datos.cupon && cupon
+          ? `Pedido creado desde la tienda con cupón ${cupon.codigo}.`
+          : 'Pedido creado desde la tienda.',
+      origen: 'cliente',
+    }),
+  ];
 
   const pedido = {
     uid: String(uid),
@@ -171,12 +260,22 @@ export async function crearPedido(uid, datos = {}) {
       apellido: String(clienteDatos.apellido || '').trim(),
       correo: String(clienteDatos.correo || '').trim(),
       telefono: String(clienteDatos.telefono || '').trim(),
+      documento: String(clienteDatos.documento || '').trim(),
       pais: String(clienteDatos.pais || '').trim(),
     },
     items,
+    subtotalOriginalUSD,
+    ahorroCatalogoUSD,
+    descuentoUSD,
+    cupon,
     totalUSD: Number(datos.totalUSD) || 0,
     totalTexto: String(datos.totalTexto || ''),
-    moneda: normalizarMoneda(datos.moneda),
+    moneda,
+    tasaCambio: {
+      code: moneda.code,
+      symbol: moneda.symbol,
+      factor: moneda.factor,
+    },
     unidades,
     totalGB: Number(datos.totalGB) || 0,
     metodo: String(datos.metodo || ''),
@@ -193,13 +292,22 @@ export async function crearPedido(uid, datos = {}) {
       concepto: String(pagoDatos.concepto || datos.concepto || ''),
       fecha: String(pagoDatos.fecha || fechaPagoISO),
     },
+    comprobante: normalizarComprobante(datos.comprobante),
     origen: String(datos.origen || 'web'),
-    estado: 'en_proceso',
+    estado: estadoInicial,
+    historialEstados: historialInicial,
     reembolso: null,
+    asignadoA: '',
+    asignadoNombre: '',
+    fechaAsignacionISO: null,
+    fechaAsignacionMs: null,
+    notasInternas: [],
     fechaPagoISO,
     fechaPagoMs,
     fechaCompletadoISO: null,
     fechaCompletadoMs: null,
+    fechaEntregaISO: null,
+    fechaEntregaMs: null,
     fechaReembolsoISO: null,
     fechaReembolsoMs: null,
     gestionadoPor: '',
@@ -213,14 +321,37 @@ export async function crearPedido(uid, datos = {}) {
     fechaActualizacion: serverTimestamp(),
   });
 
-  // Contador del perfil (no es crítico si el doc de usuario aún no existe)
+  // Contador del perfil y datos guardados para próximas compras
   try {
-    await updateDoc(doc(base, 'usuarios', uid), { compras: increment(1) });
+    await updateDoc(doc(base, 'usuarios', uid), {
+      compras: increment(1),
+      datosCompra: datosClienteCompra(clienteDatos, {
+        metodoPago: String(datos.metodoId || ''),
+        actualizadoISO: fechaPagoISO,
+      }),
+    });
   } catch {
     /* se ignora */
   }
 
-  return { id: ref.id, numero };
+  const pedidoGuardado = { ...pedido, id: ref.id };
+  // Correos transaccionales y aviso al equipo (no bloquean la compra)
+  enviarCorreoPedidoCreado(pedidoGuardado).catch(() => {});
+  notificarAdminNuevoPedido(pedidoGuardado).catch(() => {});
+  registrarBitacora({
+    accion: 'pedido_creado',
+    entidad: 'pedido',
+    entidadId: ref.id,
+    pedidoId: ref.id,
+    numero,
+    descripcion: `Pedido ${numero} creado desde la tienda por ${pedido.cliente.nombre} ${pedido.cliente.apellido}`.trim(),
+    adminEmail: pedido.cliente.correo,
+    actorRol: 'cliente',
+    uid: String(uid),
+    meta: { totalUSD: pedido.totalUSD, metodo: pedido.metodo },
+  }).catch(() => {});
+
+  return { id: ref.id, numero, pedido: pedidoGuardado };
 }
 
 // ---------- Pedidos del usuario (tiempo real) ----------
@@ -268,9 +399,14 @@ const normalizarCompraLegacy = (compra) => {
       pais: String(compra.pais || ''),
     },
     items,
+    subtotalOriginalUSD: Number(compra.subtotalOriginalUSD) || Number(compra.totalUSD) || 0,
+    ahorroCatalogoUSD: Number(compra.ahorroCatalogoUSD) || 0,
+    descuentoUSD: Number(compra.descuentoUSD) || 0,
+    cupon: compra.cupon || null,
     totalUSD: Number(compra.totalUSD) || 0,
     totalTexto: String(compra.totalTexto || ''),
     moneda,
+    tasaCambio: moneda,
     unidades:
       Number(compra.unidades) || items.reduce((suma, item) => suma + item.cantidad, 0),
     totalGB: Number(compra.totalGB) || 0,
@@ -279,9 +415,13 @@ const normalizarCompraLegacy = (compra) => {
     referencia: String(compra.referencia || ''),
     concepto: '',
     pago: {},
+    comprobante: null,
     origen: 'legacy',
     estado,
+    historialEstados: [],
     reembolso: null,
+    notasInternas: [],
+    asignadoA: '',
     fechaPagoISO: fechaMs ? new Date(fechaMs).toISOString() : '',
     fechaPagoMs: fechaMs,
     fechaCompletadoISO: fechaMs ? new Date(fechaMs).toISOString() : '',
@@ -324,12 +464,28 @@ export function suscribirClientes(onData, onError) {
   );
 }
 
+// ---------- Comprobante de pago del cliente ----------
+export async function actualizarComprobantePedido(pedido, comprobante) {
+  const base = requerirDb();
+  if (!pedido?.id) throw new Error('Pedido inválido.');
+  const normalizado = normalizarComprobante({
+    ...comprobante,
+    fechaISO: new Date().toISOString(),
+  });
+  if (!normalizado) throw new Error('Indica una URL o adjunta una captura del comprobante.');
+  await updateDoc(doc(base, 'pedidos', pedido.id), {
+    comprobante: limpiarParaFirestore(normalizado),
+    fechaActualizacion: serverTimestamp(),
+  });
+  return normalizado;
+}
+
 // ---------- Solicitud de reembolso del cliente ----------
 export async function solicitarReembolso(pedido, datos = {}) {
   const base = requerirDb();
   if (!pedido?.id) throw new Error('Pedido inválido.');
   const estadoActual = normalizarEstado(pedido.estado);
-  if (!['en_proceso', 'completado'].includes(estadoActual)) {
+  if (!ESTADOS_REEMBOLSABLES.includes(estadoActual)) {
     throw new Error('Este pedido ya tiene un reembolso en gestión o ya fue reembolsado.');
   }
 
@@ -345,46 +501,205 @@ export async function solicitarReembolso(pedido, datos = {}) {
     fechaSolicitudISO: iso,
     fechaSolicitudMs: ahora,
     respuestaGestor: '',
+    motivoResolucion: '',
+    aprobadoPor: '',
+    comprobanteReembolso: null,
     fechaRespuestaISO: null,
     fechaRespuestaMs: null,
     fechaResolucionISO: null,
     fechaResolucionMs: null,
     resueltoPor: '',
   });
+  const historial = Array.isArray(pedido.historialEstados) ? pedido.historialEstados : [];
 
   await updateDoc(doc(base, 'pedidos', pedido.id), {
     estado: 'reembolso_en_proceso',
     reembolso,
+    historialEstados: [
+      ...historial,
+      construirEntradaHistorial('reembolso_en_proceso', {
+        nota: `Solicitud del cliente: ${reembolso.motivoLabel || 'reembolso'}.`,
+        origen: 'cliente',
+      }),
+    ],
     fechaActualizacion: serverTimestamp(),
   });
+
+  enviarCorreoSolicitudReembolso({ ...pedido, estado: 'reembolso_en_proceso', reembolso }).catch(
+    () => {}
+  );
+  notificarAdminReembolso({ ...pedido, estado: 'reembolso_en_proceso', reembolso }).catch(() => {});
+  registrarBitacora({
+    accion: 'solicitud_reembolso',
+    entidad: 'pedido',
+    entidadId: pedido.id,
+    pedidoId: pedido.id,
+    numero: pedido.numero || '',
+    descripcion: `El cliente solicitó reembolso del pedido ${pedido.numero || pedido.id}: ${
+      reembolso.motivoLabel || 'otro motivo'
+    }`,
+    adminEmail: pedido.cliente?.correo || '',
+    actorRol: 'cliente',
+    uid: pedido.uid || '',
+  }).catch(() => {});
 
   return reembolso;
 }
 
-// ---------- Gestión del administrador ----------
-export async function marcarPedidoCompletado(pedido, adminEmail = '') {
+// ---------- Flujo de verificación de pago (administrador) ----------
+export async function actualizarEstadoPedido(
+  pedido,
+  nuevoEstado,
+  { adminEmail = '', nota = '' } = {}
+) {
+  const base = requerirDb();
+  if (!pedido?.id) throw new Error('Pedido inválido.');
+  if (!ESTADOS_PEDIDO[nuevoEstado]) throw new Error('Estado de pedido inválido.');
+  if (['reembolso_en_proceso', 'reembolsado'].includes(nuevoEstado)) {
+    throw new Error('Los estados de reembolso se gestionan desde sus acciones propias.');
+  }
+
+  const ahora = Date.now();
+  const iso = new Date(ahora).toISOString();
+  const historial = Array.isArray(pedido.historialEstados) ? pedido.historialEstados : [];
+  const entrada = construirEntradaHistorial(nuevoEstado, {
+    adminEmail,
+    nota: String(nota || '').trim() || `Estado actualizado a ${obtenerInfoEstado(nuevoEstado).etiqueta}.`,
+    origen: 'gestor',
+  });
+
+  const cambios = {
+    estado: nuevoEstado,
+    historialEstados: [...historial, entrada],
+    gestionadoPor: String(adminEmail || ''),
+    fechaActualizacion: serverTimestamp(),
+  };
+  if (nuevoEstado === 'entregado' || nuevoEstado === 'completado') {
+    cambios.fechaCompletadoISO = iso;
+    cambios.fechaCompletadoMs = ahora;
+    cambios.fechaEntregaISO = iso;
+    cambios.fechaEntregaMs = ahora;
+  }
+  if (nuevoEstado === 'en_entrega') {
+    cambios.fechaEntregaISO = iso;
+    cambios.fechaEntregaMs = ahora;
+  }
+
+  await updateDoc(doc(base, 'pedidos', pedido.id), cambios);
+
+  const actualizado = { ...pedido, estado: nuevoEstado, historialEstados: [...historial, entrada] };
+  enviarCorreoEstadoPedido(actualizado, nuevoEstado, nota).catch(() => {});
+  registrarBitacora({
+    accion: 'cambio_estado',
+    entidad: 'pedido',
+    entidadId: pedido.id,
+    pedidoId: pedido.id,
+    numero: pedido.numero || '',
+    descripcion: `Pedido ${pedido.numero || pedido.id}: ${obtenerInfoEstado(
+      pedido.estado
+    ).etiqueta} → ${obtenerInfoEstado(nuevoEstado).etiqueta}`,
+    adminEmail,
+    actorRol: 'admin',
+    meta: { estadoAnterior: normalizarEstado(pedido.estado), estadoNuevo: nuevoEstado, nota },
+  }).catch(() => {});
+
+  return actualizado;
+}
+
+// Se conserva por compatibilidad con llamadas anteriores.
+export async function marcarPedidoCompletado(pedido, adminEmail = '', nota = '') {
+  return actualizarEstadoPedido(pedido, 'entregado', { adminEmail, nota });
+}
+
+export async function asignarPedido(pedido, { asignadoA = '', asignadoNombre = '', adminEmail = '' } = {}) {
   const base = requerirDb();
   if (!pedido?.id) throw new Error('Pedido inválido.');
   const ahora = Date.now();
-  const iso = new Date(ahora).toISOString();
+  const destino = String(asignadoA || '').trim();
   await updateDoc(doc(base, 'pedidos', pedido.id), {
-    estado: 'completado',
-    fechaCompletadoISO: iso,
-    fechaCompletadoMs: ahora,
-    gestionadoPor: String(adminEmail || ''),
+    asignadoA: destino,
+    asignadoNombre: destino ? String(asignadoNombre || destino) : '',
+    fechaAsignacionISO: destino ? new Date(ahora).toISOString() : null,
+    fechaAsignacionMs: destino ? ahora : null,
     fechaActualizacion: serverTimestamp(),
   });
+  registrarBitacora({
+    accion: 'asignar_pedido',
+    entidad: 'pedido',
+    entidadId: pedido.id,
+    pedidoId: pedido.id,
+    numero: pedido.numero || '',
+    descripcion: destino
+      ? `Pedido ${pedido.numero || pedido.id} asignado a ${destino}`
+      : `Pedido ${pedido.numero || pedido.id} quedó sin asignar`,
+    adminEmail,
+    actorRol: 'admin',
+    meta: { asignadoA: destino },
+  }).catch(() => {});
+  return destino;
 }
 
-export async function aprobarReembolso(pedido, { respuesta = '', adminEmail = '' } = {}) {
+export async function agregarNotaInterna(pedido, { texto = '', adminEmail = '' } = {}) {
   const base = requerirDb();
   if (!pedido?.id) throw new Error('Pedido inválido.');
+  const limpio = String(texto || '').trim();
+  if (limpio.length < 2) throw new Error('Escribe una nota interna antes de guardarla.');
+  const ahora = Date.now();
+  const notas = Array.isArray(pedido.notasInternas) ? pedido.notasInternas : [];
+  const nota = {
+    id: `nota_${ahora}_${Math.random().toString(36).slice(2, 6)}`,
+    texto: limpio,
+    autor: String(adminEmail || ''),
+    fechaISO: new Date(ahora).toISOString(),
+    fechaMs: ahora,
+  };
+  await updateDoc(doc(base, 'pedidos', pedido.id), {
+    notasInternas: [...notas, nota],
+    fechaActualizacion: serverTimestamp(),
+  });
+  registrarBitacora({
+    accion: 'nota_interna',
+    entidad: 'pedido',
+    entidadId: pedido.id,
+    pedidoId: pedido.id,
+    numero: pedido.numero || '',
+    descripcion: `Nota interna agregada al pedido ${pedido.numero || pedido.id}`,
+    adminEmail,
+    actorRol: 'admin',
+    meta: { nota: limpio.slice(0, 200) },
+  }).catch(() => {});
+  return nota;
+}
+
+// ---------- Reembolsos (doble control) ----------
+const normalizarComprobanteReembolso = (comprobante) => {
+  if (!comprobante || typeof comprobante !== 'object') return null;
+  const url = String(comprobante.url || '').trim();
+  const dataUrl = typeof comprobante.dataUrl === 'string' ? comprobante.dataUrl : '';
+  const nombreArchivo = String(comprobante.nombreArchivo || '').trim();
+  if (!url && !dataUrl && !nombreArchivo) return null;
+  return { url, dataUrl, nombreArchivo, fechaISO: new Date().toISOString() };
+};
+
+export async function aprobarReembolso(
+  pedido,
+  { respuesta = '', motivo = '', adminEmail = '', comprobante = null } = {}
+) {
+  const base = requerirDb();
+  if (!pedido?.id) throw new Error('Pedido inválido.');
+  const motivoLimpio = String(motivo || '').trim();
+  if (motivoLimpio.length < 5) {
+    throw new Error('El motivo de la resolución es obligatorio (mínimo 5 caracteres).');
+  }
   const ahora = Date.now();
   const iso = new Date(ahora).toISOString();
   const reembolsoActual = pedido.reembolso && typeof pedido.reembolso === 'object' ? pedido.reembolso : {};
   const reembolso = limpiarParaFirestore({
     ...reembolsoActual,
     estado: 'aprobado',
+    motivoResolucion: motivoLimpio,
+    aprobadoPor: String(adminEmail || ''),
+    comprobanteReembolso: normalizarComprobanteReembolso(comprobante),
     respuestaGestor:
       String(respuesta || '').trim() ||
       'Reembolso aprobado. El dinero será devuelto por el mismo método de pago utilizado.',
@@ -394,28 +709,60 @@ export async function aprobarReembolso(pedido, { respuesta = '', adminEmail = ''
     fechaResolucionMs: ahora,
     resueltoPor: String(adminEmail || ''),
   });
+  const historial = Array.isArray(pedido.historialEstados) ? pedido.historialEstados : [];
 
   await updateDoc(doc(base, 'pedidos', pedido.id), {
     estado: 'reembolsado',
     reembolso,
+    historialEstados: [
+      ...historial,
+      construirEntradaHistorial('reembolsado', {
+        adminEmail,
+        nota: `Reembolso aprobado. Motivo: ${motivoLimpio}`,
+        origen: 'gestor',
+      }),
+    ],
     fechaReembolsoISO: iso,
     fechaReembolsoMs: ahora,
     gestionadoPor: String(adminEmail || ''),
     fechaActualizacion: serverTimestamp(),
   });
+
+  const actualizado = { ...pedido, estado: 'reembolsado', reembolso };
+  enviarCorreoReembolsoResuelto(actualizado, 'aprobado').catch(() => {});
+  registrarBitacora({
+    accion: 'reembolso_aprobado',
+    entidad: 'pedido',
+    entidadId: pedido.id,
+    pedidoId: pedido.id,
+    numero: pedido.numero || '',
+    descripcion: `Reembolso aprobado del pedido ${pedido.numero || pedido.id}. Motivo: ${motivoLimpio}`,
+    adminEmail,
+    actorRol: 'admin',
+    meta: { motivo: motivoLimpio, montoUSD: Number(pedido.totalUSD) || 0, conComprobante: Boolean(reembolso.comprobanteReembolso) },
+  }).catch(() => {});
 }
 
-export async function rechazarReembolso(pedido, { respuesta = '', adminEmail = '' } = {}) {
+export async function rechazarReembolso(
+  pedido,
+  { respuesta = '', motivo = '', adminEmail = '' } = {}
+) {
   const base = requerirDb();
   if (!pedido?.id) throw new Error('Pedido inválido.');
+  const motivoLimpio = String(motivo || '').trim();
+  if (motivoLimpio.length < 5) {
+    throw new Error('Indica el motivo del rechazo (mínimo 5 caracteres).');
+  }
   const ahora = Date.now();
   const iso = new Date(ahora).toISOString();
   const reembolsoActual = pedido.reembolso && typeof pedido.reembolso === 'object' ? pedido.reembolso : {};
-  const estadoAnterior =
-    reembolsoActual.estadoAnterior === 'en_proceso' ? 'en_proceso' : 'completado';
+  const anterior = normalizarEstado(reembolsoActual.estadoAnterior || 'entregado');
+  const estadoAnterior = ESTADOS_REEMBOLSABLES.includes(anterior) ? anterior : 'entregado';
   const reembolso = limpiarParaFirestore({
     ...reembolsoActual,
     estado: 'rechazado',
+    motivoResolucion: motivoLimpio,
+    aprobadoPor: String(adminEmail || ''),
     respuestaGestor:
       String(respuesta || '').trim() ||
       'La solicitud de reembolso fue rechazada después de revisar el pedido.',
@@ -425,18 +772,49 @@ export async function rechazarReembolso(pedido, { respuesta = '', adminEmail = '
     fechaResolucionMs: null,
     resueltoPor: String(adminEmail || ''),
   });
+  const historial = Array.isArray(pedido.historialEstados) ? pedido.historialEstados : [];
 
   await updateDoc(doc(base, 'pedidos', pedido.id), {
     estado: estadoAnterior,
     reembolso,
+    historialEstados: [
+      ...historial,
+      construirEntradaHistorial(estadoAnterior, {
+        adminEmail,
+        nota: `Solicitud de reembolso rechazada. Motivo: ${motivoLimpio}`,
+        origen: 'gestor',
+      }),
+    ],
     gestionadoPor: String(adminEmail || ''),
     fechaActualizacion: serverTimestamp(),
   });
+
+  enviarCorreoReembolsoResuelto({ ...pedido, estado: estadoAnterior, reembolso }, 'rechazado').catch(
+    () => {}
+  );
+  registrarBitacora({
+    accion: 'reembolso_rechazado',
+    entidad: 'pedido',
+    entidadId: pedido.id,
+    pedidoId: pedido.id,
+    numero: pedido.numero || '',
+    descripcion: `Solicitud de reembolso rechazada para el pedido ${pedido.numero || pedido.id}. Motivo: ${motivoLimpio}`,
+    adminEmail,
+    actorRol: 'admin',
+    meta: { motivo: motivoLimpio, estadoRestaurado: estadoAnterior },
+  }).catch(() => {});
 }
 
-export async function reembolsarPedidoDirecto(pedido, { respuesta = '', adminEmail = '' } = {}) {
+export async function reembolsarPedidoDirecto(
+  pedido,
+  { respuesta = '', motivo = '', adminEmail = '', comprobante = null } = {}
+) {
   const base = requerirDb();
   if (!pedido?.id) throw new Error('Pedido inválido.');
+  const motivoLimpio = String(motivo || '').trim();
+  if (motivoLimpio.length < 5) {
+    throw new Error('El motivo del reembolso directo es obligatorio (mínimo 5 caracteres).');
+  }
   const ahora = Date.now();
   const iso = new Date(ahora).toISOString();
   const mensaje =
@@ -444,29 +822,56 @@ export async function reembolsarPedidoDirecto(pedido, { respuesta = '', adminEma
     'Reembolso emitido por el equipo de BytesGames. El dinero será devuelto por el mismo método de pago.';
   const reembolso = limpiarParaFirestore({
     estado: 'aprobado',
-    motivo: '',
+    motivo: motivoLimpio,
     categoria: 'gestor',
     motivoLabel: 'Reembolso gestionado por administración',
+    motivoResolucion: motivoLimpio,
     origen: 'gestor',
-    estadoAnterior: 'completado',
+    estadoAnterior: normalizarEstado(pedido.estado),
     fechaSolicitudISO: iso,
     fechaSolicitudMs: ahora,
     respuestaGestor: mensaje,
+    aprobadoPor: String(adminEmail || ''),
+    comprobanteReembolso: normalizarComprobanteReembolso(comprobante),
     fechaRespuestaISO: iso,
     fechaRespuestaMs: ahora,
     fechaResolucionISO: iso,
     fechaResolucionMs: ahora,
     resueltoPor: String(adminEmail || ''),
   });
+  const historial = Array.isArray(pedido.historialEstados) ? pedido.historialEstados : [];
 
   await updateDoc(doc(base, 'pedidos', pedido.id), {
     estado: 'reembolsado',
     reembolso,
+    historialEstados: [
+      ...historial,
+      construirEntradaHistorial('reembolsado', {
+        adminEmail,
+        nota: `Reembolso directo emitido. Motivo: ${motivoLimpio}`,
+        origen: 'gestor',
+      }),
+    ],
     fechaReembolsoISO: iso,
     fechaReembolsoMs: ahora,
     gestionadoPor: String(adminEmail || ''),
     fechaActualizacion: serverTimestamp(),
   });
+
+  enviarCorreoReembolsoResuelto({ ...pedido, estado: 'reembolsado', reembolso }, 'aprobado').catch(
+    () => {}
+  );
+  registrarBitacora({
+    accion: 'reembolso_directo',
+    entidad: 'pedido',
+    entidadId: pedido.id,
+    pedidoId: pedido.id,
+    numero: pedido.numero || '',
+    descripcion: `Reembolso directo emitido para el pedido ${pedido.numero || pedido.id}. Motivo: ${motivoLimpio}`,
+    adminEmail,
+    actorRol: 'admin',
+    meta: { motivo: motivoLimpio, montoUSD: Number(pedido.totalUSD) || 0, conComprobante: Boolean(reembolso.comprobanteReembolso) },
+  }).catch(() => {});
 }
 
 export const etiquetaEstadoPedido = (estado) => obtenerInfoEstado(estado).etiqueta;

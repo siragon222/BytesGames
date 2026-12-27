@@ -5,40 +5,115 @@
 // ============================================================
 
 export const ESTADOS_PEDIDO = {
+  pago_por_verificar: {
+    id: 'pago_por_verificar',
+    etiqueta: 'Pago por verificar',
+    tono: 'proceso',
+    paso: 1,
+    descripcion: 'Recibimos tu pedido. El gestor está verificando el pago.',
+  },
   en_proceso: {
     id: 'en_proceso',
     etiqueta: 'En proceso',
     tono: 'proceso',
-    descripcion: 'Pago recibido. El gestor está verificando el pedido.',
+    paso: 1,
+    descripcion: 'Pedido recibido. El gestor está revisando tu compra.',
+  },
+  pago_confirmado: {
+    id: 'pago_confirmado',
+    etiqueta: 'Pago confirmado',
+    tono: 'exito',
+    paso: 2,
+    descripcion: 'Tu pago fue verificado y confirmado por el gestor.',
+  },
+  en_entrega: {
+    id: 'en_entrega',
+    etiqueta: 'En proceso de entrega',
+    tono: 'exito',
+    paso: 3,
+    descripcion: 'Estamos preparando y entregando los datos de acceso de tu compra.',
+  },
+  entregado: {
+    id: 'entregado',
+    etiqueta: 'Entregado',
+    tono: 'exito',
+    paso: 4,
+    descripcion: 'Pedido entregado y finalizado con éxito.',
   },
   completado: {
     id: 'completado',
     etiqueta: 'Compra exitosa',
     tono: 'exito',
+    paso: 4,
     descripcion: 'Compra finalizada con éxito por el gestor.',
   },
   reembolso_en_proceso: {
     id: 'reembolso_en_proceso',
     etiqueta: 'Reembolso en proceso',
     tono: 'proceso',
+    paso: 0,
     descripcion: 'Solicitud de reembolso en revisión por el gestor.',
   },
   reembolsado: {
     id: 'reembolsado',
     etiqueta: 'Reembolso exitoso',
     tono: 'reembolso',
+    paso: 0,
     descripcion: 'Reembolso aprobado y procesado.',
   },
+};
+
+// Pasos visibles del seguimiento en el perfil del cliente.
+export const PASOS_SEGUIMIENTO = [
+  { id: 'recibido', etiqueta: 'Pedido recibido', estados: ['pago_por_verificar', 'en_proceso', 'pago_confirmado', 'en_entrega', 'entregado', 'completado'] },
+  { id: 'pago', etiqueta: 'Pago confirmado', estados: ['pago_confirmado', 'en_entrega', 'entregado', 'completado'] },
+  { id: 'entrega', etiqueta: 'En entrega', estados: ['en_entrega', 'entregado', 'completado'] },
+  { id: 'entregado', etiqueta: 'Entregado', estados: ['entregado', 'completado'] },
+];
+
+// Estados que ya cuentan como venta cobrada en caja.
+export const ESTADOS_VENTA = ['completado', 'entregado', 'reembolso_en_proceso', 'reembolsado'];
+
+// Estados "vivos" (aún no finalizados) que requieren atención del panel.
+export const ESTADOS_PENDIENTES = [
+  'pago_por_verificar',
+  'en_proceso',
+  'pago_confirmado',
+  'en_entrega',
+  'reembolso_en_proceso',
+];
+
+// Estados sobre los que el cliente puede pedir reembolso.
+export const ESTADOS_REEMBOLSABLES = [
+  'pago_por_verificar',
+  'en_proceso',
+  'pago_confirmado',
+  'en_entrega',
+  'entregado',
+  'completado',
+];
+
+// Siguiente paso natural del flujo de verificación de pago.
+export const SIGUIENTE_ESTADO = {
+  en_proceso: { estado: 'pago_confirmado', accion: 'Confirmar pago', texto: 'Pago verificado y confirmado' },
+  pago_por_verificar: { estado: 'pago_confirmado', accion: 'Confirmar pago', texto: 'Pago verificado y confirmado' },
+  pago_confirmado: { estado: 'en_entrega', accion: 'Iniciar entrega', texto: 'Pedido en proceso de entrega' },
+  en_entrega: { estado: 'entregado', accion: 'Marcar como entregado', texto: 'Pedido entregado al cliente' },
 };
 
 export const normalizarEstado = (estado) => {
   if (estado === 'pagado') return 'completado'; // pedidos antiguos
   if (ESTADOS_PEDIDO[estado]) return estado;
-  return 'en_proceso';
+  return 'pago_por_verificar';
 };
 
 export const obtenerInfoEstado = (estado) =>
-  ESTADOS_PEDIDO[normalizarEstado(estado)] || ESTADOS_PEDIDO.en_proceso;
+  ESTADOS_PEDIDO[normalizarEstado(estado)] || ESTADOS_PEDIDO.pago_por_verificar;
+
+export const esEstadoVenta = (estado) => ESTADOS_VENTA.includes(normalizarEstado(estado));
+
+export const esEstadoPendiente = (estado) =>
+  ESTADOS_PENDIENTES.includes(normalizarEstado(estado));
 
 export const reembolsoFueRechazado = (pedido) =>
   Boolean(pedido?.reembolso && pedido.reembolso.estado === 'rechazado');
@@ -46,7 +121,7 @@ export const reembolsoFueRechazado = (pedido) =>
 export const puedeSolicitarReembolso = (pedido) => {
   if (!pedido || pedido.legacy) return false;
   const estado = normalizarEstado(pedido.estado);
-  if (!['en_proceso', 'completado'].includes(estado)) return false;
+  if (ESTADOS_REEMBOLSABLES.includes(estado) === false) return false;
   return !(pedido.reembolso && pedido.reembolso.estado === 'en_proceso');
 };
 
@@ -85,6 +160,15 @@ export const MOTIVOS_REEMBOLSO = [
 
 export const obtenerMotivoReembolso = (id) =>
   MOTIVOS_REEMBOLSO.find((motivo) => motivo.id === id) || null;
+
+// ---------- Motivos internos para reembolsos directos ----------
+export const MOTIVOS_REEMBOLSO_GESTOR = [
+  'Pedido no disponible o sin stock',
+  'Pago duplicado confirmado por administración',
+  'Error de precio o de producto en el pedido',
+  'Solicitud atendida directamente por administración',
+  'Otro motivo (indicar en la respuesta al cliente)',
+];
 
 // ---------- Respuestas rápidas del gestor ----------
 export const RESPUESTAS_REEMBOLSO = {

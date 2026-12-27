@@ -7,6 +7,9 @@ Esta guía hace que funcionen:
 - ✅ **Historial de compras por usuario**
 - ✅ **Perfil personalizable** (nombre, país, teléfono, bio)
 - ✅ **Valoraciones en estrellas** de los juegos
+- ✅ **Checkout con cupones, comprobante de pago, factura PDF y seguimiento en tiempo real**
+- ✅ **Panel de gestión** con pedidos, clientes, catálogo, cupones, caja, plantillas de WhatsApp, bitácora y divisas
+- ✅ **Correos transaccionales encolados** (pedido creado, pago confirmado, reembolso resuelto) y **analítica de conversión**
 
 > ⏱️ Toma unos **10 minutos**. Es gratis (plan Spark) y no requiere tarjeta.
 
@@ -70,7 +73,9 @@ const firebaseConfig = {
 
 El archivo **`firestore.rules`** de la raíz del proyecto ya contiene las reglas actualizadas con los correos administradores (`siragon222@gmail.com` y `ochobytes11@gmail.com`). Cópialo tal cual en **Firestore → Rules** y pulsa **Publish**:
 
-```
+> ⚠️ **Importante:** los pedidos nuevos ahora nacen con estado `pago_por_verificar`. Si no publicas estas reglas actualizadas, Firestore rechazará las compras nuevas con `Missing or insufficient permissions`.
+
+```rules
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -104,28 +109,86 @@ service cloud.firestore {
 
       allow create: if request.auth != null
         && request.resource.data.uid == request.auth.uid
-        && request.resource.data.estado == 'en_proceso'
+        && request.resource.data.estado in ['pago_por_verificar', 'en_proceso']
         && request.resource.data.reembolso == null;
 
       allow update: if esAdmin() || (
         request.auth != null
         && resource.data.uid == request.auth.uid
         && request.resource.data.uid == resource.data.uid
-        && resource.data.estado in ['en_proceso', 'completado']
-        && request.resource.data.estado == 'reembolso_en_proceso'
-        && request.resource.data.reembolso != null
-        && request.resource.data.reembolso.estado == 'en_proceso'
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
-          ['estado', 'reembolso', 'fechaActualizacion']
+        && (
+          (
+            resource.data.estado in [
+              'pago_por_verificar',
+              'en_proceso',
+              'pago_confirmado',
+              'en_entrega',
+              'entregado',
+              'completado'
+            ]
+            && request.resource.data.estado == 'reembolso_en_proceso'
+            && request.resource.data.reembolso != null
+            && request.resource.data.reembolso.estado == 'en_proceso'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+              ['estado', 'reembolso', 'historialEstados', 'fechaActualizacion']
+            )
+          )
+          || (
+            request.resource.data.estado == resource.data.estado
+            && request.resource.data.reembolso == resource.data.reembolso
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+              ['comprobante', 'fechaActualizacion']
+            )
+          )
         )
       );
 
       allow delete: if esAdmin();
     }
 
-    match /configuracion/divisas {
+    match /configuracion/{docId} {
+      allow read: if docId == 'divisas' || esAdmin();
+      allow write: if esAdmin();
+    }
+
+    match /catalogo/{gameId} {
       allow read: if true;
       allow write: if esAdmin();
+    }
+
+    match /cupones/{codigo} {
+      allow get: if true;
+      allow list, write: if esAdmin();
+    }
+
+    match /bitacora/{entradaId} {
+      allow create: if request.auth != null && (
+        esAdmin()
+        || (
+          request.resource.data.actorRol == 'cliente'
+          && request.resource.data.uid == request.auth.uid
+        )
+      );
+      allow read, update, delete: if esAdmin();
+    }
+
+    match /analitica/{eventoId} {
+      allow create: if request.resource.data.tipo in [
+        'carrito_creado',
+        'checkout_paso',
+        'pedido_creado',
+        'pago_comprobante'
+      ];
+      allow read, update, delete: if esAdmin();
+    }
+
+    match /correos/{correoId} {
+      allow create: if request.auth != null;
+      allow read, update, delete: if esAdmin();
+    }
+
+    match /cierresCaja/{cierreId} {
+      allow read, create, update, delete: if esAdmin();
     }
 
     match /valoraciones/{juegoId} {
@@ -140,9 +203,14 @@ Esto significa:
 
 - Cada usuario solo ve **su perfil, sus compras y sus pedidos**.
 - Cualquier usuario **logueado** puede valorar con estrellas.
-- Solo el **administrador autorizado** puede leer todos los pedidos y clientes, y cambiar estados o resolver reembolsos.
-- Un cliente solo puede **crear su propio pedido** (siempre nace `en_proceso`) y **solicitar un reembolso** sobre sus propios pedidos.
-- Cualquier visitante puede **leer las tasas de cambio** (`configuracion/divisas`), pero solo el administrador puede modificarlas.
+- Solo el **administrador autorizado** puede leer todos los pedidos y clientes, y cambiar estados, asignar pedidos, escribir notas internas o resolver reembolsos.
+- Un cliente solo puede **crear su propio pedido** (nace `pago_por_verificar`), **actualizar el comprobante de pago** de su pedido y **solicitar un reembolso** sobre sus propios pedidos, sin tocar otros campos.
+- Cualquier visitante puede **leer las tasas de cambio** (`configuracion/divisas`) y los **overrides del catálogo** (`catalogo`), pero solo el administrador puede modificarlos.
+- Los cupones se pueden validar por código (`get`), pero solo el administrador puede listarlos, crearlos, editarlos o eliminarlos.
+- La **bitácora** admite altas de administradores y de clientes (solo sus propias acciones), pero solo el administrador puede leerla.
+- La **analítica** admite eventos anónimos de carritos/checkout y solo el administrador puede leerla.
+- Los **correos** se pueden encolar desde la app; solo el administrador puede leerlos. El envío real lo hace la extensión de Firebase si está instalada.
+- Los **cierres de caja** (`cierresCaja`) y las **plantillas de WhatsApp** (`configuracion/plantillasWhatsApp`) son exclusivos del administrador.
 
 ---
 
@@ -220,14 +288,21 @@ La ruta exacta se define en **`src/config/admin.js`** (`ADMIN_RUTA`). Para habil
 
 ### Qué incluye el panel
 
-- **Pedidos y facturas:** todos los pedidos en tiempo real (confirmados desde la tienda y enviados al panel interno, además de las facturas históricas de WhatsApp). Cada uno abre su factura completa y permite:
-  - **Finalizar compra con éxito** (`en_proceso` → `completado`).
-  - Aprobar o rechazar una **solicitud de reembolso** (`reembolso_en_proceso` → `reembolsado` o vuelve a `completado`).
-  - **Reembolsar directamente** un pedido completado.
-  - Escribir una respuesta al cliente (con respuestas rápidas predeterminadas) y abrir WhatsApp con el cliente.
-- **Clientes:** usuarios registrados con sus datos, número de pedidos, pedidos en proceso, compras exitosas, total neto y acceso directo a sus pedidos.
-- **Caja:** ventas cobradas, reembolsos pagados, neto en caja y ticket promedio, filtrables por **mes** y por **día**. Los pedidos en proceso se muestran aparte y no suman a caja hasta finalizarse.
-- **Divisas:** actualiza cuántos **bolívares (BS)** y **pesos colombianos (COP)** equivalen a 1 dólar (USD, moneda base). Las tasas se guardan en Firebase (`configuracion/divisas`) y toda la tienda las aplica en tiempo real.
+- **Dashboard:** métricas de ventas netas, pedidos totales, pendientes, reembolsos, ticket promedio, clientes y conversión de carritos, además del **embudo por pasos** (`carrito_creado`, `checkout_paso`, `pedido_creado`, `pago_comprobante`) con carritos abandonados por paso y distribución de pedidos por estado.
+- **Notificaciones en tiempo real:** campana en el encabezado y aviso flotante cuando entra un **pedido nuevo** o una **nueva solicitud de reembolso**; al pulsar, abre el pedido filtrado.
+- **Pedidos y facturas:** todos los pedidos en tiempo real. Incluye filtros por estado, método de pago, asignación, fechas y texto; exportación **CSV** y **PDF**; cada pedido abre su detalle con:
+  - Flujo de verificación de pago: `pago_por_verificar`/`en_proceso` → `pago_confirmado` → `en_entrega` → `entregado` (y transición manual a otro estado).
+  - **Asignación** de pedidos (lista sugerida con `ADMIN_EMAILS`), **notas internas** e historial de estados.
+  - Visualización del **comprobante de pago** (enlace o captura adjunta).
+  - Resolución de **reembolsos con doble control**: motivo obligatorio, respuesta al cliente, quién aprobó/rechazó y comprobante opcional del reembolso. También permite reembolsar directamente un pedido finalizado.
+  - **Plantillas rápidas de WhatsApp** editables con variables `{cliente}`, `{pedido}`, `{estado}`, `{total}`, `{productos}`, `{metodo}` y descarga de la factura en PDF.
+- **Clientes:** usuarios registrados con sus datos, documento, número de pedidos, pendientes, compras exitosas, total neto y acceso directo a sus pedidos.
+- **Catálogo:** oculta/muestra juegos, cambia stock, precio o si incluye regalo **sin tocar código**. Los cambios se guardan en `catalogo/{gameId}` y la tienda los aplica al instante.
+- **Cupones:** crea, edita, activa/desactiva y elimina cupones por **porcentaje**, **monto fijo USD** o **promoción 2x1** (`cupones/{CODIGO}`). Los usos se calculan desde los pedidos.
+- **Caja:** ventas cobradas, reembolsos pagados, neto en caja y ticket promedio, filtrables por **mes** y por **día**, con exportación CSV/PDF, **cierre de caja** guardado en `cierresCaja` (con observaciones y comparación de diferencias) e historial de cierres.
+- **Plantillas:** edición de las plantillas rápidas de WhatsApp con vista previa (`configuracion/plantillasWhatsApp`).
+- **Bitácora:** registro cronológico de acciones del panel y de clientes (cambios de estado, reembolsos, notas, asignaciones, catálogo, cupones, divisas, plantillas, cierres), con búsqueda, filtros y exportación CSV.
+- **Divisas:** actualiza cuántos **bolívares (BS)** y **pesos colombianos (COP)** equivalen a 1 dólar (USD, moneda base). Las tasas se guardan en Firebase (`configuracion/divisas`) y toda la tienda las aplica en tiempo real; cada actualización queda en la bitácora.
 
 ### Elegir la divisa desde la URL
 
@@ -241,19 +316,44 @@ También funciona con rutas del hash: `/#/carrito?divisa=COP`. Al cambiar la div
 
 ### Colecciones de Firestore
 
-- `usuarios` → lista de usuarios registrados (nombre, email, país, teléfono, bio, nº de compras)
+- `usuarios` → lista de usuarios registrados (nombre, email, país, teléfono, documento, bio, `datosCompra`, nº de compras)
 - `usuarios/{uid}/compras` → compras antiguas (se siguen mostrando como respaldo en el perfil)
-- `pedidos/{pedidoId}` → pedidos nuevos con factura completa, estado (`en_proceso`, `completado`, `reembolso_en_proceso`, `reembolsado`), datos del pago y objeto `reembolso`
+- `pedidos/{pedidoId}` → pedidos nuevos con factura completa: estado, items con precios/descuentos, `subtotalOriginalUSD`, `ahorroCatalogoUSD`, `descuentoUSD`, `cupon`, `moneda`, `referencia`, `comprobante`, `historialEstados`, `notasInternas`, `asignadoA`, `asignadoNombre` y objeto `reembolso` (`motivo`, `motivoResolucion`, `respuestaGestor`, `aprobadoPor`, `comprobanteReembolso`, `resueltoPor`, fechas)
 - `configuracion/divisas` → tasas vigentes `{ USD: 1, COP, BS, actualizadoPor, fechaActualizacion... }`
+- `configuracion/plantillasWhatsApp` → plantillas de WhatsApp por id + `actualizadoPor`/`actualizadoISO`
+- `catalogo/{gameId}` → overrides `{ oculto, stock, precio, regalo, titulo, actualizadoPor, fechaActualizacionISO }`
+- `cupones/{CODIGO}` → cupón `{ codigo, tipo, valor, activo, minimoUSD, descripcion, fechaExpiracionISO, ... }`
+- `bitacora/{id}` → acción, entidad, descripción, `adminEmail`/`uid`, `actorRol`, `numero`, `meta`, `fechaISO`, `fechaMs`
+- `analitica/{id}` → eventos anónimos `{ tipo, carritoId, paso, pasoNumero, uid, items, totalUSD, pedidoId, numero, fechaISO, fechaMs }`
+- `correos/{id}` → cola de correos con formato Trigger Email `{ to, message: { subject, html, text }, ... }`
+- `cierresCaja/{id}` → cierres de caja `{ tipo, clave, mes, dia, ventasUSD, reembolsosUSD, netoUSD, pedidos, reembolsosCantidad, ticketUSD, pendientesUSD, observaciones, cerradoPor, fechaISO, fechaMs }`
 - `valoraciones/{juegoId}` → `suma`, `total` y `votos` de cada juego
 
 ### Estados que ve el cliente en su perfil
 
-- **En proceso** → el gestor aún no finaliza el pedido.
-- **Compra exitosa** → el gestor lo finalizó con éxito.
-- **Reembolso en proceso** → el cliente envió la solicitud desde su historial.
-- **Reembolso exitoso** → el gestor aprobó el reembolso.
+- **Pago por verificar** (o **En proceso** en pedidos antiguos) → recibimos el pedido y el gestor está verificando el pago.
+- **Pago confirmado** → el pago fue verificado correctamente.
+- **En proceso de entrega** → estamos preparando la entrega.
+- **Entregado** (o **Compra exitosa** en pedidos antiguos) → compra finalizada con éxito.
+- **Reembolso en proceso** → el cliente envió la solicitud desde su perfil.
+- **Reembolso exitoso** → el gestor aprobó el reembolso (se muestra motivo, respuesta, quién aprobó y comprobante si existe).
 - Si el gestor rechaza la solicitud, el pedido vuelve a su estado anterior y el cliente ve la respuesta en su historial.
+
+### Correos transaccionales (opcional)
+
+La app **encola** correos en la colección `correos` con el formato de la extensión oficial **Trigger Email from Firestore**:
+
+- Pedido creado → aviso de recepción del pedido.
+- Pago confirmado → aviso de pago verificado.
+- Reembolso resuelto → aviso de aprobación/rechazo con la respuesta del gestor.
+
+Para enviarlos de verdad (opcional):
+
+1. En Firebase Console → **Extensions** → busca **Trigger Email from Firestore** → instala.
+2. Configura el bucket/colección de correos como `correos` (valor por defecto) y tu proveedor SMTP (por ejemplo SendGrid, Mailgun o Gmail).
+3. Sin la extensión, los correos quedan guardados en `correos` (solo visibles para el admin) y **no bloquean** la compra ni el panel.
+
+> 💡 La analítica (`analitica`) y los correos (`correos`) son **best-effort**: si Firestore rechaza permisos o falla la red, la compra y el panel siguen funcionando. Publica las reglas actualizadas para que se guarden correctamente.
 
 ---
 

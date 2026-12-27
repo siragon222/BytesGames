@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { games } from '../../WebLinks/DataBaseGames/GameDatabase';
+import { useCatalogo } from '../../context/CatalogoContext';
 import { plusCatalog } from '../../WebLinks/DataBaseGames/PlusCatalog';
 import { construirCatalogo, rutaDetalles } from './plusUtils';
 import { useNavigate } from 'react-router-dom';
@@ -7,8 +7,9 @@ import plusLogo from '../../assets/playstation-plus.svg';
 import './PlusHero.css';
 
 const PlusHero = () => {
+  const { games } = useCatalogo();
   const navigate = useNavigate();
-  const catalogo = useMemo(() => construirCatalogo(games, plusCatalog), []);
+  const catalogo = useMemo(() => construirCatalogo(games, plusCatalog), [games]);
 
   // Portadas reales para el collage: juegos del Plus que además
   // están a la venta en BytesGames.

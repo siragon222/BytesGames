@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { games } from '../../WebLinks/DataBaseGames/GameDatabase';
+import { useCatalogo } from '../../context/CatalogoContext';
 import { plusCatalog } from '../../WebLinks/DataBaseGames/PlusCatalog';
 import { construirCatalogo, normalizar, rutaDetalles } from './plusUtils';
 import './PlusCatalog.css';
@@ -45,13 +45,14 @@ const obtenerPaginas = (actual, total) => {
 };
 
 const PlusCatalog = () => {
+  const { games } = useCatalogo();
   const navigate = useNavigate();
   const resultadosRef = useRef(null);
   const [busqueda, setBusqueda] = useState('');
   const [plataforma, setPlataforma] = useState('todas');
   const [pagina, setPagina] = useState(1);
 
-  const catalogo = useMemo(() => construirCatalogo(games, plusCatalog), []);
+  const catalogo = useMemo(() => construirCatalogo(games, plusCatalog), [games]);
 
   const stats = useMemo(() => {
     const enTienda = catalogo.filter((juego) => juego.enTienda).length;

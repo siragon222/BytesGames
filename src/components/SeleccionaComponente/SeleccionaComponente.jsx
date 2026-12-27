@@ -10,8 +10,7 @@ import BuyIcon from '../../assets/buy.svg'; // Import the buy SVG
 import { CurrencyContext } from '../../context/CurrencyContext';
 import Countdown from '../Countdown'; // Import the new Countdown component
 import { useNavigate } from 'react-router-dom';
-import { games } from '../../WebLinks/DataBaseGames/GameDatabase';
-import { combos } from '../../WebLinks/DataBaseGames/CombosDatabase';
+import { useCatalogo } from '../../context/CatalogoContext';
 import ModalAlert from '../ModalAlert/ModalAlert'; // Import the new ModalAlert component
 import { useCart } from '../../context/CartContext'; // Carrito de compras
 import TrailerModal from '../TrailerModal/TrailerModal'; // Reproductor flotante de trailers
@@ -22,6 +21,7 @@ import { ofertaVigente } from '../../utils/discountDate';
 import { obtenerPesoGB, obtenerPesosProducto, formatearGB } from '../../utils/peso';
 
 const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { // Recibir game como prop y add onConsoleSelect prop
+  const { games, combos } = useCatalogo();
   const [selectedPlatform, setSelectedPlatform] = useState(null);
   const [selectedPlayStationConsole, setSelectedPlayStationConsole] = useState(null); // New state for specific PlayStation consoles
   const [selectedXboxConsole, setSelectedXboxConsole] = useState(null); // New state for specific Xbox consoles
@@ -267,7 +267,7 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
         p.id !== game.id &&
         p.excluirDeRegalos !== 'si'
     );
-  }, [esRegalo8, game]);
+  }, [esRegalo8, game, games, combos]);
 
   // Añade el producto al carrito con el regalo indicado (si lo hay)
   const agregarAlCarrito = (regaloTitulo) => {
@@ -275,6 +275,7 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
     let tipo = '';
     let opcion = '';
     let precioUSD = 0;
+    let precioOriginalUSD = 0;
 
     if (selectedLicense) {
       const licenseDetail = licensePricesData[selectedLicense];
@@ -283,6 +284,7 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
       tipo = 'Licencia';
       opcion = selectedLicense;
       precioUSD = prices.discounted;
+      precioOriginalUSD = prices.original;
     } else if (selectedEdition) {
       const editionDetail = editionPrices[selectedEdition];
       if (!editionDetail) return;
@@ -290,6 +292,7 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
       tipo = 'Edición';
       opcion = selectedEdition;
       precioUSD = prices.discounted;
+      precioOriginalUSD = prices.original;
     } else {
       return;
     }
@@ -330,6 +333,7 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
       idioma: selectedLanguage || '',
       regalo,
       precioUSD,
+      precioOriginalUSD: Math.max(precioOriginalUSD, precioUSD),
       pesoGB: pesoGB ?? null,
     });
 

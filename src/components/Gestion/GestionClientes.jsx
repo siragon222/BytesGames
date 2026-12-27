@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { normalizarEstado } from '../../config/pedidos';
+import { ESTADOS_PENDIENTES, normalizarEstado } from '../../config/pedidos';
 import { convertirMs, fechaPagoMsPedido } from '../../services/pedidos';
 import {
   formatearFechaCortaMs,
@@ -11,8 +11,10 @@ import {
 // ============================================================
 //  CLIENTES REGISTRADOS (PANEL DE GESTIÓN)
 //  Lista de usuarios de Firestore con su actividad de compras:
-//  pedidos, pedidos en proceso, total neto y último pedido.
+//  pedidos, pedidos pendientes, total neto y último pedido.
 // ============================================================
+
+const ESTADOS_PENDIENTES_SET = new Set(ESTADOS_PENDIENTES);
 
 const GestionClientes = ({ clientes, pedidos, onVerPedidos }) => {
   const [busqueda, setBusqueda] = useState('');
@@ -32,8 +34,8 @@ const GestionClientes = ({ clientes, pedidos, onVerPedidos }) => {
       };
       const estado = normalizarEstado(pedido.estado);
       actual.totalPedidos += 1;
-      if (estado === 'en_proceso' || estado === 'reembolso_en_proceso') actual.enProceso += 1;
-      if (estado === 'completado') actual.completados += 1;
+      if (ESTADOS_PENDIENTES_SET.has(estado)) actual.enProceso += 1;
+      if (estado === 'entregado' || estado === 'completado') actual.completados += 1;
       if (estado === 'reembolsado') actual.reembolsados += 1;
       if (estado !== 'reembolsado') actual.totalNetoUSD += Number(pedido.totalUSD) || 0;
       const fecha = fechaPagoMsPedido(pedido);
@@ -51,7 +53,16 @@ const GestionClientes = ({ clientes, pedidos, onVerPedidos }) => {
     return clientes
       .filter((cliente) => {
         if (!texto) return true;
-        return [cliente.nombre, cliente.email, cliente.telefono, cliente.pais, cliente.uid]
+        return [
+          cliente.nombre,
+          cliente.email,
+          cliente.telefono,
+          cliente.pais,
+          cliente.documento,
+          cliente.datosCompra?.documento,
+          cliente.datosCompra?.telefono,
+          cliente.uid,
+        ]
           .filter(Boolean)
           .join(' ')
           .toLowerCase()
@@ -92,7 +103,7 @@ const GestionClientes = ({ clientes, pedidos, onVerPedidos }) => {
             type="search"
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
-            placeholder="Buscar cliente por nombre, correo, teléfono o país…"
+            placeholder="Buscar cliente por nombre, correo, teléfono, documento o país…"
             aria-label="Buscar clientes"
           />
         </div>
@@ -110,7 +121,7 @@ const GestionClientes = ({ clientes, pedidos, onVerPedidos }) => {
           <p>
             {clientes.length === 0
               ? 'Los usuarios aparecerán aquí cuando inicien sesión con su cuenta de Google.'
-              : 'Prueba con otro nombre, correo o teléfono.'}
+              : 'Prueba con otro nombre, correo, documento o teléfono.'}
           </p>
         </div>
       ) : (
@@ -128,11 +139,17 @@ const GestionClientes = ({ clientes, pedidos, onVerPedidos }) => {
             const inicial = (cliente.nombre || cliente.email || 'U').trim().charAt(0).toUpperCase();
             const registroMs =
               convertirMs(cliente.fechaRegistro) || convertirMs(cliente.fechaRegistroISO);
+            const documento = cliente.documento || cliente.datosCompra?.documento || '';
+            const telefono = cliente.telefono || cliente.datosCompra?.telefono || '';
             return (
               <article key={cliente.uid || cliente.id} className="pg-cliente">
                 <div className="pg-cliente-cabecera">
                   {cliente.foto ? (
-                    <img src={cliente.foto} alt={cliente.nombre || 'Cliente'} className="pg-avatar-img" />
+                    <img
+                      src={cliente.foto}
+                      alt={cliente.nombre || 'Cliente'}
+                      className="pg-avatar-img"
+                    />
                   ) : (
                     <span className="pg-avatar">{inicial}</span>
                   )}
@@ -146,7 +163,11 @@ const GestionClientes = ({ clientes, pedidos, onVerPedidos }) => {
                 <dl className="pg-cliente-datos">
                   <div>
                     <dt>Teléfono</dt>
-                    <dd>{cliente.telefono || '—'}</dd>
+                    <dd>{telefono || '—'}</dd>
+                  </div>
+                  <div>
+                    <dt>Documento</dt>
+                    <dd>{documento || '—'}</dd>
                   </div>
                   <div>
                     <dt>País</dt>
@@ -168,7 +189,7 @@ const GestionClientes = ({ clientes, pedidos, onVerPedidos }) => {
                     <strong>{resumen.totalPedidos}</strong>
                   </div>
                   <div>
-                    <span>En proceso</span>
+                    <span>Pendientes</span>
                     <strong className={resumen.enProceso > 0 ? 'pg-texto-proceso' : ''}>
                       {resumen.enProceso}
                     </strong>
@@ -179,7 +200,9 @@ const GestionClientes = ({ clientes, pedidos, onVerPedidos }) => {
                   </div>
                   <div>
                     <span>Neto comprado</span>
-                    <strong className="pg-texto-dinero">{formatearUSD(resumen.totalNetoUSD)}</strong>
+                    <strong className="pg-texto-dinero">
+                      {formatearUSD(resumen.totalNetoUSD)}
+                    </strong>
                   </div>
                 </div>
 

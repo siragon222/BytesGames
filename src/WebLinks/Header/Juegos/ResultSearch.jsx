@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useContext, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import GameCatalog from '../../DataBaseGames/GameCatalog';
-import { games } from '../../DataBaseGames/GameDatabase';
-import { combos } from '../../DataBaseGames/CombosDatabase';
+import { useCatalogo } from '../../../context/CatalogoContext';
 import FilterComponent from '../../../components/FilterComponentes/FilterComponent';
 import { CurrencyContext } from '../../../context/CurrencyContext';
 import { ofertaVigente } from '../../../utils/discountDate';
 import { coincideBusqueda } from '../../../utils/busqueda';
 
 const ResultSearch = () => {
+  const { games, combos } = useCatalogo();
   const [searchTerm, setSearchTerm] = useState('');
   // Filtros que llegan por URL (ej: /ResultSearch?tipo=combo&precio=8)
   const [filtroTipo, setFiltroTipo] = useState('');
@@ -86,7 +86,7 @@ const ResultSearch = () => {
   // Juegos + combos disponibles en el catálogo (excluye los ocultos)
   const allProducts = useMemo(
     () => [...games, ...combos].filter(producto => producto.Oculto !== 'si'),
-    []
+    [games, combos]
   );
 
   // Filtrar los juegos basados en el término de búsqueda y los filtros aplicados

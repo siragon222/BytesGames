@@ -2,12 +2,13 @@ import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import GenreCarousel from '../../../components/Carrusel_Generos/GenreCarousel';
 import GameCatalog from '../../DataBaseGames/GameCatalog';
-import { games } from '../../DataBaseGames/GameDatabase';
+import { useCatalogo } from '../../../context/CatalogoContext';
 import SearchBar from '../../../components/SearchBar';
 import SearchResults from '../../../components/SearchResults';
 import { coincideBusqueda } from '../../../utils/busqueda';
 
 const JuegosPs3 = () => {
+  const { games } = useCatalogo();
   const [selectedGenre, setSelectedGenre] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchParams, setSearchParams] = useSearchParams();
@@ -33,8 +34,8 @@ const JuegosPs3 = () => {
 
   // Filtrar los juegos que pertenecen a la categoría PS3
   const ps3Games = useMemo(
-    () => games.filter(game => game.platforms.includes('PS3')),
-    []
+    () => games.filter(game => game.Oculto !== 'si' && game.platforms.includes('PS3')),
+    [games]
   );
 
   // Filtrar los juegos por género si se ha seleccionado uno

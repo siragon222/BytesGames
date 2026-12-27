@@ -3,7 +3,7 @@ import Card from '../Card'; // Import the Card component
 import './SliderNoticias.css'; // Import the CSS file
 import Swiper from 'swiper'; // Import Swiper
 import 'swiper/swiper-bundle.css'; // Import Swiper styles
-import { games } from '../../WebLinks/DataBaseGames/GameDatabase'; // Import the games list
+import { useCatalogo } from '../../context/CatalogoContext';
 
 // Helper function to parse Spanish date strings
 const parseSpanishDate = (dateString) => {
@@ -29,6 +29,7 @@ const parseSpanishDate = (dateString) => {
 };
 
 const SliderNoticias = () => {
+  const { games } = useCatalogo();
   // Solo juegos NUEVOS y que NO esten agotados.
   // Se ordena por fecha de lanzamiento (mas reciente primero).
   const filteredGames = [...games]
