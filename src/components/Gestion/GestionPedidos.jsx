@@ -23,6 +23,7 @@ import {
 } from '../../services/pedidos';
 import { descargarCSV, descargarPDF } from '../../services/exportaciones';
 import { generarFacturaPDF } from '../../services/facturaPdf';
+import { acreditarBytesPedido, formatearBytes } from '../../services/bytes';
 import {
   PLANTILLAS_WHATSAPP_POR_DEFECTO,
   construirMensajePlantilla,
@@ -647,6 +648,11 @@ const DetallePedido = ({ pedido, adminEmail, plantillas, onCerrar }) => {
 
   const totalUSD = Number(pedido.totalUSD) || 0;
   const descuentoUSD = Number(pedido.descuentoUSD) || 0;
+  const descuentoBytesUSD = Math.max(0, Number(pedido.descuentoBytesUSD) || 0);
+  const bytesUsados = Math.max(0, Math.floor(Number(pedido.bytesUsados) || 0));
+  const bytesGanados = Math.max(0, Math.floor(Number(pedido.bytesGanados) || 0));
+  const bytesAcreditado = pedido.bytesAcreditado === true;
+  const bytesRestituidos = pedido.bytesRestituidos === true;
   const subtotalOriginalUSD =
     Number(pedido.subtotalOriginalUSD) ||
     items.reduce(
@@ -659,12 +665,16 @@ const DetallePedido = ({ pedido, adminEmail, plantillas, onCerrar }) => {
     totalUSD;
   const ahorroCatalogoUSD =
     Number(pedido.ahorroCatalogoUSD) ||
-    Math.max(0, subtotalOriginalUSD - descuentoUSD - totalUSD);
+    Math.max(0, subtotalOriginalUSD - descuentoUSD - descuentoBytesUSD - totalUSD);
   const mostrarDesglose =
     ahorroCatalogoUSD > 0 ||
     descuentoUSD > 0 ||
+    descuentoBytesUSD > 0 ||
     Boolean(pedido.cupon) ||
     (pedido.moneda?.code && pedido.moneda.code !== 'USD');
+  const pedidoReembolsado = estado === 'reembolsado' || estado === 'reembolso_en_proceso';
+  const puedeAcreditarBytes =
+    bytesGanados > 0 && !bytesAcreditado && Boolean(pedido.uid) && !pedidoReembolsado;
 
   const estadosDisponibles = Object.values(ESTADOS_PEDIDO).filter(
     (e) => !ESTADOS_SIN_FLUJO.includes(e.id) && e.id !== estado
@@ -691,7 +701,7 @@ const DetallePedido = ({ pedido, adminEmail, plantillas, onCerrar }) => {
     if (procesando) return;
     setErrorAccion('');
     setExitoAccion('');
-    if (tipo !== 'transicion') {
+    if (tipo !== 'transicion' && tipo !== 'acreditar_bytes') {
       if (motivoResolucion.trim().length < 5) {
         setErrorAccion('El motivo de la resolución es obligatorio (mínimo 5 caracteres).');
         return;
@@ -759,8 +769,13 @@ const DetallePedido = ({ pedido, adminEmail, plantillas, onCerrar }) => {
           comprobante: construirComprobanteReembolso(),
         });
         setExitoAccion('Reembolso emitido. El cliente ya verá “Reembolso exitoso”.');
+      } else if (accionPendiente.tipo === 'acreditar_bytes') {
+        const resultado = await acreditarBytesPedido(pedido, { adminEmail });
+        setExitoAccion(
+          `Se acreditaron ${formatearBytes(resultado.bytes)} Bytes al perfil del cliente.`
+        );
       }
-      if (accionPendiente.tipo !== 'transicion') {
+      if (accionPendiente.tipo !== 'transicion' && accionPendiente.tipo !== 'acreditar_bytes') {
         setRespuesta('');
         setMotivoResolucion('');
         setCompUrlReembolso('');
@@ -876,6 +891,16 @@ const DetallePedido = ({ pedido, adminEmail, plantillas, onCerrar }) => {
           'El pedido volverá a su estado anterior y el cliente verá tu respuesta en su historial.',
         boton: 'Sí, rechazar reembolso',
         clase: 'pg-btn-peligro',
+      };
+    }
+    if (accionPendiente.tipo === 'acreditar_bytes') {
+      return {
+        titulo: `Acreditar ${formatearBytes(bytesGanados)} Bytes al cliente`,
+        texto: `Se sumarán ${formatearBytes(
+          bytesGanados
+        )} Bytes al saldo del perfil del cliente por este pedido. Esta acción no se puede deshacer y quedará en la bitácora.`,
+        boton: 'Sí, acreditar Bytes',
+        clase: 'pg-btn-primario',
       };
     }
     return {
@@ -1020,6 +1045,14 @@ const DetallePedido = ({ pedido, adminEmail, plantillas, onCerrar }) => {
                     <span>− {formatearMontoMoneda(descuentoUSD, pedido.moneda)}</span>
                   </div>
                 )}
+                {descuentoBytesUSD > 0 && (
+                  <div className="pg-modal-desglose-fila pg-modal-desglose-ahorro">
+                    <span>
+                      Bytes aplicados ({formatearBytes(bytesUsados)} Bytes)
+                    </span>
+                    <span>− {formatearMontoMoneda(descuentoBytesUSD, pedido.moneda)}</span>
+                  </div>
+                )}
                 {pedido.moneda?.code && pedido.moneda.code !== 'USD' && (
                   <div className="pg-modal-desglose-fila pg-modal-desglose-tasa">
                     <span>
@@ -1043,6 +1076,70 @@ const DetallePedido = ({ pedido, adminEmail, plantillas, onCerrar }) => {
             )}
           </div>
         </section>
+
+        {(bytesUsados > 0 || bytesGanados > 0) && (
+          <section className="pg-modal-bytes">
+            <div className="pg-modal-bytes-cabecera">
+              <h3>🪙 Bytes del pedido</h3>
+              {bytesGanados > 0 && (
+                <span
+                  className={`pg-badge ${
+                    bytesAcreditado
+                      ? 'pg-badge-exito'
+                      : pedidoReembolsado
+                        ? 'pg-badge-neutro'
+                        : 'pg-badge-proceso'
+                  }`}
+                >
+                  {bytesAcreditado
+                    ? 'Bytes acreditados'
+                    : pedidoReembolsado
+                      ? 'No aplica (reembolso)'
+                      : 'Pendientes por acreditar'}
+                </span>
+              )}
+            </div>
+            <div className="pg-modal-bytes-datos">
+              {bytesUsados > 0 && (
+                <div>
+                  <span>Bytes usados por el cliente</span>
+                  <strong>{formatearBytes(bytesUsados)} Bytes</strong>
+                  <small>
+                    Descuento aplicado: {formatearUSD(descuentoBytesUSD)}
+                    {bytesRestituidos ? ' · Restituidos al cliente por el reembolso' : ''}
+                  </small>
+                </div>
+              )}
+              {bytesGanados > 0 && (
+                <div>
+                  <span>Bytes ganados por esta compra</span>
+                  <strong>{formatearBytes(bytesGanados)} Bytes</strong>
+                  <small>
+                    {bytesAcreditado
+                      ? `Acreditados${pedido.bytesAcreditadoISO ? ` el ${formatearFechaMs(pedido.bytesAcreditadoISO)}` : ''}${
+                          pedido.bytesAcreditadoPor ? ` · ${pedido.bytesAcreditadoPor}` : ''
+                        }`
+                      : pedidoReembolsado
+                        ? 'Pedido reembolsado: no se acreditan Bytes.'
+                        : 'Pendientes de acreditar al perfil del cliente.'}
+                  </small>
+                </div>
+              )}
+            </div>
+            {puedeAcreditarBytes && (
+              <div className="pg-modal-bytes-acciones">
+                <button
+                  type="button"
+                  className="pg-btn pg-btn-primario"
+                  onClick={() => abrirConfirmacion('acreditar_bytes')}
+                  disabled={procesando}
+                >
+                  🪙 Acreditar {formatearBytes(bytesGanados)} Bytes al cliente
+                </button>
+              </div>
+            )}
+          </section>
+        )}
 
         <section className="pg-modal-comprobante">
           <h3>Comprobante de pago</h3>

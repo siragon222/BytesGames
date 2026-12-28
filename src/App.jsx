@@ -102,13 +102,13 @@ function App() {
   return (
     <CurrencyProvider>
       <CatalogoProvider>
-        <CartProvider>
-          <AuthProvider>
+        <AuthProvider>
+          <CartProvider>
             <HashRouter>
               <ContenidoApp />
             </HashRouter>
-          </AuthProvider>
-        </CartProvider>
+          </CartProvider>
+        </AuthProvider>
       </CatalogoProvider>
     </CurrencyProvider>
   );

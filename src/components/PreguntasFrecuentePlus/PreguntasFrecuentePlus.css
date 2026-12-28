@@ -1,116 +1,233 @@
+/* ============================================================
+   FAQ PLAYSTATION PLUS
+   ============================================================ */
 .faq-plus-container {
   width: 100%;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
-  text-align: center;
+  padding: 48px 0 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  border-radius: 12px;
-  color: #333;
-  margin-top: 40px;
-  margin-bottom: 40px;
+  gap: 22px;
+  color: #e9f1fc;
+  text-align: center;
+  box-sizing: border-box;
 }
 
-.faq-plus-container h1 {
-  color: #ffffff;
-  margin-bottom: 20px;
-  font-size: 38px;
-  font-weight: bold;
+.faq-plus-container *,
+.faq-plus-container *::before,
+.faq-plus-container *::after {
+  box-sizing: border-box;
+}
+
+.faq-plus-encabezado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  max-width: 720px;
+}
+
+.faq-plus-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(45, 156, 255, 0.4);
+  background: rgba(45, 156, 255, 0.12);
+  color: #8ccfff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
+.faq-plus-container h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.faq-plus-intro {
+  margin: 0;
+  color: #93a6c1;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
 .faq-plus-list {
-  text-align: left;
-  display: block;
   width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
 }
 
 .faq-plus-item {
-  border: 2px solid #ff0000;
-  margin: 0 auto 10px auto;
-  border-radius: 12px;
+  border: 1px solid rgba(45, 156, 255, 0.24);
+  border-radius: 14px;
   overflow: hidden;
-  background: none;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
-  display: block;
-  max-width: 700px;
-  transition: background-color 0.3s ease, transform 0.3s ease;
+  background: rgba(255, 255, 255, 0.025);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.faq-plus-item:hover {
+  border-color: rgba(45, 156, 255, 0.45);
+}
+
+.faq-plus-item-abierta,
+.faq-plus-item-abierta:hover {
+  border-color: rgba(45, 156, 255, 0.6);
+  background: rgba(45, 156, 255, 0.05);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
 }
 
 .faq-plus-question {
-  background-color: #f0f0f0;
-  padding: 15px 20px;
-  cursor: pointer;
+  width: 100%;
   display: flex;
   align-items: center;
-  font-weight: bold;
-  color: #333;
-  transition: background-color 0.3s ease;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 0;
+  background: transparent;
+  color: #e9f1fc;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
 }
 
 .faq-plus-question:hover {
-  background-color: #e0e0e0;
-  border-color: #ff4500;
+  background: rgba(45, 156, 255, 0.08);
+}
+
+.faq-plus-numero {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid rgba(45, 156, 255, 0.28);
+  background: rgba(45, 156, 255, 0.1);
+  color: #7cc7ff;
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.faq-plus-item-abierta .faq-plus-numero {
+  border-color: transparent;
+  background: linear-gradient(135deg, #2d9cff, #0070d1);
+  color: #ffffff;
 }
 
 .question-plus-text {
-  flex-grow: 1;
-  text-align: center;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
 }
 
 .arrow-plus {
+  flex-shrink: 0;
   margin-left: auto;
-  width: 0;
-  height: 0;
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-top: 6px solid #333;
-  transition: transform 0.3s ease;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #7cc7ff;
+  border-bottom: 2px solid #7cc7ff;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.25s ease;
 }
 
 .arrow-plus.up {
-  transform: rotate(180deg);
+  transform: rotate(-135deg) translateY(-2px);
 }
 
 .faq-plus-answer {
-  padding: 20px;
-  background-color: #f7f7f7;
-  border-top: 1px solid #eee;
-  color: #333;
-  line-height: 1.6;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 18px 18px 60px;
+  background: rgba(45, 156, 255, 0.055);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: #b8c6d9;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  text-align: left;
+  animation: faqPlusAparecer 0.2s ease;
 }
 
-@media (max-width: 768px) {
+.faq-plus-answer p {
+  margin: 0;
+  color: #b8c6d9;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+@keyframes faqPlusAparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.faq-plus-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 520px;
+  padding: 28px 20px;
+  border-radius: 14px;
+  border: 1px dashed rgba(45, 156, 255, 0.32);
+  background: rgba(45, 156, 255, 0.04);
+  color: #9db0ca;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.faq-plus-vacio span {
+  font-size: 1.6rem;
+}
+
+.faq-plus-vacio p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
   .faq-plus-container {
-    padding: 15px;
+    padding-top: 40px;
+    gap: 16px;
   }
 
   .faq-plus-question {
-    font-size: 16px;
-    padding: 12px 15px;
+    padding: 12px 12px;
+    gap: 10px;
+    font-size: 0.84rem;
+  }
+
+  .faq-plus-numero {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
   }
 
   .faq-plus-answer {
-    font-size: 14px;
-    padding: 15px;
+    padding: 4px 14px 14px 14px;
+    font-size: 0.82rem;
   }
 }
-
-@media (max-width: 480px) {
-  .faq-plus-container h1 {
-    font-size: 24px;
-  }
-
-  .faq-plus-question {
-    font-size: 14px;
-    padding: 10px 12px;
-  }
-
-  .faq-plus-answer {
-    font-size: 13px;
-    padding: 12px;
-  }
-} 

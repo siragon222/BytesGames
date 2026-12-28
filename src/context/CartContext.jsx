@@ -6,6 +6,14 @@ import {
   validarCupon,
 } from '../services/cupones';
 import { registrarEventoAnalitica } from '../services/analitica';
+import { useAuth } from './AuthContext';
+import { suscribirUsuario } from '../services/baseDatos';
+import {
+  calcularBytesGanados,
+  calcularDescuentoBytes,
+  normalizarConfigBytes,
+  suscribirConfigBytes,
+} from '../services/bytes';
 
 // ============================================================
 //  CONTEXTO DEL CARRITO DE COMPRAS
@@ -58,9 +66,13 @@ const loadCarritoId = () => {
 };
 
 export const CartProvider = ({ children }) => {
+  const { usuario, esGoogle } = useAuth();
   const [items, setItems] = useState(loadCart);
   const [cupon, setCupon] = useState(loadCupon);
   const [carritoId, setCarritoId] = useState(loadCarritoId);
+  const [bytesConfig, setBytesConfig] = useState(() => normalizarConfigBytes({}));
+  const [bytesPerfil, setBytesPerfil] = useState(null);
+  const [usarBytes, setUsarBytes] = useState(false);
 
   useEffect(() => {
     try {
@@ -69,6 +81,27 @@ export const CartProvider = ({ children }) => {
       /* modo privado: se ignora */
     }
   }, [items]);
+
+  // Configuración de Bytes en tiempo real (pública).
+  useEffect(() => {
+    const off = suscribirConfigBytes((config) => setBytesConfig(config));
+    return () => {
+      if (typeof off === 'function') off();
+    };
+  }, []);
+
+  // Saldo de Bytes del cliente autenticado con Google.
+  useEffect(() => {
+    if (!esGoogle || !usuario?.uid) {
+      setBytesPerfil(null);
+      setUsarBytes(false);
+      return undefined;
+    }
+    const off = suscribirUsuario(usuario.uid, (perfil) => setBytesPerfil(perfil));
+    return () => {
+      if (typeof off === 'function') off();
+    };
+  }, [esGoogle, usuario?.uid]);
 
   useEffect(() => {
     try {
@@ -119,6 +152,7 @@ export const CartProvider = ({ children }) => {
   const clearCart = () => {
     setItems([]);
     setCupon(null);
+    setUsarBytes(false);
     const nuevoId = crearIdCarrito();
     setCarritoId(nuevoId);
     try {
@@ -181,9 +215,60 @@ export const CartProvider = ({ children }) => {
     }
   }, [cupon, items.length, descuentoUSD]);
 
-  const totalUSD = useMemo(
-    () => Math.max(0, Math.round((subtotalUSD - descuentoUSD + Number.EPSILON) * 100) / 100),
+  // ---------- Bytes: saldo disponible, canje opcional y ganancia estimada ----------
+  const bytesDisponibles = useMemo(
+    () => Math.max(0, Math.floor(Number(bytesPerfil?.bytes) || 0)),
+    [bytesPerfil]
+  );
+
+  const baseTrasCuponUSD = useMemo(
+    () =>
+      Math.max(
+        0,
+        Math.round((subtotalUSD - descuentoUSD + Number.EPSILON) * 100) / 100
+      ),
     [subtotalUSD, descuentoUSD]
+  );
+
+  const calculoBytes = useMemo(
+    () =>
+      calcularDescuentoBytes({
+        baseUSD: baseTrasCuponUSD,
+        bytesDisponibles,
+        config: bytesConfig,
+      }),
+    [baseTrasCuponUSD, bytesDisponibles, bytesConfig]
+  );
+
+  const puedeUsarBytes = Boolean(
+    esGoogle &&
+      usuario?.uid &&
+      bytesConfig.activo &&
+      bytesDisponibles > 0 &&
+      calculoBytes.descuentoUSD > 0
+  );
+
+  // Si el saldo/configuración/carrito deja de permitir el canje, se desmarca.
+  useEffect(() => {
+    if (usarBytes && !puedeUsarBytes) setUsarBytes(false);
+  }, [usarBytes, puedeUsarBytes]);
+
+  const descuentoBytesUSD =
+    usarBytes && puedeUsarBytes ? calculoBytes.descuentoUSD : 0;
+  const bytesUsados = usarBytes && puedeUsarBytes ? calculoBytes.bytesUsados : 0;
+
+  const totalUSD = useMemo(
+    () =>
+      Math.max(
+        0,
+        Math.round((baseTrasCuponUSD - descuentoBytesUSD + Number.EPSILON) * 100) / 100
+      ),
+    [baseTrasCuponUSD, descuentoBytesUSD]
+  );
+
+  const bytesGanadosEstimados = useMemo(
+    () => calcularBytesGanados(totalUSD, bytesConfig),
+    [totalUSD, bytesConfig]
   );
 
   const totalUnidades = useMemo(
@@ -220,6 +305,17 @@ export const CartProvider = ({ children }) => {
         totalUnidades,
         totalGB,
         carritoId,
+        bytesConfig,
+        bytesCliente: bytesPerfil,
+        bytesDisponibles,
+        puedeUsarBytes,
+        usarBytes,
+        setUsarBytes,
+        descuentoBytesUSD,
+        bytesUsados,
+        maxDescuentoBytesUSD: calculoBytes.maxDescuentoUSD,
+        maxBytesUsables: calculoBytes.maxBytesUsables,
+        bytesGanadosEstimados,
       }}
     >
       {children}

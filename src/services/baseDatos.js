@@ -18,6 +18,7 @@ import {
   getDocs,
   query,
   orderBy,
+  onSnapshot,
   serverTimestamp,
 } from 'firebase/firestore';
 import { db } from '../config/firebase';
@@ -44,6 +45,7 @@ export async function guardarUsuario(user) {
       proveedor: 'google',
       fechaRegistro: serverTimestamp(),
       compras: 0,
+      bytes: 0,
     });
   } else {
     // Actualiza datos básicos sin tocar el perfil personalizado
@@ -64,6 +66,18 @@ export async function obtenerUsuario(uid) {
 export async function actualizarPerfil(uid, datos) {
   const base = requerirDb();
   await updateDoc(doc(base, 'usuarios', uid), datos);
+}
+
+// Suscripción en tiempo real al perfil (incluye saldo de Bytes).
+export function suscribirUsuario(uid, onData, onError) {
+  if (!db || !uid) return () => {};
+  return onSnapshot(
+    doc(db, 'usuarios', uid),
+    (snap) => onData(snap.exists() ? { id: snap.id, ...snap.data() } : null),
+    (error) => {
+      if (typeof onError === 'function') onError(error);
+    }
+  );
 }
 
 // ---------- Historial de compras ----------

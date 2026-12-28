@@ -2,8 +2,10 @@ import React, { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CartContext } from '../../context/CartContext';
 import { CurrencyContext } from '../../context/CurrencyContext';
+import { useAuth } from '../../context/AuthContext';
 import { obtenerPortadaRegalo, obtenerRegalosItem } from '../../utils/regalos';
 import { etiquetaValorCupon } from '../../services/cupones';
+import { formatearBytes } from '../../services/bytes';
 import {
   formatearGB,
   resolverPesoItem,
@@ -36,8 +38,18 @@ const CarritoModal = ({ onClose }) => {
     quitarCupon,
     totalUnidades,
     totalGB,
+    bytesConfig,
+    bytesDisponibles,
+    puedeUsarBytes,
+    usarBytes,
+    setUsarBytes,
+    descuentoBytesUSD,
+    bytesUsados,
+    maxDescuentoBytesUSD,
+    bytesGanadosEstimados,
   } = useContext(CartContext);
   const { selectedCurrency } = useContext(CurrencyContext);
+  const { esGoogle } = useAuth();
   const navigate = useNavigate();
 
   const [codigoCupon, setCodigoCupon] = useState('');
@@ -79,7 +91,9 @@ const CarritoModal = ({ onClose }) => {
     }
   };
 
-  const mostrarDesglose = ahorroCatalogoUSD > 0 || descuentoUSD > 0 || Boolean(cupon);
+  const mostrarDesglose =
+    ahorroCatalogoUSD > 0 || descuentoUSD > 0 || Boolean(cupon) || descuentoBytesUSD > 0;
+  const mostrarBytes = esGoogle && bytesConfig.activo;
 
   return (
     <div className="carrito-overlay" onClick={onClose}>
@@ -236,6 +250,50 @@ const CarritoModal = ({ onClose }) => {
               )}
             </form>
 
+            {mostrarBytes && (
+              <div className={`carrito-bytes ${usarBytes ? 'carrito-bytes-activo' : ''}`}>
+                <div className="carrito-bytes-cabecera">
+                  <span className="carrito-bytes-titulo">🪙 Mis Bytes</span>
+                  <span className="carrito-bytes-saldo">
+                    Saldo: <strong>{formatearBytes(bytesDisponibles)}</strong>
+                  </span>
+                </div>
+                {puedeUsarBytes ? (
+                  <label className="carrito-bytes-check">
+                    <input
+                      type="checkbox"
+                      checked={usarBytes}
+                      onChange={(e) => setUsarBytes(e.target.checked)}
+                    />
+                    <span>
+                      <strong>Usar mis Bytes en esta compra</strong>
+                      <small>
+                        {usarBytes
+                          ? `Canjeas ${formatearBytes(bytesUsados)} Bytes y ahorras ${formatear(
+                              descuentoBytesUSD
+                            )}.`
+                          : `Puedes ahorrar hasta ${formatear(
+                              maxDescuentoBytesUSD
+                            )} con tus Bytes.`}
+                      </small>
+                    </span>
+                  </label>
+                ) : (
+                  <p className="carrito-bytes-aviso">
+                    {bytesDisponibles > 0
+                      ? 'Con este pedido no hay descuento canjeable por Bytes en este momento.'
+                      : 'Aún no tienes Bytes acreditados. Gana Bytes con tus compras y el administrador los acreditará en tu perfil.'}
+                  </p>
+                )}
+                {bytesGanadosEstimados > 0 && (
+                  <p className="carrito-bytes-ganancia">
+                    🎁 Con esta compra ganarás <strong>{formatearBytes(bytesGanadosEstimados)} Bytes</strong> al
+                    verificarse el pago.
+                  </p>
+                )}
+              </div>
+            )}
+
             {mostrarDesglose && (
               <div className="carrito-desglose">
                 {ahorroCatalogoUSD > 0 && (
@@ -256,6 +314,12 @@ const CarritoModal = ({ onClose }) => {
                       Cupón {cupon?.codigo ? `(${cupon.codigo})` : ''}
                     </span>
                     <span>− {formatear(descuentoUSD)}</span>
+                  </div>
+                )}
+                {descuentoBytesUSD > 0 && (
+                  <div className="carrito-desglose-fila carrito-desglose-bytes">
+                    <span>Bytes aplicados ({formatearBytes(bytesUsados)} Bytes)</span>
+                    <span>− {formatear(descuentoBytesUSD)}</span>
                   </div>
                 )}
               </div>

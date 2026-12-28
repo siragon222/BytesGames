@@ -18,6 +18,11 @@ import { suscribirBitacora } from '../../services/bitacora';
 import { suscribirAnalitica } from '../../services/analitica';
 import { normalizarPlantillas, suscribirPlantillas } from '../../services/plantillas';
 import { suscribirCupones } from '../../services/cupones';
+import {
+  normalizarPreguntasFrecuentes,
+  suscribirPreguntasFrecuentes,
+} from '../../services/preguntasFrecuentes';
+import { normalizarConfigBytes, suscribirConfigBytes } from '../../services/bytes';
 import { formatearUSD, nombreClientePedido } from '../../utils/pedidos';
 import GestionDashboard from './GestionDashboard';
 import GestionPedidos from './GestionPedidos';
@@ -28,6 +33,8 @@ import GestionCaja from './GestionCaja';
 import GestionPlantillas from './GestionPlantillas';
 import GestionBitacora from './GestionBitacora';
 import GestionDivisas from './GestionDivisas';
+import GestionPreguntas from './GestionPreguntas';
+import GestionBytes from './GestionBytes';
 import './PanelGestion.css';
 
 // ============================================================
@@ -97,6 +104,10 @@ const PanelGestion = () => {
   const [analitica, setAnalitica] = useState([]);
   const [cupones, setCupones] = useState([]);
   const [plantillasDatos, setPlantillasDatos] = useState(() => normalizarPlantillas({}));
+  const [preguntasDatos, setPreguntasDatos] = useState(() =>
+    normalizarPreguntasFrecuentes({})
+  );
+  const [bytesConfig, setBytesConfig] = useState(() => normalizarConfigBytes({}));
   const [cargandoDatos, setCargandoDatos] = useState(false);
   const [errorDatos, setErrorDatos] = useState('');
   const { listo: fbListo, usuario: fbUsuario } = useFirebaseAuthUsuario();
@@ -274,6 +285,8 @@ const PanelGestion = () => {
       setAnalitica([]);
       setCupones([]);
       setPlantillasDatos(normalizarPlantillas({}));
+      setPreguntasDatos(normalizarPreguntasFrecuentes({}));
+      setBytesConfig(normalizarConfigBytes({}));
       return undefined;
     }
 
@@ -336,6 +349,28 @@ const PanelGestion = () => {
       'conexión con los cupones'
     );
 
+    suscribirSeguro(
+      () =>
+        suscribirPreguntasFrecuentes(
+          (datos) => {
+            if (activo) setPreguntasDatos(datos);
+          },
+          (error) => avisar(error, 'carga de preguntas frecuentes')
+        ),
+      'conexión con las preguntas frecuentes'
+    );
+
+    suscribirSeguro(
+      () =>
+        suscribirConfigBytes(
+          (config) => {
+            if (activo) setBytesConfig(config);
+          },
+          (error) => avisar(error, 'carga de configuración de Bytes')
+        ),
+      'conexión con la configuración de Bytes'
+    );
+
     return () => {
       activo = false;
       bajas.forEach((baja) => {
@@ -379,6 +414,8 @@ const PanelGestion = () => {
     setAnalitica([]);
     setCupones([]);
     setPlantillasDatos(normalizarPlantillas({}));
+    setPreguntasDatos(normalizarPreguntasFrecuentes({}));
+    setBytesConfig(normalizarConfigBytes({}));
     setTab('dashboard');
     setBusquedaPedidos('');
     setClienteFiltro(null);
@@ -441,11 +478,18 @@ const PanelGestion = () => {
       tonoBadge: 'proceso',
     },
     { id: 'clientes', icono: '👥', label: 'Clientes', badge: clientes.length },
+    { id: 'bytes', icono: '🪙', label: 'Bytes' },
     ...(puedeGestionarCatalogo
       ? [{ id: 'catalogo', icono: '🎮', label: 'Catálogo' }]
       : []),
     { id: 'cupones', icono: '🏷️', label: 'Cupones', badge: cupones.length },
     { id: 'caja', icono: '💵', label: 'Caja' },
+    {
+      id: 'preguntas',
+      icono: '❓',
+      label: 'Preguntas',
+      badge: preguntasDatos.general.length + preguntasDatos.plus.length,
+    },
     { id: 'plantillas', icono: '💬', label: 'Plantillas' },
     {
       id: 'bitacora',
@@ -508,6 +552,19 @@ const PanelGestion = () => {
         );
       }
       return <GestionCatalogo adminEmail={emailAdmin} />;
+    }
+    if (tab === 'bytes') {
+      return (
+        <GestionBytes
+          config={bytesConfig}
+          clientes={clientes}
+          pedidos={pedidos}
+          adminEmail={emailAdmin}
+        />
+      );
+    }
+    if (tab === 'preguntas') {
+      return <GestionPreguntas datos={preguntasDatos} adminEmail={emailAdmin} />;
     }
     if (tab === 'cupones') {
       return (

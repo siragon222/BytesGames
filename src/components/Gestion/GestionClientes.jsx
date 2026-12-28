@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ESTADOS_PENDIENTES, normalizarEstado } from '../../config/pedidos';
 import { convertirMs, fechaPagoMsPedido } from '../../services/pedidos';
+import { formatearBytes } from '../../services/bytes';
 import {
   formatearFechaCortaMs,
   formatearFechaMs,
@@ -29,6 +30,8 @@ const GestionClientes = ({ clientes, pedidos, onVerPedidos }) => {
         completados: 0,
         reembolsados: 0,
         totalNetoUSD: 0,
+        bytesPendientes: 0,
+        bytesAcreditados: 0,
         ultimoMs: 0,
         ultimoPedido: null,
       };
@@ -38,6 +41,14 @@ const GestionClientes = ({ clientes, pedidos, onVerPedidos }) => {
       if (estado === 'entregado' || estado === 'completado') actual.completados += 1;
       if (estado === 'reembolsado') actual.reembolsados += 1;
       if (estado !== 'reembolsado') actual.totalNetoUSD += Number(pedido.totalUSD) || 0;
+      const bytesGanados = Math.max(0, Math.floor(Number(pedido.bytesGanados) || 0));
+      if (bytesGanados > 0) {
+        if (pedido.bytesAcreditado) {
+          actual.bytesAcreditados += bytesGanados;
+        } else if (estado !== 'reembolsado' && estado !== 'reembolso_en_proceso') {
+          actual.bytesPendientes += bytesGanados;
+        }
+      }
       const fecha = fechaPagoMsPedido(pedido);
       if (fecha > actual.ultimoMs) {
         actual.ultimoMs = fecha;
@@ -133,9 +144,12 @@ const GestionClientes = ({ clientes, pedidos, onVerPedidos }) => {
               completados: 0,
               reembolsados: 0,
               totalNetoUSD: 0,
+              bytesPendientes: 0,
+              bytesAcreditados: 0,
               ultimoMs: 0,
               ultimoPedido: null,
             };
+            const saldoBytes = Math.max(0, Math.floor(Number(cliente.bytes) || 0));
             const inicial = (cliente.nombre || cliente.email || 'U').trim().charAt(0).toUpperCase();
             const registroMs =
               convertirMs(cliente.fechaRegistro) || convertirMs(cliente.fechaRegistroISO);
@@ -203,6 +217,23 @@ const GestionClientes = ({ clientes, pedidos, onVerPedidos }) => {
                     <strong className="pg-texto-dinero">
                       {formatearUSD(resumen.totalNetoUSD)}
                     </strong>
+                  </div>
+                </div>
+
+                <div className="pg-cliente-bytes">
+                  <div>
+                    <span>🪙 Saldo Bytes</span>
+                    <strong>{formatearBytes(saldoBytes)} Bytes</strong>
+                  </div>
+                  <div>
+                    <span>Pendientes</span>
+                    <strong className={resumen.bytesPendientes > 0 ? 'pg-texto-proceso' : 'pg-texto-tenue'}>
+                      {formatearBytes(resumen.bytesPendientes)} Bytes
+                    </strong>
+                  </div>
+                  <div>
+                    <span>Acreditados</span>
+                    <strong>{formatearBytes(resumen.bytesAcreditados)} Bytes</strong>
                   </div>
                 </div>
 

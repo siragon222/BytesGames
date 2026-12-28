@@ -15,6 +15,7 @@ import {
   onSnapshot,
   orderBy,
   query,
+  runTransaction,
   serverTimestamp,
   updateDoc,
   where,
@@ -29,6 +30,7 @@ import {
 import { TASAS_DOLAR } from '../config/tasasDolar';
 import { obtenerRegalosItem } from '../utils/regalos';
 import { registrarBitacora } from './bitacora';
+import { calcularBytesGanados, normalizarConfigBytes } from './bytes';
 import {
   enviarCorreoEstadoPedido,
   enviarCorreoPedidoCreado,
@@ -53,6 +55,7 @@ export function generarIdOrden() {
 }
 
 export const mensajeErrorFirestore = (error, contexto = 'operación') => {
+  if (error?.esMensajeUsuario) return error.message;
   const code = error?.code || '';
   const msg = error?.message || String(error || '');
   if (code === 'permission-denied' || /insufficient permissions|permission/i.test(msg)) {
@@ -229,11 +232,23 @@ export async function crearPedido(uid, datos = {}) {
     items.reduce((suma, i) => suma + i.precioOriginalUSD * i.cantidad, 0) ||
     Number(datos.totalUSD) ||
     0;
+  const subtotalUSD =
+    Math.max(0, Number(datos.subtotalUSD) || 0) ||
+    items.reduce((suma, i) => suma + i.precioUSD * i.cantidad, 0);
   const descuentoUSD = Math.max(0, Number(datos.descuentoUSD) || 0);
+  const totalUSD = Math.max(0, Number(datos.totalUSD) || 0);
+  const bytesUsadosSolicitados = Math.max(0, Math.floor(Number(datos.bytesUsados) || 0));
+  const descuentoBytesUSD =
+    bytesUsadosSolicitados > 0
+      ? Math.max(0, Math.round((Number(datos.descuentoBytesUSD) || 0) * 100) / 100)
+      : 0;
   const ahorroCatalogoUSD = Math.max(
     0,
     Number(datos.ahorroCatalogoUSD) ||
-      Math.max(0, subtotalOriginalUSD - descuentoUSD - (Number(datos.totalUSD) || 0))
+      Math.max(
+        0,
+        subtotalOriginalUSD - descuentoUSD - descuentoBytesUSD - totalUSD
+      )
   );
   const cupon =
     datos.cupon && typeof datos.cupon === 'object' && datos.cupon.codigo
@@ -244,13 +259,44 @@ export async function crearPedido(uid, datos = {}) {
           descripcion: String(datos.cupon.descripcion || ''),
         }
       : null;
+
+  // Configuración de Bytes vigente al momento de la compra (copia en el pedido).
+  const configBytes = normalizarConfigBytes(datos.bytesConfig || {});
+  const bytesConfig = {
+    activo: configBytes.activo,
+    porcentajeGanancia: configBytes.porcentajeGanancia,
+    valorByteUSD: configBytes.valorByteUSD,
+    porcentajeMaximoCanje: configBytes.porcentajeMaximoCanje,
+  };
+  const bytesGanados = calcularBytesGanados(totalUSD, configBytes);
+
+  if (bytesUsadosSolicitados > 0) {
+    if (!configBytes.activo) {
+      const err = new Error('El programa de Bytes no está activo en este momento.');
+      err.esMensajeUsuario = true;
+      throw err;
+    }
+    if (descuentoBytesUSD <= 0 || bytesUsadosSolicitados * configBytes.valorByteUSD + 0.01 < descuentoBytesUSD) {
+      const err = new Error('El descuento por Bytes no es válido. Vuelve a intentarlo.');
+      err.esMensajeUsuario = true;
+      throw err;
+    }
+    if (descuentoBytesUSD > subtotalUSD - descuentoUSD + 0.001) {
+      const err = new Error('El descuento por Bytes supera el total del pedido.');
+      err.esMensajeUsuario = true;
+      throw err;
+    }
+  }
+
   const estadoInicial = 'pago_por_verificar';
+  const notasCreacion = [];
+  if (datos.cupon && cupon) notasCreacion.push(`cupón ${cupon.codigo}`);
+  if (bytesUsadosSolicitados > 0) notasCreacion.push(`${bytesUsadosSolicitados} Bytes`);
   const historialInicial = [
     construirEntradaHistorial(estadoInicial, {
-      nota:
-        datos.cupon && cupon
-          ? `Pedido creado desde la tienda con cupón ${cupon.codigo}.`
-          : 'Pedido creado desde la tienda.',
+      nota: notasCreacion.length
+        ? `Pedido creado desde la tienda con ${notasCreacion.join(' y ')}.`
+        : 'Pedido creado desde la tienda.',
       origen: 'cliente',
     }),
   ];
@@ -267,11 +313,23 @@ export async function crearPedido(uid, datos = {}) {
       pais: String(clienteDatos.pais || '').trim(),
     },
     items,
+    subtotalUSD,
     subtotalOriginalUSD,
     ahorroCatalogoUSD,
     descuentoUSD,
+    descuentoBytesUSD,
+    bytesUsados: bytesUsadosSolicitados,
+    bytesGanados,
+    bytesConfig,
+    bytesAcreditado: false,
+    bytesAcreditadoPor: '',
+    bytesAcreditadoISO: null,
+    bytesAcreditadoMs: null,
+    bytesRestituidos: false,
+    bytesRestituidosISO: null,
+    bytesRestituidosMs: null,
     cupon,
-    totalUSD: Number(datos.totalUSD) || 0,
+    totalUSD,
     totalTexto: String(datos.totalTexto || ''),
     moneda,
     tasaCambio: {
@@ -316,45 +374,90 @@ export async function crearPedido(uid, datos = {}) {
     gestionadoPor: '',
   };
 
-  // Los serverTimestamp se agregan DESPUÉS de limpiar, porque el
-  // limpiador convertía el FieldValue en un objeto plano.
-  const ref = await addDoc(collection(base, 'pedidos'), {
-    ...limpiarParaFirestore(pedido),
-    fechaCreacion: serverTimestamp(),
-    fechaActualizacion: serverTimestamp(),
-  });
+  const pedidoRef = doc(collection(base, 'pedidos'));
+  const usuarioRef = doc(base, 'usuarios', uid);
 
-  // Contador del perfil y datos guardados para próximas compras
   try {
-    await updateDoc(doc(base, 'usuarios', uid), {
-      compras: increment(1),
-      datosCompra: datosClienteCompra(clienteDatos, {
-        metodoPago: String(datos.metodoId || ''),
-        actualizadoISO: fechaPagoISO,
-      }),
+    await runTransaction(base, async (tx) => {
+      const usuarioSnap = await tx.get(usuarioRef);
+      const perfilActual = usuarioSnap.exists() ? usuarioSnap.data() : {};
+      const bytesDisponibles = Math.max(0, Math.floor(Number(perfilActual.bytes) || 0));
+      if (bytesUsadosSolicitados > bytesDisponibles) {
+        throw new Error(`BYTES_INSUFICIENTES:${bytesDisponibles}`);
+      }
+
+      // Los serverTimestamp se agregan DESPUÉS de limpiar, porque el
+      // limpiador convertía el FieldValue en un objeto plano.
+      tx.set(pedidoRef, {
+        ...limpiarParaFirestore(pedido),
+        fechaCreacion: serverTimestamp(),
+        fechaActualizacion: serverTimestamp(),
+      });
+
+      const datosPerfil = {
+        compras: increment(1),
+        datosCompra: datosClienteCompra(clienteDatos, {
+          metodoPago: String(datos.metodoId || ''),
+          actualizadoISO: fechaPagoISO,
+        }),
+      };
+      if (bytesUsadosSolicitados > 0) {
+        datosPerfil.bytes = bytesDisponibles - bytesUsadosSolicitados;
+        datosPerfil.bytesActualizadoISO = fechaPagoISO;
+      }
+      if (usuarioSnap.exists()) {
+        tx.update(usuarioRef, datosPerfil);
+      } else {
+        tx.set(
+          usuarioRef,
+          {
+            uid: String(uid),
+            nombre: String(clienteDatos.nombre || '').trim(),
+            email: String(clienteDatos.correo || '').trim(),
+            bytes: 0,
+            ...datosPerfil,
+          },
+          { merge: true }
+        );
+      }
     });
-  } catch {
-    /* se ignora */
+  } catch (error) {
+    const msg = error?.message || '';
+    if (msg.includes('BYTES_INSUFICIENTES')) {
+      const disponibles = msg.split(':')[1] || '0';
+      const err = new Error(
+        `No tienes Bytes suficientes para aplicar ese descuento (saldo actual: ${disponibles} Bytes). Desmarca “Usar mis Bytes” o vuelve a intentarlo.`
+      );
+      err.esMensajeUsuario = true;
+      throw err;
+    }
+    throw error;
   }
 
-  const pedidoGuardado = { ...pedido, id: ref.id };
+  const pedidoGuardado = { ...pedido, id: pedidoRef.id };
   // Correos transaccionales y aviso al equipo (no bloquean la compra)
   enviarCorreoPedidoCreado(pedidoGuardado).catch(() => {});
   notificarAdminNuevoPedido(pedidoGuardado).catch(() => {});
   registrarBitacora({
     accion: 'pedido_creado',
     entidad: 'pedido',
-    entidadId: ref.id,
-    pedidoId: ref.id,
+    entidadId: pedidoRef.id,
+    pedidoId: pedidoRef.id,
     numero,
     descripcion: `Pedido ${numero} creado desde la tienda por ${pedido.cliente.nombre} ${pedido.cliente.apellido}`.trim(),
     adminEmail: pedido.cliente.correo,
     actorRol: 'cliente',
     uid: String(uid),
-    meta: { totalUSD: pedido.totalUSD, metodo: pedido.metodo },
+    meta: {
+      totalUSD: pedido.totalUSD,
+      metodo: pedido.metodo,
+      bytesUsados: bytesUsadosSolicitados,
+      descuentoBytesUSD,
+      bytesGanados,
+    },
   }).catch(() => {});
 
-  return { id: ref.id, numero, pedido: pedidoGuardado };
+  return { id: pedidoRef.id, numero, pedido: pedidoGuardado };
 }
 
 // ---------- Pedidos del usuario (tiempo real) ----------
@@ -675,6 +778,60 @@ export async function agregarNotaInterna(pedido, { texto = '', adminEmail = '' }
 }
 
 // ---------- Reembolsos (doble control) ----------
+// Lee (dentro de una transacción) si el pedido tiene Bytes usados que deban
+// devolverse al cliente. Devuelve también las referencias para actualizar.
+const leerRestitucionBytes = async (tx, base, pedidoId, pedidoRespaldo = {}) => {
+  const pedidoRef = doc(base, 'pedidos', pedidoId);
+  const pedidoSnap = await tx.get(pedidoRef);
+  const actual = pedidoSnap.exists() ? pedidoSnap.data() : pedidoRespaldo;
+  const bytesUsados = Math.max(0, Math.floor(Number(actual?.bytesUsados) || 0));
+  const uid = String(actual?.uid || pedidoRespaldo?.uid || '');
+  const restituir = bytesUsados > 0 && !actual?.bytesRestituidos && Boolean(uid);
+  let usuarioRef = null;
+  let usuarioSnap = null;
+  if (restituir) {
+    usuarioRef = doc(base, 'usuarios', uid);
+    usuarioSnap = await tx.get(usuarioRef);
+  }
+  return {
+    actual,
+    pedidoRef,
+    uid,
+    bytesUsados,
+    restituir,
+    usuarioRef,
+    usuarioSnap,
+  };
+};
+
+// Aplica la devolución de Bytes al perfil y devuelve los campos para el pedido.
+const aplicarRestitucionBytes = (tx, datos, { iso, ahora, cliente = {} }) => {
+  if (!datos?.restituir || !datos.usuarioRef) {
+    return { bytesRestituidos: 0, camposPedido: {} };
+  }
+  const perfil = datos.usuarioSnap?.exists() ? datos.usuarioSnap.data() : {};
+  const saldoActual = Math.max(0, Math.floor(Number(perfil.bytes) || 0));
+  const datosUsuario = {
+    bytes: saldoActual + datos.bytesUsados,
+    bytesActualizadoISO: iso,
+  };
+  if (!datos.usuarioSnap?.exists()) {
+    datosUsuario.uid = datos.uid;
+    datosUsuario.nombre = String(cliente?.nombre || '');
+    datosUsuario.email = String(cliente?.correo || '');
+  }
+  tx.set(datos.usuarioRef, datosUsuario, { merge: true });
+  return {
+    bytesRestituidos: datos.bytesUsados,
+    camposPedido: {
+      bytesRestituidos: true,
+      bytesRestituidosCantidad: datos.bytesUsados,
+      bytesRestituidosISO: iso,
+      bytesRestituidosMs: ahora,
+    },
+  };
+};
+
 const normalizarComprobanteReembolso = (comprobante) => {
   if (!comprobante || typeof comprobante !== 'object') return null;
   const url = String(comprobante.url || '').trim();
@@ -713,25 +870,48 @@ export async function aprobarReembolso(
     resueltoPor: String(adminEmail || ''),
   });
   const historial = Array.isArray(pedido.historialEstados) ? pedido.historialEstados : [];
+  let bytesRestituidos = 0;
 
-  await updateDoc(doc(base, 'pedidos', pedido.id), {
-    estado: 'reembolsado',
-    reembolso,
-    historialEstados: [
-      ...historial,
-      construirEntradaHistorial('reembolsado', {
-        adminEmail,
-        nota: `Reembolso aprobado. Motivo: ${motivoLimpio}`,
-        origen: 'gestor',
-      }),
-    ],
-    fechaReembolsoISO: iso,
-    fechaReembolsoMs: ahora,
-    gestionadoPor: String(adminEmail || ''),
-    fechaActualizacion: serverTimestamp(),
+  await runTransaction(base, async (tx) => {
+    const datosBytes = await leerRestitucionBytes(tx, base, pedido.id, pedido);
+    const restitucion = aplicarRestitucionBytes(tx, datosBytes, {
+      iso,
+      ahora,
+      cliente: pedido.cliente,
+    });
+    bytesRestituidos = restitucion.bytesRestituidos;
+    tx.update(datosBytes.pedidoRef, {
+      estado: 'reembolsado',
+      reembolso,
+      historialEstados: [
+        ...historial,
+        construirEntradaHistorial('reembolsado', {
+          adminEmail,
+          nota: `Reembolso aprobado. Motivo: ${motivoLimpio}`,
+          origen: 'gestor',
+        }),
+      ],
+      fechaReembolsoISO: iso,
+      fechaReembolsoMs: ahora,
+      gestionadoPor: String(adminEmail || ''),
+      fechaActualizacion: serverTimestamp(),
+      ...restitucion.camposPedido,
+    });
   });
 
-  const actualizado = { ...pedido, estado: 'reembolsado', reembolso };
+  const actualizado = {
+    ...pedido,
+    estado: 'reembolsado',
+    reembolso,
+    ...(bytesRestituidos > 0
+      ? {
+          bytesRestituidos: true,
+          bytesRestituidosCantidad: bytesRestituidos,
+          bytesRestituidosISO: iso,
+          bytesRestituidosMs: ahora,
+        }
+      : {}),
+  };
   enviarCorreoReembolsoResuelto(actualizado, 'aprobado').catch(() => {});
   registrarBitacora({
     accion: 'reembolso_aprobado',
@@ -742,7 +922,12 @@ export async function aprobarReembolso(
     descripcion: `Reembolso aprobado del pedido ${pedido.numero || pedido.id}. Motivo: ${motivoLimpio}`,
     adminEmail,
     actorRol: 'admin',
-    meta: { motivo: motivoLimpio, montoUSD: Number(pedido.totalUSD) || 0, conComprobante: Boolean(reembolso.comprobanteReembolso) },
+    meta: {
+      motivo: motivoLimpio,
+      montoUSD: Number(pedido.totalUSD) || 0,
+      conComprobante: Boolean(reembolso.comprobanteReembolso),
+      bytesRestituidos,
+    },
   }).catch(() => {});
 }
 
@@ -843,27 +1028,49 @@ export async function reembolsarPedidoDirecto(
     resueltoPor: String(adminEmail || ''),
   });
   const historial = Array.isArray(pedido.historialEstados) ? pedido.historialEstados : [];
+  let bytesRestituidos = 0;
 
-  await updateDoc(doc(base, 'pedidos', pedido.id), {
-    estado: 'reembolsado',
-    reembolso,
-    historialEstados: [
-      ...historial,
-      construirEntradaHistorial('reembolsado', {
-        adminEmail,
-        nota: `Reembolso directo emitido. Motivo: ${motivoLimpio}`,
-        origen: 'gestor',
-      }),
-    ],
-    fechaReembolsoISO: iso,
-    fechaReembolsoMs: ahora,
-    gestionadoPor: String(adminEmail || ''),
-    fechaActualizacion: serverTimestamp(),
+  await runTransaction(base, async (tx) => {
+    const datosBytes = await leerRestitucionBytes(tx, base, pedido.id, pedido);
+    const restitucion = aplicarRestitucionBytes(tx, datosBytes, {
+      iso,
+      ahora,
+      cliente: pedido.cliente,
+    });
+    bytesRestituidos = restitucion.bytesRestituidos;
+    tx.update(datosBytes.pedidoRef, {
+      estado: 'reembolsado',
+      reembolso,
+      historialEstados: [
+        ...historial,
+        construirEntradaHistorial('reembolsado', {
+          adminEmail,
+          nota: `Reembolso directo emitido. Motivo: ${motivoLimpio}`,
+          origen: 'gestor',
+        }),
+      ],
+      fechaReembolsoISO: iso,
+      fechaReembolsoMs: ahora,
+      gestionadoPor: String(adminEmail || ''),
+      fechaActualizacion: serverTimestamp(),
+      ...restitucion.camposPedido,
+    });
   });
 
-  enviarCorreoReembolsoResuelto({ ...pedido, estado: 'reembolsado', reembolso }, 'aprobado').catch(
-    () => {}
-  );
+  const actualizado = {
+    ...pedido,
+    estado: 'reembolsado',
+    reembolso,
+    ...(bytesRestituidos > 0
+      ? {
+          bytesRestituidos: true,
+          bytesRestituidosCantidad: bytesRestituidos,
+          bytesRestituidosISO: iso,
+          bytesRestituidosMs: ahora,
+        }
+      : {}),
+  };
+  enviarCorreoReembolsoResuelto(actualizado, 'aprobado').catch(() => {});
   registrarBitacora({
     accion: 'reembolso_directo',
     entidad: 'pedido',
@@ -873,7 +1080,12 @@ export async function reembolsarPedidoDirecto(
     descripcion: `Reembolso directo emitido para el pedido ${pedido.numero || pedido.id}. Motivo: ${motivoLimpio}`,
     adminEmail,
     actorRol: 'admin',
-    meta: { motivo: motivoLimpio, montoUSD: Number(pedido.totalUSD) || 0, conComprobante: Boolean(reembolso.comprobanteReembolso) },
+    meta: {
+      motivo: motivoLimpio,
+      montoUSD: Number(pedido.totalUSD) || 0,
+      conComprobante: Boolean(reembolso.comprobanteReembolso),
+      bytesRestituidos,
+    },
   }).catch(() => {});
 }
 

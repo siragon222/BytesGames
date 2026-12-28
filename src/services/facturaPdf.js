@@ -14,6 +14,7 @@ import {
 } from '../utils/pedidos';
 import { formatearGB } from '../utils/peso';
 import { obtenerRegalosItem } from '../utils/regalos';
+import { formatearBytes } from './bytes';
 
 const limpiarArchivo = (texto) =>
   String(texto || 'factura')
@@ -44,8 +45,12 @@ export async function generarFacturaPDF(pedido) {
     ) ||
     totalUSD;
   const descuentoUSD = numero(pedido.descuentoUSD);
+  const descuentoBytesUSD = Math.max(0, numero(pedido.descuentoBytesUSD));
+  const bytesUsados = Math.max(0, Math.floor(numero(pedido.bytesUsados)));
+  const bytesGanados = Math.max(0, Math.floor(numero(pedido.bytesGanados)));
   const ahorroCatalogoUSD =
-    numero(pedido.ahorroCatalogoUSD) || Math.max(0, subtotalOriginalUSD - descuentoUSD - totalUSD);
+    numero(pedido.ahorroCatalogoUSD) ||
+    Math.max(0, subtotalOriginalUSD - descuentoUSD - descuentoBytesUSD - totalUSD);
   const factor = numero(moneda.factor) || 1;
   const codigoMoneda = moneda.code || 'USD';
   const totalMoneda = formatearMontoMoneda(totalUSD, moneda);
@@ -286,6 +291,13 @@ export async function generarFacturaPDF(pedido) {
       { descuento: true }
     );
   }
+  if (descuentoBytesUSD > 0) {
+    filaTotal(
+      `Bytes aplicados (${formatearBytes(bytesUsados)} Bytes)`,
+      `− ${formatearMontoMoneda(descuentoBytesUSD, moneda)}`,
+      { descuento: true }
+    );
+  }
   doc.setDrawColor(200, 200, 200);
   doc.line(cajaX, yy - 4, cajaX + cajaAncho, yy - 4);
   yy += 8;
@@ -295,6 +307,12 @@ export async function generarFacturaPDF(pedido) {
     filaTotal('Tasa aplicada', `1 USD = ${factor.toLocaleString('en-US', { maximumFractionDigits: 4 })} ${codigoMoneda}`);
   } else {
     filaTotal('Moneda', 'USD');
+  }
+  if (bytesGanados > 0) {
+    filaTotal(
+      `Bytes ganados${pedido.bytesAcreditado ? ' (acreditados)' : ' (pendientes)'}`,
+      `${formatearBytes(bytesGanados)} Bytes`
+    );
   }
 
   // Columna izquierda: seguimiento, entrega y notas

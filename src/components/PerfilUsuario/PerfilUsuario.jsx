@@ -1,7 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { useAuth } from '../../context/AuthContext';
-import { actualizarPerfil, obtenerUsuario } from '../../services/baseDatos';
+import {
+  actualizarPerfil,
+  obtenerUsuario,
+  suscribirUsuario,
+} from '../../services/baseDatos';
 import {
   actualizarComprobantePedido,
   convertirMs,
@@ -12,6 +16,11 @@ import {
   suscribirPedidosUsuario,
 } from '../../services/pedidos';
 import { generarFacturaPDF } from '../../services/facturaPdf';
+import {
+  formatearBytes,
+  normalizarConfigBytes,
+  suscribirConfigBytes,
+} from '../../services/bytes';
 import {
   MOTIVOS_REEMBOLSO,
   PASOS_SEGUIMIENTO,
@@ -69,6 +78,8 @@ const PerfilUsuario = () => {
   const [avisoPdf, setAvisoPdf] = useState(null);
   const [pdfCargandoId, setPdfCargandoId] = useState('');
   const [pedidoResaltado, setPedidoResaltado] = useState('');
+  const [perfilNube, setPerfilNube] = useState(null);
+  const [bytesConfig, setBytesConfig] = useState(() => normalizarConfigBytes({}));
 
   // Modal de solicitud de reembolso
   const [pedidoReembolso, setPedidoReembolso] = useState(null);
@@ -96,6 +107,33 @@ const PerfilUsuario = () => {
       });
     }
   }, [usuario]);
+
+  // Configuración de Bytes (pública, en tiempo real).
+  useEffect(() => {
+    const baja = suscribirConfigBytes(
+      (config) => setBytesConfig(config),
+      () => {}
+    );
+    return () => {
+      if (typeof baja === 'function') baja();
+    };
+  }, []);
+
+  // Saldo de Bytes del perfil en tiempo real.
+  useEffect(() => {
+    if (!esGoogle || !usuario?.uid || !configurado) {
+      setPerfilNube(null);
+      return undefined;
+    }
+    const baja = suscribirUsuario(
+      usuario.uid,
+      (perfil) => setPerfilNube(perfil || null),
+      () => {}
+    );
+    return () => {
+      if (typeof baja === 'function') baja();
+    };
+  }, [esGoogle, usuario?.uid, configurado]);
 
   // Refresca el perfil desde Firestore una sola vez al entrar
   useEffect(() => {
@@ -218,6 +256,23 @@ const PerfilUsuario = () => {
   }, [compras]);
 
   const cargandoCompras = esGoogle && configurado && (!sesionFirebaseLista || cargaNube || cargaLegacy);
+
+  const saldoBytes = Math.max(
+    0,
+    Math.floor(Number(perfilNube?.bytes ?? usuario?.bytes) || 0)
+  );
+  const equivalenteBytesUSD = saldoBytes * bytesConfig.valorByteUSD;
+  const bytesPendientes = useMemo(
+    () =>
+      compras.reduce((suma, pedido) => {
+        const ganados = Math.max(0, Math.floor(Number(pedido.bytesGanados) || 0));
+        if (ganados <= 0 || pedido.bytesAcreditado) return suma;
+        const estado = normalizarEstado(pedido.estado);
+        if (estado === 'reembolsado' || estado === 'reembolso_en_proceso') return suma;
+        return suma + ganados;
+      }, 0),
+    [compras]
+  );
 
   // Resalta el pedido indicado en la URL (#/perfil?pedido=BG-...)
   useEffect(() => {
@@ -475,6 +530,40 @@ const PerfilUsuario = () => {
           </button>
         </div>
 
+        {/* ---------- Mis Bytes ---------- */}
+        {esGoogle && bytesConfig.activo && (
+          <section className="perfil-bytes" aria-label="Mis Bytes">
+            <div className="perfil-bytes-principal">
+              <span className="perfil-bytes-icono" aria-hidden="true">
+                🪙
+              </span>
+              <div>
+                <span className="perfil-bytes-etiqueta">Mis Bytes</span>
+                <strong className="perfil-bytes-saldo">{formatearBytes(saldoBytes)} Bytes</strong>
+                <span className="perfil-bytes-equivalente">
+                  Equivalen a {formatearUSD(equivalenteBytesUSD)} en descuentos
+                </span>
+              </div>
+            </div>
+            <div className="perfil-bytes-datos">
+              <div>
+                <span>Pendientes por acreditar</span>
+                <strong>{formatearBytes(bytesPendientes)} Bytes</strong>
+                <small>De pedidos pagados aún sin acreditar por el administrador</small>
+              </div>
+              <div>
+                <span>Cómo se usan</span>
+                <strong>Opcional</strong>
+                <small>
+                  Marca “Usar mis Bytes” en el carrito. Ganas{' '}
+                  {bytesConfig.porcentajeGanancia}% en Bytes por compra y puedes canjear hasta el{' '}
+                  {bytesConfig.porcentajeMaximoCanje}% del subtotal.
+                </small>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* ---------- Formulario ---------- */}
         <form className="perfil-formulario" onSubmit={guardar}>
           <h2 className="perfil-subtitulo">Personaliza tu perfil</h2>
@@ -631,12 +720,23 @@ const PerfilUsuario = () => {
                   Number(c.totalUSD) ||
                   0;
                 const descuentoUSD = Number(c.descuentoUSD) || 0;
+                const descuentoBytesUSD = Math.max(0, Number(c.descuentoBytesUSD) || 0);
+                const bytesUsados = Math.max(0, Math.floor(Number(c.bytesUsados) || 0));
+                const bytesGanados = Math.max(0, Math.floor(Number(c.bytesGanados) || 0));
+                const bytesRestituidos = c.bytesRestituidos === true;
                 const ahorroCatalogoUSD =
                   Number(c.ahorroCatalogoUSD) ||
-                  Math.max(0, subtotalOriginalUSD - descuentoUSD - (Number(c.totalUSD) || 0));
+                  Math.max(
+                    0,
+                    subtotalOriginalUSD - descuentoUSD - descuentoBytesUSD - (Number(c.totalUSD) || 0)
+                  );
                 const moneda = c.moneda || { code: 'USD', symbol: '$ ', factor: 1 };
                 const mostrarDesglose =
-                  ahorroCatalogoUSD > 0 || descuentoUSD > 0 || Boolean(c.cupon) || Boolean(comprobante);
+                  ahorroCatalogoUSD > 0 ||
+                  descuentoUSD > 0 ||
+                  descuentoBytesUSD > 0 ||
+                  Boolean(c.cupon) ||
+                  Boolean(comprobante);
                 const fechaSolicitud = reembolso
                   ? convertirMs(reembolso.fechaSolicitudMs) ||
                     convertirMs(reembolso.fechaSolicitudISO)
@@ -738,6 +838,12 @@ const PerfilUsuario = () => {
                             <span>− {formatearUSD(descuentoUSD)}</span>
                           </div>
                         )}
+                        {descuentoBytesUSD > 0 && (
+                          <div className="perfil-desglose-fila perfil-desglose-bytes">
+                            <span>Bytes aplicados ({formatearBytes(bytesUsados)} Bytes)</span>
+                            <span>− {formatearUSD(descuentoBytesUSD)}</span>
+                          </div>
+                        )}
                         <div className="perfil-desglose-fila perfil-desglose-total">
                           <span>Total</span>
                           <strong>{monto}</strong>
@@ -753,6 +859,30 @@ const PerfilUsuario = () => {
                             </span>
                             <span>Total en USD: {formatearUSD(c.totalUSD)}</span>
                           </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* ---------- Bytes del pedido ---------- */}
+                    {(bytesUsados > 0 || bytesGanados > 0) && (
+                      <div className="perfil-compra-bytes">
+                        {bytesUsados > 0 && (
+                          <span>
+                            🪙 Usaste <strong>{formatearBytes(bytesUsados)} Bytes</strong> (
+                            −{formatearUSD(descuentoBytesUSD)})
+                            {bytesRestituidos ? ' · Restituidos por el reembolso' : ''}
+                          </span>
+                        )}
+                        {bytesGanados > 0 && (
+                          <span>
+                            {c.bytesAcreditado ? '✅' : '⏳'} Ganaste{' '}
+                            <strong>{formatearBytes(bytesGanados)} Bytes</strong> ·{' '}
+                            {c.bytesAcreditado
+                              ? 'acreditados en tu perfil'
+                              : estadoNorm === 'reembolsado' || estadoNorm === 'reembolso_en_proceso'
+                                ? 'no aplican por reembolso'
+                                : 'pendientes de acreditar por el administrador'}
+                          </span>
                         )}
                       </div>
                     )}

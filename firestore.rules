@@ -88,11 +88,12 @@ service cloud.firestore {
       allow delete: if esAdmin();
     }
 
-    // ---------- Configuración pública de divisas y plantillas de WhatsApp ----------
-    // Las tasas de divisas las lee cualquier visitante; las plantillas y
-    // cualquier otro documento de configuración solo los lee el admin.
+    // ---------- Configuración pública (divisas, FAQ y Bytes) ----------
+    // Las tasas de divisas, las preguntas frecuentes y la configuración de
+    // Bytes las lee cualquier visitante; las plantillas y cualquier otro
+    // documento de configuración solo los lee el admin.
     match /configuracion/{docId} {
-      allow read: if docId == 'divisas' || esAdmin();
+      allow read: if docId in ['divisas', 'preguntasFrecuentes', 'bytes'] || esAdmin();
       allow write: if esAdmin();
     }
 

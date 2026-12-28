@@ -10,6 +10,7 @@ import {
 } from '../../services/pedidos';
 import { obtenerUsuario } from '../../services/baseDatos';
 import { etiquetaValorCupon } from '../../services/cupones';
+import { formatearBytes } from '../../services/bytes';
 import { registrarEventoAnalitica } from '../../services/analitica';
 import { generarFacturaPDF } from '../../services/facturaPdf';
 import {
@@ -75,6 +76,15 @@ const CarritoCheckout = () => {
     totalUnidades,
     totalGB,
     carritoId,
+    bytesConfig,
+    bytesDisponibles,
+    puedeUsarBytes,
+    usarBytes,
+    setUsarBytes,
+    descuentoBytesUSD,
+    bytesUsados,
+    maxDescuentoBytesUSD,
+    bytesGanadosEstimados,
   } = useContext(CartContext);
   const { selectedCurrency } = useContext(CurrencyContext);
   const { usuario, esInvitado, esGoogle, configurado, iniciarConGoogle } = useAuth();
@@ -331,8 +341,20 @@ const CarritoCheckout = () => {
   };
 
   // ---------- Mensaje de factura para WhatsApp ----------
-  const construirMensajeFactura = (numeroPedido, comprobante = null) => {
+  const construirMensajeFactura = (numeroPedido, comprobante = null, pedidoExtra = null) => {
     const metodo = METODOS_PAGO.find((m) => m.id === datos.metodoPago)?.label || datos.metodoPago;
+    const bytesUsadosPedido =
+      Number.isFinite(Number(pedidoExtra?.bytesUsados)) && Number(pedidoExtra?.bytesUsados) > 0
+        ? Number(pedidoExtra.bytesUsados)
+        : bytesUsados;
+    const descuentoBytesPedido =
+      Number.isFinite(Number(pedidoExtra?.descuentoBytesUSD)) && descuentoBytesUSD <= 0
+        ? Number(pedidoExtra.descuentoBytesUSD)
+        : descuentoBytesUSD;
+    const bytesGanadosPedido =
+      Number.isFinite(Number(pedidoExtra?.bytesGanados)) && Number(pedidoExtra?.bytesGanados) > 0
+        ? Number(pedidoExtra.bytesGanados)
+        : bytesGanadosEstimados;
     let enlaceSeguimiento = '#/perfil';
     try {
       enlaceSeguimiento = `${window.location.origin}${window.location.pathname}#/perfil?pedido=${encodeURIComponent(
@@ -396,9 +418,19 @@ const CarritoCheckout = () => {
     if (descuentoUSD > 0) {
       msg += `Cupón${cupon?.codigo ? ` (${cupon.codigo})` : ''}: − ${formatear(descuentoUSD)}\n`;
     }
+    if (descuentoBytesPedido > 0) {
+      msg += `Bytes aplicados (${formatearBytes(bytesUsadosPedido)} Bytes): − ${formatear(
+        descuentoBytesPedido
+      )}\n`;
+    }
     msg += `💰 *TOTAL: ${formatear(totalUSD)}* (${totalUnidades} ${
       totalUnidades === 1 ? 'producto' : 'productos'
     })\n`;
+    if (bytesGanadosPedido > 0) {
+      msg += `🪙 *BYTES GANADOS: ${formatearBytes(
+        bytesGanadosPedido
+      )}* (se acreditan al verificarse el pago)\n`;
+    }
     if (selectedCurrency.code !== 'USD') {
       msg += `Moneda: ${selectedCurrency.code} · Tasa: 1 USD = ${selectedCurrency.factor.toLocaleString(
         'en-US',
@@ -462,9 +494,13 @@ const CarritoCheckout = () => {
         numero: numeroPedido,
         cliente: clienteDatos,
         items,
+        subtotalUSD,
         subtotalOriginalUSD,
         ahorroCatalogoUSD,
         descuentoUSD,
+        descuentoBytesUSD,
+        bytesUsados,
+        bytesConfig,
         cupon: cupon
           ? {
               codigo: cupon.codigo,
@@ -491,13 +527,6 @@ const CarritoCheckout = () => {
         origen: 'web',
       });
       const numeroFinal = resultado.numero || numeroPedido;
-      const mensaje = construirMensajeFactura(numeroFinal, comprobante);
-
-      guardarDatosLocales({
-        ...clienteDatos,
-        metodoPago: datos.metodoPago,
-      });
-
       const pedidoGuardado = {
         ...(resultado.pedido || {}),
         id: resultado.id,
@@ -505,6 +534,13 @@ const CarritoCheckout = () => {
         comprobante,
         referencia: referencia.trim(),
       };
+      const mensaje = construirMensajeFactura(numeroFinal, comprobante, pedidoGuardado);
+
+      guardarDatosLocales({
+        ...clienteDatos,
+        metodoPago: datos.metodoPago,
+      });
+
       setPedidoConfirmado({
         id: resultado.id,
         numero: numeroFinal,
@@ -572,7 +608,9 @@ const CarritoCheckout = () => {
     navigate('/');
   };
 
-  const mostrarDesglose = ahorroCatalogoUSD > 0 || descuentoUSD > 0 || Boolean(cupon);
+  const mostrarDesglose =
+    ahorroCatalogoUSD > 0 || descuentoUSD > 0 || Boolean(cupon) || descuentoBytesUSD > 0;
+  const mostrarBytes = esGoogle && bytesConfig.activo;
   const comprobanteVistaPrevia = comprobanteArchivo?.dataUrl || '';
 
   // ---------- Render ----------
@@ -750,6 +788,54 @@ const CarritoCheckout = () => {
                   )}
                 </form>
 
+                {mostrarBytes && (
+                  <div className={`checkout-bytes ${usarBytes ? 'checkout-bytes-activo' : ''}`}>
+                    <div className="checkout-bytes-cabecera">
+                      <div>
+                        <strong>🪙 Mis Bytes</strong>
+                        <span>
+                          Saldo disponible: <strong>{formatearBytes(bytesDisponibles)} Bytes</strong>
+                        </span>
+                      </div>
+                      <span className="checkout-bytes-etiqueta">
+                        {bytesGanadosEstimados > 0
+                          ? `Ganarás aprox. ${formatearBytes(bytesGanadosEstimados)} Bytes`
+                          : 'Acumula para tu próxima compra'}
+                      </span>
+                    </div>
+                    {puedeUsarBytes ? (
+                      <label className="checkout-bytes-check">
+                        <input
+                          type="checkbox"
+                          checked={usarBytes}
+                          onChange={(e) => setUsarBytes(e.target.checked)}
+                        />
+                        <span>
+                          <strong>Usar mis Bytes en esta compra</strong>
+                          <small>
+                            {usarBytes
+                              ? `Canjeas ${formatearBytes(
+                                  bytesUsados
+                                )} Bytes y ahorras ${formatear(descuentoBytesUSD)}.`
+                              : `Puedes ahorrar hasta ${formatear(
+                                  maxDescuentoBytesUSD
+                                )} según tu saldo y el máximo permitido por pedido.`}
+                          </small>
+                        </span>
+                      </label>
+                    ) : (
+                      <p className="checkout-bytes-aviso">
+                        {bytesDisponibles > 0
+                          ? 'Con este pedido no hay descuento canjeable por Bytes en este momento.'
+                          : 'Aún no tienes Bytes acreditados. Cada compra genera Bytes que el administrador acredita en tu perfil al verificar el pago.'}
+                      </p>
+                    )}
+                    <p className="checkout-bytes-nota">
+                      Los Bytes son opcionales: si dejas la casilla desmarcada, se acumulan para tu próxima compra.
+                    </p>
+                  </div>
+                )}
+
                 <div className="checkout-desglose">
                   {ahorroCatalogoUSD > 0 && (
                     <>
@@ -773,6 +859,12 @@ const CarritoCheckout = () => {
                     <div className="checkout-desglose-fila checkout-desglose-ahorro">
                       <span>Cupón {cupon?.codigo ? `(${cupon.codigo})` : ''}</span>
                       <span>− {formatear(descuentoUSD)}</span>
+                    </div>
+                  )}
+                  {descuentoBytesUSD > 0 && (
+                    <div className="checkout-desglose-fila checkout-desglose-bytes">
+                      <span>Bytes aplicados ({formatearBytes(bytesUsados)} Bytes)</span>
+                      <span>− {formatear(descuentoBytesUSD)}</span>
                     </div>
                   )}
                   <div className="checkout-desglose-fila checkout-desglose-total">
@@ -1020,10 +1112,22 @@ const CarritoCheckout = () => {
                     <span>− {formatear(descuentoUSD)}</span>
                   </div>
                 )}
+                {descuentoBytesUSD > 0 && (
+                  <div className="checkout-desglose-fila checkout-desglose-bytes">
+                    <span>Bytes aplicados ({formatearBytes(bytesUsados)} Bytes)</span>
+                    <span>− {formatear(descuentoBytesUSD)}</span>
+                  </div>
+                )}
                 <div className="checkout-desglose-fila checkout-desglose-total">
                   <span>Total:</span>
                   <strong>{formatear(totalUSD)}</strong>
                 </div>
+                {bytesGanadosEstimados > 0 && (
+                  <div className="checkout-desglose-bytes-ganados">
+                    🪙 Ganarás <strong>{formatearBytes(bytesGanadosEstimados)} Bytes</strong> al
+                    verificarse el pago.
+                  </div>
+                )}
                 {selectedCurrency.code !== 'USD' && (
                   <div className="checkout-desglose-tasa">
                     <span>

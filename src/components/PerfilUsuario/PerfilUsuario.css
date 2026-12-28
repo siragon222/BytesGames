@@ -953,6 +953,10 @@
   color: #86efac;
 }
 
+.perfil-desglose-bytes {
+  color: #ffd75e;
+}
+
 .perfil-desglose-total {
   padding-top: 6px;
   border-top: 1px dashed #2c2c2c;
@@ -1085,6 +1089,123 @@
   color: #fde68a;
 }
 
+/* ---------- Mis Bytes ---------- */
+.perfil-bytes {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 14px;
+  align-items: stretch;
+  margin-bottom: 22px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 215, 94, 0.28);
+  background:
+    radial-gradient(260px 180px at 0% 0%, rgba(255, 215, 94, 0.16), transparent 70%),
+    #17150e;
+}
+
+.perfil-bytes-principal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.perfil-bytes-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ffd75e, #d9a400);
+  font-size: 1.5rem;
+  box-shadow: 0 8px 20px rgba(217, 164, 0, 0.26);
+}
+
+.perfil-bytes-principal > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.perfil-bytes-etiqueta {
+  color: #b8ad83;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.perfil-bytes-saldo {
+  color: #ffe08a;
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.perfil-bytes-equivalente {
+  color: #a8a390;
+  font-size: 0.74rem;
+}
+
+.perfil-bytes-datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.perfil-bytes-datos > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 215, 94, 0.14);
+  background: rgba(0, 0, 0, 0.22);
+  min-width: 0;
+}
+
+.perfil-bytes-datos span {
+  color: #9c957c;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+  text-transform: uppercase;
+}
+
+.perfil-bytes-datos strong {
+  color: #f4f1e4;
+  font-size: 0.8rem;
+}
+
+.perfil-bytes-datos small {
+  color: #8d8978;
+  font-size: 0.67rem;
+  line-height: 1.4;
+}
+
+/* ---------- Bytes en cada pedido ---------- */
+.perfil-compra-bytes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px dashed rgba(255, 215, 94, 0.24);
+  background: rgba(255, 215, 94, 0.045);
+  color: #a8a390;
+  font-size: 0.73rem;
+  line-height: 1.45;
+}
+
+.perfil-compra-bytes strong {
+  color: #ffe08a;
+}
+
 @media (max-width: 620px) {
   .perfil-pasos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1097,5 +1218,13 @@
   .perfil-compra-acciones > button {
     flex: 1 1 100%;
     width: 100%;
+  }
+
+  .perfil-bytes {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-bytes-datos {
+    grid-template-columns: 1fr;
   }
 }
