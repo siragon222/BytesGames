@@ -585,107 +585,6 @@
   100% { transform: scale(1.08); } /* Increased zoom effect */
 }
 
-.gift-game-selection {
-  margin-top: 20px;
-  padding: 15px;
-  border: 1px solid #444;
-  border-radius: 8px;
-  background-color: #222;
-  color: #eee;
-}
-
-.gift-game-selection label {
-  display: block;
-  margin-bottom: 10px;
-  font-weight: bold;
-  font-size: var(--font-size-normal); /* Adjusted from 1.1em to use normal variable */
-}
-
-.gift-game-selection .gift-game-help {
-  margin: -4px 0 12px;
-  color: #ffb3b3;
-  font-size: 0.82rem;
-  line-height: 1.4;
-}
-
-.gift-game-options {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.gift-game-option {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  cursor: pointer;
-}
-
-.gift-game-option .gift-game-peso {
-  margin-left: auto;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(255, 0, 0, 0.55);
-  color: #ffb3b3;
-  font-size: 0.72rem;
-  font-weight: 700;
-  line-height: 1.4;
-  white-space: nowrap;
-}
-
-.circular-checkbox {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  border: 2px solid #fff; /* White border */
-  border-radius: 50%;
-  width: 20px; /* Slightly larger for better visibility */
-  height: 20px; /* Slightly larger for better visibility */
-  outline: none;
-  cursor: pointer;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease-in-out; /* Smooth transition for effects */
-}
-
-.circular-checkbox:checked {
-  background-color: #ff0000; /* Red for checked */
-  border-color: #ff0000;
-  transform: scale(1.1); /* Slightly scale up when checked */
-  box-shadow: 0 0 8px rgba(255, 0, 0, 0.6); /* Red glow effect */
-}
-
-.circular-checkbox:checked::before {
-  content: '\2713'; /* Checkmark character */
-  display: block;
-  color: white;
-  font-size: var(--font-size-small); /* Adjusted to use small font size variable */
-  font-weight: bold;
-}
-
-.circular-checkbox:hover {
-  box-shadow: 0 0 5px rgba(255, 255, 255, 0.8); /* White glow on hover */
-}
-
-.gift-game-option label {
-  margin-bottom: 0;
-  font-weight: normal;
-  cursor: pointer;
-}
-
-.selected-gift-game-info {
-  margin-top: 15px;
-  padding: 10px;
-  background-color: #333;
-  border-radius: 5px;
-  font-style: italic;
-  color: #fff;
-}
-
 .language-selection-section {
   margin-top: 15px; /* Adjusted to reduce space at the top */
   padding: 20px 15px;
@@ -804,6 +703,12 @@
   line-height: 1.5;
 }
 
+.gift8-picker-count {
+  color: #ffb3b3;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
 .gift8-picker-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -841,6 +746,22 @@
   border-color: #ff0000;
   background: linear-gradient(180deg, rgba(255, 0, 0, 0.22), #111111 70%);
   box-shadow: 0 0 0 1px #ff0000, 0 0 22px rgba(255, 0, 0, 0.45);
+}
+
+.gift8-option:disabled,
+.gift8-option.gift8-option-locked {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  border-color: #333333;
+}
+
+.gift8-option:disabled:hover,
+.gift8-option.gift8-option-locked:hover {
+  border-color: #333333;
+  transform: none;
+  box-shadow: none;
 }
 
 .gift8-option-cover {

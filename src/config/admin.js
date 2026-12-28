@@ -18,7 +18,13 @@ export const ADMIN_EMAILS = [
 // Opcional: UIDs de Firebase autorizados (si prefieres usar UID en vez de correo).
 export const ADMIN_UIDS = [];
 
+// Único correo propietario con permiso para ver y modificar el Catálogo.
+export const CATALOGO_EMAIL = 'siragon222@gmail.com';
+
 export const normalizarEmail = (email) => String(email || '').trim().toLowerCase();
+
+export const esDuenoCatalogo = (email) =>
+  normalizarEmail(email) === normalizarEmail(CATALOGO_EMAIL);
 
 export const esAdminAutorizado = (usuario) => {
   if (!usuario) return false;

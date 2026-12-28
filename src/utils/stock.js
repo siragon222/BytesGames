@@ -5,17 +5,21 @@
 //  - El agotamiento general del producto depende del stock manual.
 // ============================================================
 
-// Detalle de licencia/edición con precio 0 = agotado
-export const detalleAgotado = (detalle) =>
-  Boolean(detalle) && typeof detalle.price === 'number' && detalle.price <= 0;
+// Detalle de licencia/edición: agotado por bandera manual o por precio 0.
+export const detalleAgotado = (detalle) => {
+  if (!detalle || typeof detalle !== 'object') return false;
+  if (detalle.agotado === true) return true;
+  if (detalle.agotado === false) return false;
+  return typeof detalle.price === 'number' && detalle.price <= 0;
+};
 
-// Un bloque (consola/launcher) está agotado si tiene precios y todos son 0
+// Un bloque (consola/launcher) está agotado si tiene precios y todos están agotados
 export const bloqueAgotado = (bloque) => {
   if (!bloque || typeof bloque !== 'object') return false;
   const detalles = Object.values(bloque).filter(
     (valor) => valor && typeof valor === 'object' && typeof valor.price === 'number'
   );
-  return detalles.length > 0 && detalles.every((detalle) => detalle.price <= 0);
+  return detalles.length > 0 && detalles.every((detalle) => detalleAgotado(detalle));
 };
 
 // Un precio de $0 no marca agotado el producto completo.

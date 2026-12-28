@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useFirebaseAuthUsuario } from '../../hooks/useFirebaseAuth';
 import {
   esAdminAutorizado,
+  esDuenoCatalogo,
   hayAdminConfigurado,
   normalizarEmail,
 } from '../../config/admin';
@@ -118,6 +119,7 @@ const PanelGestion = () => {
     Boolean(fbUsuario) &&
     esAdminAutorizado({ uid: fbUsuario.uid, email: fbUsuario.email });
   const emailAdmin = fbUsuario?.email || usuario?.email || '';
+  const puedeGestionarCatalogo = esDuenoCatalogo(emailAdmin);
 
   // La tienda bloquea el scroll en algunas vistas; el panel usa su propio scroll.
   useEffect(() => {
@@ -439,7 +441,9 @@ const PanelGestion = () => {
       tonoBadge: 'proceso',
     },
     { id: 'clientes', icono: '👥', label: 'Clientes', badge: clientes.length },
-    { id: 'catalogo', icono: '🎮', label: 'Catálogo' },
+    ...(puedeGestionarCatalogo
+      ? [{ id: 'catalogo', icono: '🎮', label: 'Catálogo' }]
+      : []),
     { id: 'cupones', icono: '🏷️', label: 'Cupones', badge: cupones.length },
     { id: 'caja', icono: '💵', label: 'Caja' },
     { id: 'plantillas', icono: '💬', label: 'Plantillas' },
@@ -492,6 +496,17 @@ const PanelGestion = () => {
       );
     }
     if (tab === 'catalogo') {
+      if (!puedeGestionarCatalogo) {
+        return (
+          <div className="pg-seccion">
+            <div className="pg-vacio">
+              <div className="pg-vacio-icono">🔒</div>
+              <h3>Acceso restringido</h3>
+              <p>La sección Catálogo solo está disponible para el propietario autorizado.</p>
+            </div>
+          </div>
+        );
+      }
       return <GestionCatalogo adminEmail={emailAdmin} />;
     }
     if (tab === 'cupones') {

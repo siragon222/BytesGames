@@ -29,14 +29,19 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
   const [selectedEdition, setSelectedEdition] = useState('');
   const [selectedLicense, setSelectedLicense] = useState('');
   const { selectedCurrency } = useContext(CurrencyContext);
-  const [selectedGiftGames, setSelectedGiftGames] = useState([]); // IDs de los juegos de regalo seleccionados
-  const [giftAlertMessage, setGiftAlertMessage] = useState(''); // Mensaje del modal de alerta de regalo
-  // Promoción de regalos de 8$: lista de candidatos desbloqueada al
-  // pulsar "Añadir al Carrito". Sin selección predeterminada: el
-  // usuario elige cada regalo individualmente antes de confirmar.
+  const [selectedGiftGames, setSelectedGiftGames] = useState([]); // IDs seleccionados en el picker (listas de regalo)
+  // Promoción de regalos de 8$: ventana flotante que se abre al pulsar
+  // "Añadir al Carrito". Sin selección predeterminada: el usuario elige
+  // el regalo (o los regalos configurados) antes de confirmar.
   const [showGiftPicker, setShowGiftPicker] = useState(false);
   const [giftElegido, setGiftElegido] = useState(null);
   const [selectedLanguage, setSelectedLanguage] = useState(null); // New state for selected language
+
+  const cerrarGiftPicker = () => {
+    setShowGiftPicker(false);
+    setGiftElegido(null);
+    setSelectedGiftGames([]);
+  };
 
   // Derived state to check if any specific console is selected
   const isSubConsoleSelected = selectedPlayStationConsole || selectedXboxConsole || selectedPcLauncher;
@@ -48,6 +53,7 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
       if (e.key === 'Escape') {
         setShowGiftPicker(false);
         setGiftElegido(null);
+        setSelectedGiftGames([]);
       }
     };
     document.addEventListener('keydown', onKeyDown);
@@ -62,7 +68,6 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
   // Reset selected gift game and other selections when the game prop changes
   React.useEffect(() => {
     setSelectedGiftGames([]);
-    setGiftAlertMessage('');
     setShowGiftPicker(false);
     setGiftElegido(null);
     setSelectedLanguage(null); // Reset selected language when game changes
@@ -77,7 +82,6 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
   // Reset selected gift game when the selected console changes
   React.useEffect(() => {
     setSelectedGiftGames([]);
-    setGiftAlertMessage('');
     setSelectedLanguage(null); // Reset selected language when console changes
   }, [selectedPlayStationConsole, selectedXboxConsole, selectedPcLauncher]);
 
@@ -177,13 +181,14 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
     setSelectedEdition(''); // Ensure only one is selected
   };
 
-  // Lista de juegos de regalo de la consola seleccionada (PS4/PS5)
+  // Lista de juegos de regalo configurada para el producto (PS4/PS5).
+  // Si la consola seleccionada no tiene lista propia, usa la otra como respaldo.
   const listaRegalosConsola =
     selectedPlayStationConsole === 'PS4'
-      ? game?.JuegosdeRegaloPs4List || ''
+      ? game?.JuegosdeRegaloPs4List || game?.JuegosdeRegaloPs5List || ''
       : selectedPlayStationConsole === 'PS5'
-        ? game?.JuegosdeRegaloPs5List || ''
-        : '';
+        ? game?.JuegosdeRegaloPs5List || game?.JuegosdeRegaloPs4List || ''
+        : game?.JuegosdeRegaloPs4List || game?.JuegosdeRegaloPs5List || '';
 
   const opcionesRegalosLista = React.useMemo(() => {
     if (!listaRegalosConsola) return [];
@@ -209,32 +214,13 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
       )
     : 0;
 
-  const handleGiftGameSelect = (giftGame) => {
+  const alternarRegaloLista = (giftGame) => {
     const giftId = String(giftGame.id);
-    const yaSeleccionado = selectedGiftGames.includes(giftId);
-    let siguienteSeleccion;
-
-    if (yaSeleccionado) {
-      siguienteSeleccion = selectedGiftGames.filter((id) => id !== giftId);
-    } else {
-      if (selectedGiftGames.length >= regalosRequeridos) {
-        setGiftAlertMessage(
-          `Solo puedes seleccionar ${regalosRequeridos} ${
-            regalosRequeridos === 1 ? 'juego de regalo' : 'juegos de regalo'
-          }.`
-        );
-        return;
-      }
-      siguienteSeleccion = [...selectedGiftGames, giftId];
-    }
-
-    setSelectedGiftGames(siguienteSeleccion);
-    if (onGiftGameSelect) {
-      const objetosSeleccionados = siguienteSeleccion
-        .map((id) => games.find((g) => String(g.id) === id))
-        .filter(Boolean);
-      onGiftGameSelect(objetosSeleccionados);
-    }
+    setSelectedGiftGames((prev) => {
+      if (prev.includes(giftId)) return prev.filter((id) => id !== giftId);
+      if (prev.length >= regalosRequeridos) return prev;
+      return [...prev, giftId];
+    });
   };
 
   // Precios y descripciones de ediciones por plataforma (usar los datos del juego)
@@ -314,6 +300,7 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
     if (!esRegalo8) return [];
     return [...games, ...combos].filter(
       (p) =>
+        p.regalo === 'si' &&
         p.Oculto !== 'si' &&
         p.price === '$8' &&
         p.stock === 'si' &&
@@ -405,41 +392,48 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
   };
 
   const handleAddToCart = () => {
-    // Productos con lista de regalos (ej. Borderlands 3: 2 de 3)
-    if (tieneListaRegalo) {
-      const regalosSeleccionados = selectedGiftGames
-        .map((id) => games.find((g) => String(g.id) === String(id)))
-        .filter(Boolean)
-        .map((g) => g.title);
-      if (regalosSeleccionados.length < regalosRequeridos) {
-        setGiftAlertMessage(
-          regalosRequeridos > 1
-            ? `¡Por favor, selecciona tus ${regalosRequeridos} juegos de regalo para completar tu compra!`
-            : '¡Por favor, selecciona un juego de regalo para completar tu compra!'
-        );
-        return;
-      }
-      if (!selectedLicense && !selectedEdition) return;
-      agregarAlCarrito(regalosSeleccionados);
-      return;
-    }
-
     if (!selectedLicense && !selectedEdition) return;
 
-    // Regalos de 8$: al pulsar "Añadir al Carrito" se desbloquea la
-    // lista de juegos de 8$ para elegir el regalo (sin predeterminado).
+    // Promoción de regalos: los productos con regalo abren siempre el
+    // selector flotante (Borderlands 3: 2 de 3; resto: 1 disponible).
     if (esRegalo8) {
-      if (!giftElegido) {
-        setShowGiftPicker(true);
-        return;
-      }
-      agregarAlCarrito(giftElegido.title);
-      setShowGiftPicker(false);
       setGiftElegido(null);
+      setSelectedGiftGames([]);
+      setShowGiftPicker(true);
       return;
     }
 
     agregarAlCarrito('');
+  };
+
+  const candidatosGiftPicker = tieneListaRegalo ? opcionesRegalosLista : candidatosRegalo8;
+  const seleccionadosPicker = tieneListaRegalo
+    ? selectedGiftGames
+    : giftElegido
+      ? [String(giftElegido.id)]
+      : [];
+  const puedeConfirmarRegalo = tieneListaRegalo
+    ? selectedGiftGames.length === regalosRequeridos
+    : Boolean(giftElegido);
+
+  const confirmarRegalo = () => {
+    if (tieneListaRegalo) {
+      if (selectedGiftGames.length !== regalosRequeridos) return;
+      const objetosSeleccionados = selectedGiftGames
+        .map((id) => games.find((g) => String(g.id) === String(id)))
+        .filter(Boolean);
+      const titulosSeleccionados = objetosSeleccionados.map((g) => g.title);
+      if (titulosSeleccionados.length !== regalosRequeridos) return;
+      agregarAlCarrito(titulosSeleccionados);
+      if (onGiftGameSelect) onGiftGameSelect(objetosSeleccionados);
+      cerrarGiftPicker();
+      return;
+    }
+    if (!giftElegido) return;
+    const objetoRegalo = giftElegido;
+    agregarAlCarrito(objetoRegalo.title);
+    if (onGiftGameSelect) onGiftGameSelect([objetoRegalo]);
+    cerrarGiftPicker();
   };
 
   // Pesos de instalación por consola (GB)
@@ -763,19 +757,16 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
       )}
 
       {/* ============================================================
-          PROMOCIÓN DE REGALOS DE 8$: lista desbloqueada al pulsar
-          "Añadir al Carrito". Sin selección predeterminada: el
-          usuario elige cada regalo individualmente y confirma.
-          Solo se pueden canjear juegos de 8$ entre sí.
+          PROMOCIÓN DE REGALOS DE 8$: ventana flotante que se abre al
+          pulsar "Añadir al Carrito". Sin selección predeterminada: el
+          usuario elige el regalo (o los regalos configurados) y confirma.
+          Borderlands 3 usa su lista (2 de 3); el resto, 1 regalo de $8.
           ============================================================ */}
       {esRegalo8 && showGiftPicker && createPortal(
         <div
           className="gift8-overlay"
           onMouseDown={(e) => {
-            if (e.target === e.currentTarget) {
-              setShowGiftPicker(false);
-              setGiftElegido(null);
-            }
+            if (e.target === e.currentTarget) cerrarGiftPicker();
           }}
         >
           <div
@@ -786,17 +777,33 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
           >
             <div className="gift8-picker-header">
               <div>
-                <h3 id="gift8-picker-title" className="section-title">Elige tu regalo</h3>
-                <p className="gift8-picker-info">
-                  Este producto incluye un regalo: elige uno de los juegos
-                  disponibles. Los regalos de esta promoción solo se pueden
-                  canjear entre sí.
-                </p>
+                <h3 id="gift8-picker-title" className="section-title">
+                  {tieneListaRegalo && regalosRequeridos > 1
+                    ? `Elige tus ${regalosRequeridos} regalos`
+                    : 'Elige tu regalo'}
+                </h3>
+                {tieneListaRegalo ? (
+                  <p className="gift8-picker-info">
+                    {regalosRequeridos > 1
+                      ? `Este producto incluye ${regalosRequeridos} regalos: elige ${regalosRequeridos} de los ${opcionesRegalosLista.length} juegos disponibles.`
+                      : 'Este producto incluye un regalo: elige uno de los juegos disponibles.'}
+                    {' '}
+                    <strong className="gift8-picker-count">
+                      Seleccionados: {selectedGiftGames.length}/{regalosRequeridos}
+                    </strong>
+                  </p>
+                ) : (
+                  <p className="gift8-picker-info">
+                    Este producto incluye un regalo: elige uno de los juegos
+                    disponibles. Los regalos de esta promoción solo se pueden
+                    canjear entre sí.
+                  </p>
+                )}
               </div>
             </div>
 
             <div className="gift8-picker-list">
-              {candidatosRegalo8.map((candidato) => {
+              {candidatosGiftPicker.map((candidato) => {
                 const comboImages = Array.isArray(candidato.comboImages) ? candidato.comboImages : [];
                 const comboObjects = Array.isArray(candidato.comboObjects) ? candidato.comboObjects : [];
                 const comboCoverCount = comboObjects.length || comboImages.length;
@@ -805,14 +812,33 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
                   ? Array.from({ length: comboCoverCount }, (_, index) => comboImages[index])
                   : [candidato.image];
                 const pesosCandidato = obtenerPesosProducto(candidato);
+                const seleccionado = seleccionadosPicker.includes(String(candidato.id));
+                const bloqueado =
+                  tieneListaRegalo &&
+                  !seleccionado &&
+                  selectedGiftGames.length >= regalosRequeridos;
 
                 return (
                   <button
                     key={candidato.id}
                     type="button"
-                    className={`gift8-option ${giftElegido && giftElegido.id === candidato.id ? 'selected' : ''}`}
-                    onClick={() => setGiftElegido(candidato)}
-                    aria-pressed={Boolean(giftElegido && giftElegido.id === candidato.id)}
+                    className={`gift8-option ${seleccionado ? 'selected' : ''} ${
+                      bloqueado ? 'gift8-option-locked' : ''
+                    }`}
+                    onClick={() => {
+                      if (tieneListaRegalo) {
+                        alternarRegaloLista(candidato);
+                      } else {
+                        setGiftElegido(candidato);
+                      }
+                    }}
+                    disabled={bloqueado}
+                    aria-pressed={seleccionado}
+                    title={
+                      bloqueado
+                        ? `Ya elegiste ${regalosRequeridos} regalos; desmarca uno para cambiarlo`
+                        : undefined
+                    }
                   >
                     <div className={`gift8-option-cover${isSplitCombo ? ' gift8-option-cover-split' : ''}`}>
                       {coverImages.map((cover, index) => (
@@ -839,12 +865,12 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
                       </span>
                     )}
                     <span className="gift8-option-check" aria-hidden="true">
-                      {giftElegido && giftElegido.id === candidato.id ? '✓' : ''}
+                      {seleccionado ? '✓' : ''}
                     </span>
                   </button>
                 );
               })}
-              {candidatosRegalo8.length === 0 && (
+              {candidatosGiftPicker.length === 0 && (
                 <p className="gift8-picker-empty">No hay juegos de regalo disponibles ahora mismo.</p>
               )}
             </div>
@@ -853,22 +879,17 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
               <button
                 type="button"
                 className="gift8-confirm-button"
-                disabled={!giftElegido}
-                onClick={() => {
-                  agregarAlCarrito(giftElegido.title);
-                  setShowGiftPicker(false);
-                  setGiftElegido(null);
-                }}
+                disabled={!puedeConfirmarRegalo}
+                onClick={confirmarRegalo}
               >
-                Confirmar regalo y añadir al carrito
+                {tieneListaRegalo && regalosRequeridos > 1
+                  ? `Confirmar ${regalosRequeridos} regalos y añadir al carrito`
+                  : 'Confirmar regalo y añadir al carrito'}
               </button>
               <button
                 type="button"
                 className="gift8-cancel-button"
-                onClick={() => {
-                  setShowGiftPicker(false);
-                  setGiftElegido(null);
-                }}
+                onClick={cerrarGiftPicker}
               >
                 Cancelar
               </button>
@@ -876,58 +897,6 @@ const SeleccionaComponente = ({ game, onConsoleSelect, onGiftGameSelect }) => { 
           </div>
         </div>,
         document.body
-      )}
-
-      {/* Lista de juegos de regalo de la consola seleccionada */}
-      {tieneListaRegalo && (
-        <div className="gift-game-selection">
-          <label>
-            {regalosRequeridos > 1
-              ? `Selecciona tus ${regalosRequeridos} regalos:`
-              : 'Selecciona tu regalo:'}
-          </label>
-          {regalosRequeridos > 1 && (
-            <p className="gift-game-help">
-              Elige {regalosRequeridos} de {opcionesRegalosLista.length} juegos disponibles.
-              {' '}Seleccionados: {selectedGiftGames.length}/{regalosRequeridos}
-            </p>
-          )}
-          <div className="gift-game-options">
-            {opcionesRegalosLista.map((foundGame) => {
-              const pesosRegalo = obtenerPesosProducto(foundGame);
-              const seleccionado = selectedGiftGames.includes(String(foundGame.id));
-              return (
-                <div key={foundGame.id} className="gift-game-option">
-                  <input
-                    type={regalosRequeridos > 1 ? 'checkbox' : 'radio'}
-                    id={`gift-${foundGame.id}`}
-                    name="giftGame"
-                    value={foundGame.id}
-                    checked={seleccionado}
-                    onChange={() => handleGiftGameSelect(foundGame)}
-                    className="circular-checkbox"
-                  />
-                  <label htmlFor={`gift-${foundGame.id}`}>{foundGame.title}</label>
-                  {pesosRegalo.length > 0 && (
-                    <span className="gift-game-peso">
-                      {pesosRegalo
-                        .map(({ consola, gb }) => `${consola}: ${formatearGB(gb)}`)
-                        .join(' · ')}
-                    </span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* Modal Alert for gift selection */}
-      {giftAlertMessage && (
-        <ModalAlert
-          message={giftAlertMessage}
-          onClose={() => setGiftAlertMessage('')}
-        />
       )}
 
       {/* Modal Alert: producto añadido al carrito */}

@@ -122,8 +122,11 @@ const ResultSearch = () => {
 
     // Filtros que llegan por la URL (tipo=combo, precio=8)
     const matchesTipo = !filtroTipo || game.type === filtroTipo;
+    const esListaDeRegalos = filtroPrecio === 8;
     const matchesPrecioURL =
-      filtroPrecio === null || parseFloat(game.price.replace('$', '')) === filtroPrecio;
+      filtroPrecio === null ||
+      (parseFloat(game.price.replace('$', '')) === filtroPrecio &&
+        (!esListaDeRegalos || game.regalo === 'si'));
 
     const matchesSortBy = filters.sortBy.length === 0 || filters.sortBy.every(sortOption => {
       if (sortOption === 'stock') {

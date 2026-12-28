@@ -18,6 +18,12 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == uid;
     }
 
+    // Solo el propietario de este correo puede modificar el catálogo.
+    function esPropietarioCatalogo() {
+      return request.auth != null
+        && request.auth.token.email == 'siragon222@gmail.com';
+    }
+
     // ---------- Perfil y compras antiguas del usuario ----------
     match /usuarios/{uid} {
       allow read: if esDueno(uid) || esAdmin();
@@ -91,11 +97,11 @@ service cloud.firestore {
     }
 
     // ---------- Catálogo editable sin tocar código ----------
-    // Overrides por juego (oculto, stock, precio, regalo). Todos los leen;
-    // solo el admin los modifica.
+    // Overrides por juego (precios, licencias, stock, descuentos, consolas...).
+    // Todos los leen; solo el propietario del catálogo los modifica.
     match /catalogo/{gameId} {
       allow read: if true;
-      allow write: if esAdmin();
+      allow write: if esPropietarioCatalogo();
     }
 
     // ---------- Cupones y promociones (porcentaje, monto, 2x1) ----------
