@@ -13,6 +13,7 @@ import {
   nombreClientePedido,
 } from '../utils/pedidos';
 import { formatearGB } from '../utils/peso';
+import { obtenerRegalosItem } from '../utils/regalos';
 
 const limpiarArchivo = (texto) =>
   String(texto || 'factura')
@@ -190,12 +191,15 @@ export async function generarFacturaPDF(pedido) {
 
   items.forEach((item, index) => {
     const nombre = String(item.title || item.nombre || 'Producto');
+    const regalosItem = obtenerRegalosItem(item);
     const detalles = [
       item.plataforma,
       item.consola,
       item.tipo && item.opcion ? `${item.tipo}: ${item.opcion}` : '',
       item.idioma,
-      item.regalo ? `Regalo: ${item.regalo}` : '',
+      regalosItem.length > 0
+        ? `${regalosItem.length > 1 ? 'Regalos' : 'Regalo'}: ${regalosItem.join(', ')}`
+        : '',
     ]
       .filter(Boolean)
       .join(' · ');

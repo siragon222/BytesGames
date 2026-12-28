@@ -29,6 +29,7 @@ import {
   urlWhatsAppConMensaje,
 } from '../../services/plantillas';
 import { leerComprobanteArchivo, urlComprobanteValida } from '../../utils/comprobante';
+import { obtenerRegalosItem } from '../../utils/regalos';
 import {
   formatearFechaCortaMs,
   formatearFechaMs,
@@ -963,12 +964,15 @@ const DetallePedido = ({ pedido, adminEmail, plantillas, onCerrar }) => {
           </div>
           <ul className="pg-items-lista">
             {items.map((item, index) => {
+              const regalosItem = obtenerRegalosItem(item);
               const detalles = [
                 item.plataforma,
                 item.consola,
                 item.tipo && item.opcion ? `${item.tipo}: ${item.opcion}` : '',
                 item.idioma,
-                item.regalo ? `Regalo: ${item.regalo}` : '',
+                regalosItem.length > 0
+                  ? `${regalosItem.length > 1 ? 'Regalos' : 'Regalo'}: ${regalosItem.join(', ')}`
+                  : '',
               ]
                 .filter(Boolean)
                 .join(' · ');

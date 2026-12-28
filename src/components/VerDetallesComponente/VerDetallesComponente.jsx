@@ -21,7 +21,7 @@ const VerDetallesComponente = () => {
   const gameName = searchParams.get('q');
   const { selectedGame, setSelectedGame } = useContext(GameContext);
   const [selectedConsole, setSelectedConsole] = useState(null);
-  const [selectedGiftGameForDisplay, setSelectedGiftGameForDisplay] = useState(null); // New state to hold the selected gift game for display
+  const [selectedGiftGamesForDisplay, setSelectedGiftGamesForDisplay] = useState([]); // Juegos de regalo seleccionados para mostrar
   const giftCardRef = React.useRef(null); // Create a ref for the gift card
   const [isLoading, setIsLoading] = useState(false); // New loading state
   const [currentFotos, setCurrentFotos] = useState([]); // New state for photos
@@ -68,26 +68,29 @@ const VerDetallesComponente = () => {
         setCurrentFotos([]); // Los combos no muestran galería de imágenes
         setCurrentPortadaUrl(''); // La portada del combo se dibuja con sus juegos
       }
-      setSelectedGiftGameForDisplay(null); // Reset selected gift game when gameName changes
+      setSelectedGiftGamesForDisplay([]); // Reset selected gift games when gameName changes
       setIsLoading(false); // Set loading to false after game is selected
     }
   }, [gameName, setSelectedGame, games, combos]);
 
-  // Scroll to the gift card when selectedGiftGameForDisplay changes and the ref is available
+  // Scroll to the gift cards when selectedGiftGamesForDisplay changes and the ref is available
   React.useEffect(() => {
-    if (selectedGiftGameForDisplay && giftCardRef.current) {
+    if (selectedGiftGamesForDisplay.length > 0 && giftCardRef.current) {
       giftCardRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-  }, [selectedGiftGameForDisplay]);
+  }, [selectedGiftGamesForDisplay]);
 
   const handleConsoleChange = (console) => {
     setSelectedConsole(console);
-    setSelectedGiftGameForDisplay(null); // Reset selected gift game display when console changes
+    setSelectedGiftGamesForDisplay([]); // Reset selected gift games display when console changes
   };
 
-  const handleGiftGameSelect = (giftGame) => {
-    setSelectedGiftGameForDisplay(giftGame); // Set the selected gift game object
-    // Removed scroll logic from here
+  const handleGiftGameSelect = (giftGames) => {
+    if (Array.isArray(giftGames)) {
+      setSelectedGiftGamesForDisplay(giftGames.filter(Boolean));
+    } else {
+      setSelectedGiftGamesForDisplay(giftGames ? [giftGames] : []);
+    }
   };
 
   const getConsoleSpecificDLCs = () => {
@@ -211,20 +214,23 @@ const VerDetallesComponente = () => {
           )}
           <DescripcionComponente descripcion={selectedGame.descripcionContenido} />
           
-          {selectedGiftGameForDisplay && (
-            <div ref={giftCardRef} className="selected-gift-card-wrapper"> {/* Attach ref here */}
+          {selectedGiftGamesForDisplay.map((giftGame, index) => (
+            <div
+              key={giftGame.id}
+              ref={index === 0 ? giftCardRef : null}
+              className="selected-gift-card-wrapper"
+            >
               <Regalos_Card
-                key={selectedGiftGameForDisplay.id}
-                id={selectedGiftGameForDisplay.id}
-                image={selectedGiftGameForDisplay.image}
-                title={selectedGiftGameForDisplay.title}
-                sizes={selectedGiftGameForDisplay.sizes}
-                comboObjects={selectedGiftGameForDisplay.comboObjects}
-                isHorizontal={true} // Assuming always horizontal when selected
-                onButtonClick={() => handleCardClick(selectedGiftGameForDisplay.title)}
+                id={giftGame.id}
+                image={giftGame.image}
+                title={giftGame.title}
+                sizes={giftGame.sizes}
+                comboObjects={giftGame.comboObjects}
+                isHorizontal={true}
+                onButtonClick={() => handleCardClick(giftGame.title)}
               />
             </div>
-          )}
+          ))}
 
           {selectedGame.type === 'game' && (
             <div>

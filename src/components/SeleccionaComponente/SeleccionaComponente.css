@@ -601,6 +601,13 @@
   font-size: var(--font-size-normal); /* Adjusted from 1.1em to use normal variable */
 }
 
+.gift-game-selection .gift-game-help {
+  margin: -4px 0 12px;
+  color: #ffb3b3;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
 .gift-game-options {
   display: flex;
   flex-direction: column;

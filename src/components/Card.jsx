@@ -24,7 +24,7 @@ const platformIcons = {
   'Xbox': XBOX,
 };
 
-const Card = ({ id, image, images, title, platforms, genre, price, discount, nuevo, badge, PlystationPlus, stock, onButtonClick, language, regalo, enCombo = false, sizes, comboObjects }) => {
+const Card = ({ id, image, images, title, platforms, genre, price, discount, nuevo, badge, PlystationPlus, stock, onButtonClick, language, regalo, cantidadRegalos, enCombo = false, sizes, comboObjects }) => {
   const [isHovered, setIsHovered] = useState(false);
   const navigate = useNavigate(); // Hook para la navegación
   const { setSelectedGame } = useContext(GameContext); // Obtener setSelectedGame del contexto
@@ -84,7 +84,11 @@ const Card = ({ id, image, images, title, platforms, genre, price, discount, nue
             <>
               <img src={LazoRegalo} alt="" className="card-gift-ribbon" aria-hidden="true" />
               <div className="card-gift-label">
-                {isCombo ? 'Incluye juego de regalo' : 'lléva uno de regalo'}
+                {isCombo
+                  ? 'Incluye juego de regalo'
+                  : (parseInt(cantidadRegalos, 10) || 1) > 1
+                    ? `lléva ${parseInt(cantidadRegalos, 10)} de regalo`
+                    : 'lléva uno de regalo'}
               </div>
             </>
           )}

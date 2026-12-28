@@ -138,6 +138,7 @@ const SliderNoticias = () => {
                   stock={game.stock}
                   language={game.Lenguaje}
                   regalo={game.regalo}
+                  cantidadRegalos={game.cantidadRegalos}
                   sizes={game.sizes}
                   comboObjects={game.comboObjects}
                   images={game.comboImages}

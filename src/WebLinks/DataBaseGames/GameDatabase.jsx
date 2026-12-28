@@ -91,7 +91,7 @@ export const games = [
     nuevo: "no",
     Oculto: "si",
     type: "game",
-    regalo: "si",
+    regalo: "no",
     PlystationPlus: "no",
     discount: "",
     discountDate: "",
@@ -2321,11 +2321,14 @@ export const games = [
     Lenguaje: "Español",
     platforms: "PS4, PS5",
     sizes: { PS4: 63, PS5: 52.7 },
-    price: "$0",
+    price: "$8",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
     type: "game",
+    regalo: "si",
+    excluirDeRegalos: "si",
+    cantidadRegalos: "2",
     PlystationPlus: "si",
     discount: "",
     discountDate: "",
@@ -2333,6 +2336,8 @@ export const games = [
     ListadaDlcPs5: "",
     JuegosdeRegaloPs4: "",
     JuegosdeRegaloPs5: "",
+    JuegosdeRegaloPs4List: "103, 82, 109",
+    JuegosdeRegaloPs5List: "103, 82, 109",
     genre: "Shooter",
     pegiRating: "PEGI 18",
     developer: "Gearbox Software",
@@ -2347,31 +2352,12 @@ export const games = [
     },
     licensePrices: {
       PlayStation: {},
-      PS3: {},
       PS4: {
-        Principal: {
-          price: 0,
-          description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        },
-        Secundaria: {
-          price: 0,
-          description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        }
+        Principal: { price: 8, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: {
-          price: 0,
-          description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        },
-        Secundaria: {
-          price: 0,
-          description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        }
-      }
+        Principal: { price: 8, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
     },
     fotos: [
       ImageData["Borderlands 3 1"],
@@ -3379,11 +3365,12 @@ export const games = [
     Lenguaje: "Español",
     platforms: "PS4, PS5",
     sizes: { PS4: 33, PS5: 33 },
-    price: "$5",
+    price: "$8",
     stock: "si",
     nuevo: "no",
     Oculto: "no",
     type: "game",
+    regalo: "si",
     PlystationPlus: "si",
     discount: "",
     discountDate: "",
@@ -3405,31 +3392,12 @@ export const games = [
     },
     licensePrices: {
       PlayStation: {},
-      PS3: {},
       PS4: {
-        Principal: {
-          price: 5,
-          description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        },
-        Secundaria: {
-          price: 3,
-          description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        }
+        Principal: { price: 8, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
       },
       PS5: {
-        Principal: {
-          price: 5,
-          description: "Licencia principal es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        },
-        Secundaria: {
-          price: 3,
-          description: "Licencia Secundaria es... <a href=\"/PreguntasFrecuentes\" style=\"text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;\">VER MÁS DETALLES.</a>",
-          discount: "no"
-        }
-      }
+        Principal: { price: 8, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
     },
     fotos: [
       ImageData["The Evil Within 2 1"],
@@ -7610,9 +7578,9 @@ export const games = [
     price: "$8",
     stock: "si",
     nuevo: "no",
-    Oculto: "no",
+    Oculto: "si",
     type: "game",
-    regalo: "si",
+    regalo: "no",
     PlystationPlus: "no",
     discount: "",
     discountDate: "",
@@ -7666,9 +7634,9 @@ export const games = [
     price: "$8",
     stock: "si",
     nuevo: "no",
-    Oculto: "no",
+    Oculto: "si",
     type: "game",
-    regalo: "si",
+    regalo: "no",
     PlystationPlus: "no",
     discount: "",
     discountDate: "",
@@ -7724,7 +7692,7 @@ export const games = [
     nuevo: "no",
     Oculto: "si",
     type: "game",
-    regalo: "si",
+    regalo: "no",
     PlystationPlus: "si",
     discount: "",
     discountDate: "",
@@ -7780,7 +7748,7 @@ export const games = [
     nuevo: "no",
     Oculto: "si",
     type: "game",
-    regalo: "si",
+    regalo: "no",
     PlystationPlus: "si",
     discount: "",
     discountDate: "",
@@ -7836,7 +7804,7 @@ export const games = [
     nuevo: "no",
     Oculto: "si",
     type: "game",
-    regalo: "si",
+    regalo: "no",
     PlystationPlus: "si",
     discount: "",
     discountDate: "",
@@ -7890,9 +7858,9 @@ export const games = [
     price: "$8",
     stock: "si",
     nuevo: "no",
-    Oculto: "no",
+    Oculto: "si",
     type: "game",
-    regalo: "si",
+    regalo: "no",
     PlystationPlus: "si",
     discount: "",
     discountDate: "",
@@ -7946,9 +7914,9 @@ export const games = [
     price: "$8",
     stock: "si",
     nuevo: "no",
-    Oculto: "no",
+    Oculto: "si",
     type: "game",
-    regalo: "si",
+    regalo: "no",
     PlystationPlus: "si",
     discount: "",
     discountDate: "",
@@ -12122,6 +12090,183 @@ export const games = [
     portadaUrl: img("Grid 2 Reloaded" + " Portada"),
   },
 
+  // ==========================================================
+  //  BORDERLANDS - GAME OF THE YEAR EDITION · PS4/PS5 · $8
+  // ==========================================================
+  {
+    id: 202,
+    image: img("Borderlands - Game of the Year Edition cover"),
+    title: "Borderlands - Game of the Year Edition",
+    trailer: "https://www.youtube.com/results?search_query=Borderlands%20Game%20of%20the%20Year%20Edition%20trailer",
+    trailerId: "",
+    Lenguaje: "Español",
+    platforms: "PS4, PS5",
+    sizes: { PS4: 42, PS5: 42 },
+    price: "$8",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    regalo: "si",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acción, Shooter, Rol",
+    pegiRating: "PEGI 18",
+    developer: "Gearbox Software",
+    publisher: "2K Games",
+    descripcionContenido: "Vive el origen de la saga Borderlands con esta edición definitiva: incluye el juego original y sus cuatro expansiones principales (The Zombie Island of Dr. Ned, Mad Moxxi's Underdome Riot, The Secret Armory of General Knoxx y Claptrap's New Robot Revolution), además de contenido adicional. Recorre Pandora en solitario o en cooperativo, descubre miles de armas generadas proceduralmente y enfréntate a enemigos y jefes icónicos con el característico estilo cel-shading.",
+    releaseDate: "23 de noviembre de 2010",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS4: {Ocultar: "si"},
+      PS5: {Ocultar: "si"}
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS4: {
+        Principal: { price: 8, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+      PS5: {
+        Principal: { price: 8, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+    },
+    fotos: [
+      img("Borderlands - Game of the Year Edition 1"),
+      img("Borderlands - Game of the Year Edition 2"),
+      img("Borderlands - Game of the Year Edition 3"),
+      img("Borderlands - Game of the Year Edition 4"),
+      img("Borderlands - Game of the Year Edition 5"),
+    ],
+    portadaUrl: img("Borderlands - Game of the Year Edition Portada"),
+  },
+  // ==========================================================
+  //  ONE PIECE PIRATE WARRIORS 3 · PS4/PS5 · $8
+  // ==========================================================
+  {
+    id: 203,
+    image: img("One Piece Pirate Warriors 3 cover"),
+    title: "One Piece Pirate Warriors 3",
+    trailer: "https://www.youtube.com/results?search_query=One%20Piece%20Pirate%20Warriors%203%20trailer",
+    trailerId: "",
+    Lenguaje: "Español",
+    platforms: "PS4, PS5",
+    sizes: { PS4: 18, PS5: 18 },
+    price: "$8",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    regalo: "si",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acción, Musou, Aventura",
+    pegiRating: "PEGI 12",
+    developer: "Omega Force",
+    publisher: "Bandai Namco Entertainment",
+    descripcionContenido: "Únete a Monkey D. Luffy y a los Piratas del Sombrero de Paja en su camino por el Nuevo Mundo. One Piece Pirate Warriors 3 combina la acción musou de Omega Force con la historia del anime: enfréntate a oleadas de enemigos, juega con decenas de personajes y revive arcos emblemáticos en escenarios llenos de acción.",
+    releaseDate: "25 de agosto de 2015",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS4: {Ocultar: "si"},
+      PS5: {Ocultar: "si"}
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS4: {
+        Principal: { price: 8, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+      PS5: {
+        Principal: { price: 8, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+    },
+    fotos: [
+      img("One Piece Pirate Warriors 3 1"),
+      img("One Piece Pirate Warriors 3 2"),
+      img("One Piece Pirate Warriors 3 3"),
+      img("One Piece Pirate Warriors 3 4"),
+      img("One Piece Pirate Warriors 3 5"),
+    ],
+    portadaUrl: img("One Piece Pirate Warriors 3 Portada"),
+  },
+  // ==========================================================
+  //  BATMAN ARKHAM KNIGHT · PS4/PS5 · $8
+  // ==========================================================
+  {
+    id: 204,
+    image: img("Batman Arkham Knight cover"),
+    title: "Batman Arkham Knight",
+    trailer: "https://www.youtube.com/results?search_query=Batman%20Arkham%20Knight%20trailer",
+    trailerId: "",
+    Lenguaje: "Español",
+    platforms: "PS4, PS5",
+    sizes: { PS4: 55, PS5: 55 },
+    price: "$8",
+    stock: "si",
+    nuevo: "no",
+    Oculto: "no",
+    type: "game",
+    regalo: "si",
+    PlystationPlus: "no",
+    discount: "",
+    discountDate: "",
+    ListadaDlcPs4: "",
+    ListadaDlcPs5: "",
+    JuegosdeRegaloPs4: "",
+    JuegosdeRegaloPs5: "",
+    genre: "Acción, Aventura, Mundo abierto",
+    pegiRating: "PEGI 18",
+    developer: "Rocksteady Studios",
+    publisher: "Warner Bros. Interactive Entertainment",
+    descripcionContenido: "En la culminación de la saga Arkham, Batman se enfrenta a su mayor amenaza: el Espantapájaros y el misterioso Arkham Knight, que han unido a los villanos de Gotham para destruir al Caballero Oscuro. Recorre una Gotham City más grande y detallada con el Batmóvil, combina el combate FreeFlow con el sigilo y vive una historia épica llena de acción.",
+    releaseDate: "23 de junio de 2015",
+    languages: [
+      { name: 'English', image: 'idioma-ingles.svg', description: 'Audio & Text' },
+      { name: 'Spanish', image: 'venezuela.svg', description: 'Audio & Text' },
+    ],
+    editions: {
+      Ocultar: "si",
+      PlayStation: {},
+      PS4: {Ocultar: "si"},
+      PS5: {Ocultar: "si"}
+    },
+    licensePrices: {
+      PlayStation: {},
+      PS4: {
+        Principal: { price: 8, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+      PS5: {
+        Principal: { price: 8, description: 'Licencia principal es... <a href="/PreguntasFrecuentes" style="text-decoration: underline; font-weight: bold; font-size: 1.1em; color:#FFFF00;">VER MÁS DETALLES.</a>', discount: 'no' },
+      },
+    },
+    fotos: [
+      img("Batman Arkham Knight 1"),
+      img("Batman Arkham Knight 2"),
+      img("Batman Arkham Knight 3"),
+      img("Batman Arkham Knight 4"),
+      img("Batman Arkham Knight 5"),
+    ],
+    portadaUrl: img("Batman Arkham Knight Portada"),
+  },
 ];
 
 

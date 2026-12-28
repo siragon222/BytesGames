@@ -123,6 +123,7 @@ const FeaturedGames = () => {
                   nuevo={game.nuevo}
                   PlystationPlus={game.PlystationPlus}
                   regalo={game.regalo}
+                  cantidadRegalos={game.cantidadRegalos}
                   sizes={game.sizes}
                   comboObjects={game.comboObjects}
                   images={game.comboImages}

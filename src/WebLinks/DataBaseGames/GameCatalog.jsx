@@ -156,6 +156,7 @@ const GameCatalog = ({ games }) => {
                 stock={game.stock}
                 language={game.Lenguaje} /* Pass the language prop */
                 regalo={game.regalo}
+                cantidadRegalos={game.cantidadRegalos}
                 sizes={game.sizes}
                 comboObjects={game.comboObjects}
                 onButtonClick={() => console.log(`Ver detalles del juego con ID: ${game.id}`)}

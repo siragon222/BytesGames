@@ -1,5 +1,6 @@
 import { games } from '../WebLinks/DataBaseGames/GameDatabase';
 import { combos } from '../WebLinks/DataBaseGames/CombosDatabase';
+import { obtenerRegalosItem } from './regalos';
 
 // ============================================================
 //  PESO / ESPACIO EN DISCO DE LOS JUEGOS
@@ -100,10 +101,17 @@ export const resolverPesoItem = (item) => {
  * en la misma consola del producto comprado.
  */
 export const resolverPesoRegaloItem = (item) => {
-  if (!item || !item.regalo) return null;
-  const productoRegalo = buscarProductoPorTitulo(item.regalo);
-  if (!productoRegalo) return null;
-  return obtenerPesoGB(productoRegalo, item.consola || '');
+  if (!item) return null;
+  const titulosRegalo = obtenerRegalosItem(item);
+  if (titulosRegalo.length === 0) return null;
+  const pesos = titulosRegalo
+    .map((titulo) => buscarProductoPorTitulo(titulo))
+    .map((productoRegalo) =>
+      productoRegalo ? obtenerPesoGB(productoRegalo, item.consola || '') : null
+    )
+    .filter(esNumeroPeso);
+  if (pesos.length === 0) return null;
+  return pesos.reduce((total, gb) => total + gb, 0);
 };
 
 /**

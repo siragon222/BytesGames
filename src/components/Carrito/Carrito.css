@@ -175,9 +175,11 @@
 
 .carrito-item-portadas {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
+  max-width: 240px;
 }
 
 .carrito-item-regalo {
@@ -952,6 +954,10 @@
 
   .carrito-item {
     flex-wrap: wrap;
+  }
+
+  .carrito-item-portadas {
+    max-width: 152px;
   }
 
   .carrito-item-controles {

@@ -171,6 +171,7 @@ const OfertasSlider = () => {
                   stock={game.stock}
                   language={game.Lenguaje} /* Pass the language prop */
                   regalo={game.regalo}
+                  cantidadRegalos={game.cantidadRegalos}
                   sizes={game.sizes}
                   comboObjects={game.comboObjects}
                   images={game.comboImages}

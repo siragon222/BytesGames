@@ -2,7 +2,7 @@ import React, { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CartContext } from '../../context/CartContext';
 import { CurrencyContext } from '../../context/CurrencyContext';
-import { obtenerPortadaRegalo } from '../../utils/regalos';
+import { obtenerPortadaRegalo, obtenerRegalosItem } from '../../utils/regalos';
 import { etiquetaValorCupon } from '../../services/cupones';
 import {
   formatearGB,
@@ -102,7 +102,11 @@ const CarritoModal = ({ onClose }) => {
             </div>
           ) : (
             items.map((item) => {
-              const portadaRegalo = item.regalo ? obtenerPortadaRegalo(item.regalo) : '';
+              const regalosItem = obtenerRegalosItem(item);
+              const portadasRegalo = regalosItem.map((titulo) => ({
+                titulo,
+                portada: obtenerPortadaRegalo(titulo),
+              }));
               const pesoJuego = resolverPesoItem(item);
               const pesoRegalo = resolverPesoRegaloItem(item);
               const pesoUnitario = resolverPesoUnitarioItem(item);
@@ -113,18 +117,18 @@ const CarritoModal = ({ onClose }) => {
                 <div className="carrito-item" key={item.key}>
                   <div className="carrito-item-portadas">
                     <img src={item.image} alt={item.title} className="carrito-item-img" />
-                    {item.regalo && (
-                      <div className="carrito-item-regalo">
-                        {portadaRegalo && (
+                    {portadasRegalo.map(({ titulo, portada }, index) => (
+                      <div className="carrito-item-regalo" key={`${item.key}-regalo-${index}`}>
+                        {portada && (
                           <img
-                            src={portadaRegalo}
-                            alt={`Regalo: ${item.regalo}`}
+                            src={portada}
+                            alt={`Regalo: ${titulo}`}
                             className="carrito-item-img carrito-item-img-regalo"
                           />
                         )}
                         <span className="carrito-regalo-texto">REGALO</span>
                       </div>
-                    )}
+                    ))}
                   </div>
 
                   <div className="carrito-item-info">
@@ -134,13 +138,19 @@ const CarritoModal = ({ onClose }) => {
                       {item.consola && <li>Consola/Launcher: {item.consola}</li>}
                       {item.tipo && <li>{item.tipo}: {item.opcion}</li>}
                       {item.idioma && <li>Idioma: {item.idioma}</li>}
-                      {item.regalo && <li>Regalo: {item.regalo}</li>}
+                      {regalosItem.length > 0 && (
+                        <li>
+                          {regalosItem.length > 1 ? 'Regalos' : 'Regalo'}: {regalosItem.join(', ')}
+                        </li>
+                      )}
                       {Number.isFinite(pesoUnitario) && (
                         <li className="carrito-item-peso">
                           Peso: {formatearGB(pesoUnitario)}
                           {Number.isFinite(pesoRegalo) && Number.isFinite(pesoJuego) && (
                             <span className="carrito-item-peso-regalo">
-                              {' '}(juego {formatearGB(pesoJuego)} + regalo {formatearGB(pesoRegalo)})
+                              {' '}(juego {formatearGB(pesoJuego)} +{' '}
+                              {regalosItem.length > 1 ? 'regalos' : 'regalo'}{' '}
+                              {formatearGB(pesoRegalo)})
                             </span>
                           )}
                           {item.cantidad > 1 && Number.isFinite(pesoLinea) && (

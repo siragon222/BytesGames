@@ -27,6 +27,7 @@ import {
   obtenerInfoEstado,
 } from '../config/pedidos';
 import { TASAS_DOLAR } from '../config/tasasDolar';
+import { obtenerRegalosItem } from '../utils/regalos';
 import { registrarBitacora } from './bitacora';
 import {
   enviarCorreoEstadoPedido,
@@ -134,6 +135,7 @@ const limpiarParaFirestore = (valor) => {
 const normalizarItem = (item = {}) => {
   const precioUSD = Number(item.precioUSD) || 0;
   const precioOriginalUSD = Number(item.precioOriginalUSD) || precioUSD;
+  const regalos = obtenerRegalosItem(item);
   return {
     key: String(item.key || ''),
     gameId: String(item.gameId ?? ''),
@@ -145,7 +147,8 @@ const normalizarItem = (item = {}) => {
     tipo: String(item.tipo || ''),
     opcion: String(item.opcion || ''),
     idioma: String(item.idioma || ''),
-    regalo: String(item.regalo || ''),
+    regalo: regalos.join(', '),
+    regalos,
     precioUSD,
     precioOriginalUSD: Math.max(precioOriginalUSD, precioUSD),
     cantidad: Math.max(1, Number(item.cantidad) || 1),

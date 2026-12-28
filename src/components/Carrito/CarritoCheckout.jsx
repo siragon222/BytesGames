@@ -16,7 +16,7 @@ import {
   leerComprobanteArchivo,
   urlComprobanteValida,
 } from '../../utils/comprobante';
-import { obtenerPortadaRegalo } from '../../utils/regalos';
+import { obtenerPortadaRegalo, obtenerRegalosItem } from '../../utils/regalos';
 import {
   formatearGB,
   resolverPesoItem,
@@ -362,7 +362,10 @@ const CarritoCheckout = () => {
       if (item.consola) msg += `   • Consola/Launcher: ${item.consola}\n`;
       if (item.tipo) msg += `   • ${item.tipo}: ${item.opcion}\n`;
       if (item.idioma) msg += `   • Idioma: ${item.idioma}\n`;
-      if (item.regalo) msg += `   • Regalo: ${item.regalo}\n`;
+      const regalosItem = obtenerRegalosItem(item);
+      if (regalosItem.length > 0) {
+        msg += `   • ${regalosItem.length > 1 ? 'Regalos' : 'Regalo'}: ${regalosItem.join(', ')}\n`;
+      }
       const pesoJuego = resolverPesoItem(item);
       const pesoRegalo = resolverPesoRegaloItem(item);
       const pesoUnitario = resolverPesoUnitarioItem(item);
@@ -370,7 +373,9 @@ const CarritoCheckout = () => {
       if (Number.isFinite(pesoUnitario)) {
         msg += `   • Peso: ${formatearGB(pesoUnitario)}`;
         if (Number.isFinite(pesoRegalo) && Number.isFinite(pesoJuego)) {
-          msg += ` (juego ${formatearGB(pesoJuego)} + regalo ${formatearGB(pesoRegalo)})`;
+          msg += ` (juego ${formatearGB(pesoJuego)} + ${
+            regalosItem.length > 1 ? 'regalos' : 'regalo'
+          } ${formatearGB(pesoRegalo)})`;
         }
         if (item.cantidad > 1 && Number.isFinite(pesoLinea)) {
           msg += ` x ${item.cantidad} = ${formatearGB(pesoLinea)}`;
@@ -603,7 +608,11 @@ const CarritoCheckout = () => {
               <>
                 <div className="checkout-lista">
                   {items.map((item) => {
-                    const portadaRegalo = item.regalo ? obtenerPortadaRegalo(item.regalo) : '';
+                    const regalosItem = obtenerRegalosItem(item);
+                    const portadasRegalo = regalosItem.map((titulo) => ({
+                      titulo,
+                      portada: obtenerPortadaRegalo(titulo),
+                    }));
                     const pesoJuego = resolverPesoItem(item);
                     const pesoRegalo = resolverPesoRegaloItem(item);
                     const pesoUnitario = resolverPesoUnitarioItem(item);
@@ -613,18 +622,21 @@ const CarritoCheckout = () => {
                       <div className="carrito-item" key={item.key}>
                         <div className="carrito-item-portadas">
                           <img src={item.image} alt={item.title} className="carrito-item-img" />
-                          {item.regalo && (
-                            <div className="carrito-item-regalo">
-                              {portadaRegalo && (
+                          {portadasRegalo.map(({ titulo, portada }, index) => (
+                            <div
+                              className="carrito-item-regalo"
+                              key={`${item.key}-regalo-${index}`}
+                            >
+                              {portada && (
                                 <img
-                                  src={portadaRegalo}
-                                  alt={`Regalo: ${item.regalo}`}
+                                  src={portada}
+                                  alt={`Regalo: ${titulo}`}
                                   className="carrito-item-img carrito-item-img-regalo"
                                 />
                               )}
                               <span className="carrito-regalo-texto">REGALO</span>
                             </div>
-                          )}
+                          ))}
                         </div>
                         <div className="carrito-item-info">
                           <h3>{item.title}</h3>
@@ -637,13 +649,20 @@ const CarritoCheckout = () => {
                               </li>
                             )}
                             {item.idioma && <li>Idioma: {item.idioma}</li>}
-                            {item.regalo && <li>Regalo: {item.regalo}</li>}
+                            {regalosItem.length > 0 && (
+                              <li>
+                                {regalosItem.length > 1 ? 'Regalos' : 'Regalo'}:{' '}
+                                {regalosItem.join(', ')}
+                              </li>
+                            )}
                             {Number.isFinite(pesoUnitario) && (
                               <li className="carrito-item-peso">
                                 Peso: {formatearGB(pesoUnitario)}
                                 {Number.isFinite(pesoRegalo) && Number.isFinite(pesoJuego) && (
                                   <span className="carrito-item-peso-regalo">
-                                    {' '}(juego {formatearGB(pesoJuego)} + regalo {formatearGB(pesoRegalo)})
+                                    {' '}(juego {formatearGB(pesoJuego)} +{' '}
+                                    {regalosItem.length > 1 ? 'regalos' : 'regalo'}{' '}
+                                    {formatearGB(pesoRegalo)})
                                   </span>
                                 )}
                                 {item.cantidad > 1 && Number.isFinite(pesoLinea) && (
