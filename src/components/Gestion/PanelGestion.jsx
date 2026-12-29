@@ -33,6 +33,7 @@ import GestionCaja from './GestionCaja';
 import GestionPlantillas from './GestionPlantillas';
 import GestionBitacora from './GestionBitacora';
 import GestionDivisas from './GestionDivisas';
+import GestionTarifasPlus from './GestionTarifasPlus';
 import GestionPreguntas from './GestionPreguntas';
 import GestionBytes from './GestionBytes';
 import './PanelGestion.css';
@@ -498,6 +499,7 @@ const PanelGestion = () => {
       badge: bitacora.length,
     },
     { id: 'divisas', icono: '💱', label: 'Divisas' },
+    { id: 'tarifasplus', icono: '🎮', label: 'Tarifas PS Plus' },
   ];
 
   const renderSeccion = () => {
@@ -579,6 +581,14 @@ const PanelGestion = () => {
     }
     if (tab === 'bitacora') {
       return <GestionBitacora entradas={bitacora} />;
+    }
+    if (tab === 'tarifasplus') {
+      return (
+        <GestionTarifasPlus
+          adminEmail={emailAdmin}
+          onIrADivisas={() => setTab('divisas')}
+        />
+      );
     }
     return <GestionDivisas adminEmail={emailAdmin} />;
   };

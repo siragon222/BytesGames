@@ -2,6 +2,7 @@ import React, { useContext, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CartContext } from '../../context/CartContext';
 import { CurrencyContext } from '../../context/CurrencyContext';
+import { PRECIOS_PLUS_POR_DEFECTO } from '../../services/tarifasPlus';
 import plusLogo from '../../assets/playstation-plus-logo2.svg';
 import './PlusPlans.css';
 
@@ -12,7 +13,6 @@ const PLANES = [
     consola: 'PS4',
     plataforma: 'PS4',
     licencia: 'Principal',
-    precio: 9,
     etiqueta: 'Para tu PS4',
     ventajas: [
       'Acceso al catálogo de juegos del Plus',
@@ -27,7 +27,6 @@ const PLANES = [
     consola: 'PS5',
     plataforma: 'PS5',
     licencia: 'Principal',
-    precio: 14,
     etiqueta: 'La más elegida',
     recomendado: true,
     ventajas: [
@@ -43,7 +42,6 @@ const PLANES = [
     consola: 'PS4 y PS5',
     plataforma: 'PS4, PS5',
     licencia: 'Secundaria',
-    precio: 7,
     etiqueta: 'Ahorra compartiendo',
     ventajas: [
       'Licencia secundaria para PS4 y PS5',
@@ -54,10 +52,22 @@ const PLANES = [
   },
 ];
 
-const PlusPlans = () => {
+const precioVigente = (plan, precios) => {
+  const valor = Number(precios?.[plan.id]);
+  return Number.isFinite(valor) && valor > 0
+    ? valor
+    : PRECIOS_PLUS_POR_DEFECTO[plan.id];
+};
+
+const PlusPlans = ({ precios } = {}) => {
   const { addItem } = useContext(CartContext);
   const { selectedCurrency } = useContext(CurrencyContext);
   const [anadido, setAnadido] = useState(null);
+
+  const planes = PLANES.map((plan) => ({
+    ...plan,
+    precio: precioVigente(plan, precios),
+  }));
 
   const formatear = (usd) =>
     `${selectedCurrency.symbol}${(usd * selectedCurrency.factor).toLocaleString(undefined, {
@@ -97,7 +107,7 @@ const PlusPlans = () => {
         </header>
 
         <div className="plus-planes-grid">
-          {PLANES.map((plan) => (
+          {planes.map((plan) => (
             <article
               key={plan.id}
               className={`plus-plan ${plan.recomendado ? 'recomendado' : ''}`}

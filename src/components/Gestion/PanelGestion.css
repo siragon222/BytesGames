@@ -2360,6 +2360,144 @@
   }
 }
 
+/* ---------- Tarifas PS Plus ---------- */
+.pg-plus-tarifas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pg-plus-tarifa {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #26262e;
+  background: linear-gradient(180deg, #15151a, #101014);
+}
+
+.pg-plus-tarifa-destacada {
+  border-color: rgba(59, 130, 246, 0.55);
+  background:
+    radial-gradient(260px 140px at 50% 0%, rgba(37, 99, 235, 0.18), transparent 70%),
+    linear-gradient(180deg, #141a26, #101014);
+}
+
+.pg-plus-tarifa-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pg-plus-tarifa-cabecera > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pg-plus-tarifa-etiqueta {
+  color: #60a5fa;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.pg-plus-tarifa-cabecera strong {
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.pg-plus-tarifa-cabecera small {
+  color: #7e7e88;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.pg-plus-tarifa-icono {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  background: rgba(37, 99, 235, 0.12);
+  color: #93c5fd;
+  font-size: 0.82rem;
+}
+
+.pg-plus-tarifa .pg-divisas-campo {
+  gap: 4px;
+}
+
+.pg-plus-tarifa-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 10px;
+  border-top: 1px dashed #2a2a32;
+}
+
+.pg-plus-tarifa-preview-titulo {
+  color: #7e7e88;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.pg-plus-tarifa-preview-valores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pg-plus-tarifa-preview-valores span {
+  flex: 1 1 auto;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #26262e;
+  background: #0c0c0f;
+  color: #f1f1f5;
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.pg-plus-tarifa-preview-valores b {
+  color: #ffd75e;
+  font-size: 0.66rem;
+  letter-spacing: 0.4px;
+  margin-right: 3px;
+}
+
+.pg-plus-tarifa-preview small {
+  color: #7e7e88;
+  font-size: 0.68rem;
+}
+
+.pg-plus-tarifas-ir {
+  margin-top: 10px;
+}
+
+.pg-plus-tarifas-ir .pg-btn {
+  width: 100%;
+}
+
+@media (max-width: 1200px) {
+  .pg-plus-tarifas-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ============================================================
    NOTIFICACIONES EN TIEMPO REAL (CAMPANA + TOAST)
    ============================================================ */

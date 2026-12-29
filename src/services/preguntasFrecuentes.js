@@ -303,7 +303,7 @@ export const PREGUNTAS_PLUS_POR_DEFECTO = [
     id: 'plus-cuanto-cuesta',
     question: '¿Cuánto cuesta PlayStation Plus en BytesGames?',
     answer:
-      'Tenemos tres precios: PS4 por $9, PS5 por $14 y la licencia secundaria para PS4 y PS5 por $7. Los precios están en dólares y se convierten a la moneda que elijas en el header de la web.',
+      'Tenemos tres planes: PS4, PS5 y la licencia secundaria para PS4 y PS5. El precio vigente de cada uno se muestra en las tarjetas de la página de PlayStation Plus, está en dólares (USD) y se convierte automáticamente a la moneda que elijas en el header de la web.',
     activo: true,
   },
   {

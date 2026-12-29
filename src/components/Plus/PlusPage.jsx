@@ -1,29 +1,39 @@
 import React from 'react';
+import { useTarifasPlus } from '../../hooks/useTarifasPlus';
+import { formatearPrecioUSD } from '../../services/tarifasPlus';
 import PlusHero from './PlusHero';
 import PlusPlans from './PlusPlans';
 import PlusCatalog from './PlusCatalog';
 import PreguntasFrecuentePlus from '../PreguntasFrecuentePlus/PreguntasFrecuentePlus';
 import './PlusPage.css';
 
-const PASOS = [
-  {
-    numero: '01',
-    titulo: 'Elige tu plataforma',
-    texto: 'PS4 por $9, PS5 por $14 o la licencia secundaria para PS4 y PS5 por $7.',
-  },
-  {
-    numero: '02',
-    titulo: 'Añádela al carrito',
-    texto: 'Usa el mismo carrito y checkout de BytesGames: datos, método de pago y factura por WhatsApp.',
-  },
-  {
-    numero: '03',
-    titulo: 'Activa y juega',
-    texto: 'Entra al catálogo del Plus y descubre los juegos que van rotando mes a mes.',
-  },
-];
-
 const PlusPage = () => {
+  const { precios } = useTarifasPlus();
+
+  const pasos = [
+    {
+      numero: '01',
+      titulo: 'Elige tu plataforma',
+      texto: `PS4 por ${formatearPrecioUSD(precios.ps4)}, PS5 por ${formatearPrecioUSD(
+        precios.ps5
+      )} o la licencia secundaria para PS4 y PS5 por ${formatearPrecioUSD(
+        precios.secundaria
+      )}.`,
+    },
+    {
+      numero: '02',
+      titulo: 'Añádela al carrito',
+      texto: 'Usa el mismo carrito y checkout de BytesGames: datos, método de pago y factura por WhatsApp.',
+    },
+    {
+      numero: '03',
+      titulo: 'Activa y juega',
+      texto: 'Entra al catálogo del Plus y descubre los juegos que van rotando mes a mes.',
+    },
+  ];
+
+  const precioMinimo = Math.min(precios.ps4, precios.ps5, precios.secundaria);
+
   const bajarA = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -31,7 +41,7 @@ const PlusPage = () => {
   return (
     <div className="plus-page">
       <PlusHero />
-      <PlusPlans />
+      <PlusPlans precios={precios} />
 
       {/* ---------- Cómo funciona ---------- */}
       <section className="plus-pasos">
@@ -46,7 +56,7 @@ const PlusPage = () => {
           </header>
 
           <div className="plus-pasos-grid">
-            {PASOS.map((paso) => (
+            {pasos.map((paso) => (
               <article key={paso.numero} className="plus-paso">
                 <span className="plus-paso-numero">{paso.numero}</span>
                 <h3>{paso.titulo}</h3>
@@ -90,7 +100,10 @@ const PlusPage = () => {
                 <li>Acceso al catálogo oficial de 640 juegos de referencia.</li>
                 <li>Los títulos rotan mes a mes: siempre hay algo nuevo.</li>
                 <li>Incluye multijugador online, descuentos y nube.</li>
-                <li>Desde $7 con la licencia secundaria para PS4 y PS5.</li>
+                <li>
+                  Desde {formatearPrecioUSD(precioMinimo)} según el plan y la licencia que
+                  elijas.
+                </li>
               </ul>
               <button
                 type="button"

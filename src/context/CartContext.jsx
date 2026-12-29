@@ -14,6 +14,7 @@ import {
   normalizarConfigBytes,
   suscribirConfigBytes,
 } from '../services/bytes';
+import { suscribirTarifasPlus } from '../services/tarifasPlus';
 
 // ============================================================
 //  CONTEXTO DEL CARRITO DE COMPRAS
@@ -85,6 +86,37 @@ export const CartProvider = ({ children }) => {
   // Configuración de Bytes en tiempo real (pública).
   useEffect(() => {
     const off = suscribirConfigBytes((config) => setBytesConfig(config));
+    return () => {
+      if (typeof off === 'function') off();
+    };
+  }, []);
+
+  // Tarifas de PS Plus en tiempo real: si el admin cambia el precio base
+  // en USD, las membresías que ya estén en el carrito se actualizan solas.
+  useEffect(() => {
+    const off = suscribirTarifasPlus((config) => {
+      if (!config.existe) return;
+      setItems((prev) => {
+        let huboCambios = false;
+        const actualizados = prev.map((item) => {
+          const gameId = String(item?.gameId || '');
+          const planId = gameId.startsWith('plus-') ? gameId.slice(5) : '';
+          if (!planId || !Object.prototype.hasOwnProperty.call(config.precios, planId)) {
+            return item;
+          }
+          const precio = config.precios[planId];
+          if (
+            Number(item.precioUSD) === precio &&
+            Number(item.precioOriginalUSD) === precio
+          ) {
+            return item;
+          }
+          huboCambios = true;
+          return { ...item, precioUSD: precio, precioOriginalUSD: precio };
+        });
+        return huboCambios ? actualizados : prev;
+      });
+    });
     return () => {
       if (typeof off === 'function') off();
     };

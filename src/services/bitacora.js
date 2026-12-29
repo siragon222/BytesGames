@@ -25,6 +25,7 @@ export const ACCIONES_BITACORA = {
   reembolso_rechazado: { label: 'Reembolso rechazado', icono: '❌', tono: 'rechazo' },
   reembolso_directo: { label: 'Reembolso directo', icono: '💸', tono: 'reembolso' },
   divisas_actualizadas: { label: 'Divisas actualizadas', icono: '💱', tono: 'proceso' },
+  tarifas_plus_actualizadas: { label: 'Tarifas PS Plus', icono: '🎮', tono: 'proceso' },
   catalogo_editado: { label: 'Catálogo editado', icono: '🎮', tono: 'proceso' },
   catalogo_restablecido: { label: 'Catálogo restablecido', icono: '♻️', tono: 'neutro' },
   cupon_creado: { label: 'Cupón creado', icono: '🏷️', tono: 'proceso' },

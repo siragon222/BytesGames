@@ -88,12 +88,12 @@ service cloud.firestore {
       allow delete: if esAdmin();
     }
 
-    // ---------- Configuración pública (divisas, FAQ y Bytes) ----------
-    // Las tasas de divisas, las preguntas frecuentes y la configuración de
-    // Bytes las lee cualquier visitante; las plantillas y cualquier otro
-    // documento de configuración solo los lee el admin.
+    // ---------- Configuración pública (divisas, FAQ, Bytes y tarifas Plus) ----------
+    // Las tasas de divisas, las preguntas frecuentes, la configuración de
+    // Bytes y las tarifas de PS Plus las lee cualquier visitante; las
+    // plantillas y cualquier otro documento de configuración solo los lee el admin.
     match /configuracion/{docId} {
-      allow read: if docId in ['divisas', 'preguntasFrecuentes', 'bytes'] || esAdmin();
+      allow read: if docId in ['divisas', 'preguntasFrecuentes', 'bytes', 'tarifasPlus'] || esAdmin();
       allow write: if esAdmin();
     }
 
