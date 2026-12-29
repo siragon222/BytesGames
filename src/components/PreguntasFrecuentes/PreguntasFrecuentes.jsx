@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { WHATSAPP_EMPRESA } from '../../config/pagos';
 import {
   CATEGORIAS_FAQ,
@@ -13,6 +14,7 @@ import './PreguntasFrecuentes.css';
 //  - Contenido dinámico desde configuracion/preguntasFrecuentes
 //  - Búsqueda por texto (sin distinguir acentos/mayúsculas)
 //  - Filtros por categoría
+//  - Cada pregunta abre una ventana flotante con la respuesta
 //  - Deep-links: #/PreguntasFrecuentes#<id> o ?faq=<id>
 // ============================================================
 
@@ -48,11 +50,14 @@ const parrafosDe = (faq) => {
 
 const PreguntasFrecuentes = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const [datos, setDatos] = useState(() => normalizarPreguntasFrecuentes({}));
   const [activeId, setActiveId] = useState(null);
   const [busqueda, setBusqueda] = useState('');
   const [categoria, setCategoria] = useState('todas');
   const ultimoObjetivo = useRef('');
+  const cerrarRef = useRef(null);
+  const focoAnteriorRef = useRef(null);
 
   useEffect(() => {
     let activo = true;
@@ -106,13 +111,7 @@ const PreguntasFrecuentes = () => {
     setCategoria('todas');
     setBusqueda('');
     setActiveId(faq.id);
-    const temporizador = setTimeout(() => {
-      const elemento = document.getElementById(faq.id);
-      if (elemento) {
-        elemento.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 160);
-    return () => clearTimeout(temporizador);
+    return undefined;
   }, [location.hash, location.search, faqs]);
 
   const lista = useMemo(() => {
@@ -132,6 +131,49 @@ const PreguntasFrecuentes = () => {
     });
   }, [faqs, busqueda, categoria]);
 
+  const faqActiva = useMemo(
+    () => faqs.find((faq) => faq.id === activeId) || null,
+    [faqs, activeId]
+  );
+  const faqActivaId = faqActiva?.id || null;
+
+  const cerrarModal = useCallback(() => {
+    setActiveId(null);
+    ultimoObjetivo.current = '';
+    const params = new URLSearchParams(location.search || '');
+    const teniaQueryFaq = params.has('faq');
+    if (location.hash || teniaQueryFaq) {
+      params.delete('faq');
+      const query = params.toString();
+      navigate(`${location.pathname}${query ? `?${query}` : ''}`, { replace: true });
+    }
+  }, [location.hash, location.search, location.pathname, navigate]);
+
+  // Bloquea el scroll del fondo, cierra con Escape y gestiona el foco
+  // mientras la ventana flotante de respuesta está abierta.
+  useEffect(() => {
+    if (!faqActivaId) return undefined;
+    const overflowAnterior = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const temporizador = setTimeout(() => {
+      cerrarRef.current?.focus();
+    }, 40);
+    const alPulsarTecla = (e) => {
+      if (e.key === 'Escape') cerrarModal();
+    };
+    document.addEventListener('keydown', alPulsarTecla);
+    return () => {
+      document.body.style.overflow = overflowAnterior;
+      clearTimeout(temporizador);
+      document.removeEventListener('keydown', alPulsarTecla);
+      const anterior = focoAnteriorRef.current;
+      focoAnteriorRef.current = null;
+      if (anterior && document.body.contains(anterior)) {
+        anterior.focus?.();
+      }
+    };
+  }, [faqActivaId, cerrarModal]);
+
   const hayFiltros = Boolean(busqueda.trim()) || categoria !== 'todas';
 
   const limpiarFiltros = () => {
@@ -139,11 +181,79 @@ const PreguntasFrecuentes = () => {
     setCategoria('todas');
   };
 
-  const alternar = (id) => {
-    setActiveId((actual) => (actual === id ? null : id));
+  const abrirModal = (id) => {
+    focoAnteriorRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setActiveId(id);
+  };
+
+  const abrirBytes = () => {
+    setCategoria('todas');
+    setBusqueda('');
+    abrirModal('bytes');
   };
 
   const urlSoporte = `https://wa.me/${String(WHATSAPP_EMPRESA).replace(/\D/g, '')}`;
+
+  const modalFaq =
+    faqActiva &&
+    createPortal(
+      <div
+        className="faq-modal-fondo"
+        role="presentation"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) cerrarModal();
+        }}
+      >
+        <div
+          className="faq-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={`faq-modal-titulo-${faqActiva.id}`}
+        >
+          <button
+            ref={cerrarRef}
+            type="button"
+            className="faq-modal-cerrar"
+            onClick={cerrarModal}
+            aria-label="Cerrar respuesta"
+          >
+            ✕
+          </button>
+
+          <header className="faq-modal-cabecera">
+            <span className="faq-modal-etiqueta">
+              <span aria-hidden="true">
+                {CATEGORIA_ICONO[faqActiva.categoria] || '📌'}
+              </span>
+              {CATEGORIA_LABEL[faqActiva.categoria] || 'Ayuda'}
+            </span>
+            <h2 id={`faq-modal-titulo-${faqActiva.id}`}>{faqActiva.question}</h2>
+          </header>
+
+          <div className="faq-modal-cuerpo">
+            {parrafosDe(faqActiva).map((parrafo, i) => (
+              <p key={i}>{parrafo}</p>
+            ))}
+          </div>
+
+          <footer className="faq-modal-pie">
+            <a
+              className="faq-modal-whatsapp"
+              href={urlSoporte}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span aria-hidden="true">💬</span> ¿Aún tienes dudas? Escríbenos por WhatsApp
+            </a>
+            <button type="button" className="faq-modal-cerrar-btn" onClick={cerrarModal}>
+              Cerrar
+            </button>
+          </footer>
+        </div>
+      </div>,
+      document.body
+    );
 
   return (
     <div className="faq-pagina">
@@ -225,169 +335,114 @@ const PreguntasFrecuentes = () => {
           })}
         </div>
 
-        <div className="faq-layout">
-          <main className="faq-principal">
-            <div className="faq-resultados">
-              <span>
-                {hayFiltros ? 'Resultados' : 'Todas las preguntas'}:{' '}
-                <strong>{lista.length}</strong>{' '}
-                {lista.length === 1 ? 'pregunta' : 'preguntas'}
-                {hayFiltros ? ` de ${faqs.length}` : ''}
+        <main className="faq-principal">
+          <div className="faq-resultados">
+            <span>
+              {hayFiltros ? 'Resultados' : 'Todas las preguntas'}:{' '}
+              <strong>{lista.length}</strong>{' '}
+              {lista.length === 1 ? 'pregunta' : 'preguntas'}
+              {hayFiltros ? ` de ${faqs.length}` : ''}
+            </span>
+            {hayFiltros && (
+              <button type="button" className="faq-limpiar" onClick={limpiarFiltros}>
+                ✕ Limpiar filtros
+              </button>
+            )}
+          </div>
+
+          {lista.length === 0 ? (
+            <div className="faq-vacio">
+              <span className="faq-vacio-icono" aria-hidden="true">
+                🔎
               </span>
-              {hayFiltros && (
-                <button type="button" className="faq-limpiar" onClick={limpiarFiltros}>
-                  ✕ Limpiar filtros
+              <h3>No encontramos preguntas con esa búsqueda</h3>
+              <p>Prueba con otras palabras, cambia de categoría o escríbenos por WhatsApp.</p>
+              <button
+                type="button"
+                className="faq-limpiar faq-limpiar-grande"
+                onClick={limpiarFiltros}
+              >
+                Ver todas las preguntas
+              </button>
+            </div>
+          ) : (
+            <div className="faq-list">
+              {lista.map((faq) => (
+                <article key={faq.id} id={faq.id} className="faq-item">
+                  <button
+                    type="button"
+                    className="faq-question"
+                    onClick={() => abrirModal(faq.id)}
+                    aria-haspopup="dialog"
+                  >
+                    <span className="faq-item-icono" aria-hidden="true">
+                      {CATEGORIA_ICONO[faq.categoria] || '📌'}
+                    </span>
+                    <span className="faq-question-texto">
+                      <span className="faq-etiqueta">
+                        {CATEGORIA_LABEL[faq.categoria] || 'Ayuda'}
+                      </span>
+                      <span className="question-text">{faq.question}</span>
+                    </span>
+                    <span className="faq-flecha" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                        <path
+                          d="M7 17L17 7M17 7H9M17 7V15"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </button>
+                </article>
+              ))}
+            </div>
+          )}
+        </main>
+
+        <div className="faq-inferior">
+          <section className="faq-ayuda">
+            <span className="faq-ayuda-icono" aria-hidden="true">
+              💬
+            </span>
+            <strong>¿No encontraste lo que buscabas?</strong>
+            <p>
+              Escríbenos por WhatsApp con tu número de pedido o tu consulta y te atenderemos lo
+              antes posible.
+            </p>
+            <a
+              className="faq-ayuda-btn"
+              href={urlSoporte}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Escribir por WhatsApp
+            </a>
+          </section>
+
+          <section className="faq-lateral-bloque faq-lateral-bytes">
+            <span className="faq-lateral-bytes-icono" aria-hidden="true">
+              🪙
+            </span>
+            <div>
+              <strong>Gana Bytes con tus compras</strong>
+              <p>
+                Cada pedido suma Bytes a tu perfil. Úsalos cuando quieras o acumúlalos para tu
+                próxima compra.
+              </p>
+              {faqs.some((faq) => faq.id === 'bytes') && (
+                <button type="button" className="faq-lateral-enlace" onClick={abrirBytes}>
+                  Saber más sobre los Bytes →
                 </button>
               )}
             </div>
-
-            {lista.length === 0 ? (
-              <div className="faq-vacio">
-                <span className="faq-vacio-icono" aria-hidden="true">
-                  🔎
-                </span>
-                <h3>No encontramos preguntas con esa búsqueda</h3>
-                <p>Prueba con otras palabras, cambia de categoría o escríbenos por WhatsApp.</p>
-                <button
-                  type="button"
-                  className="faq-limpiar faq-limpiar-grande"
-                  onClick={limpiarFiltros}
-                >
-                  Ver todas las preguntas
-                </button>
-              </div>
-            ) : (
-              <div className="faq-list">
-                {lista.map((faq, indice) => {
-                  const abierta = activeId === faq.id;
-                  const parrafos = parrafosDe(faq);
-                  return (
-                    <article
-                      key={faq.id}
-                      id={faq.id}
-                      className={`faq-item ${abierta ? 'faq-item-abierta' : ''}`}
-                    >
-                      <button
-                        type="button"
-                        className="faq-question"
-                        onClick={() => alternar(faq.id)}
-                        aria-expanded={abierta}
-                        aria-controls={`${faq.id}-respuesta`}
-                      >
-                        <span className="faq-numero" aria-hidden="true">
-                          {String(indice + 1).padStart(2, '0')}
-                        </span>
-                        <span className="faq-question-texto">
-                          <span className="faq-etiqueta">
-                            {CATEGORIA_ICONO[faq.categoria] || '📌'}{' '}
-                            {CATEGORIA_LABEL[faq.categoria] || 'Ayuda'}
-                          </span>
-                          <span className="question-text">{faq.question}</span>
-                        </span>
-                        <span className={`faq-flecha ${abierta ? 'faq-flecha-abierta' : ''}`} aria-hidden="true">
-                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-                            <path
-                              d="M6 9l6 6 6-6"
-                              stroke="currentColor"
-                              strokeWidth="2.2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        </span>
-                      </button>
-                      {abierta && (
-                        <div className="faq-answer" id={`${faq.id}-respuesta`}>
-                          {parrafos.map((parrafo, i) => (
-                            <p key={i}>{parrafo}</p>
-                          ))}
-                        </div>
-                      )}
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-          </main>
-
-          <aside className="faq-lateral">
-            <section className="faq-ayuda">
-              <span className="faq-ayuda-icono" aria-hidden="true">
-                💬
-              </span>
-              <strong>¿No encontraste lo que buscabas?</strong>
-              <p>
-                Escríbenos por WhatsApp con tu número de pedido o tu consulta y te atenderemos lo
-                antes posible.
-              </p>
-              <a
-                className="faq-ayuda-btn"
-                href={urlSoporte}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Escribir por WhatsApp
-              </a>
-            </section>
-
-            <section className="faq-lateral-bloque">
-              <h3>Explora por tema</h3>
-              <ul className="faq-lateral-lista">
-                {categoriasDisponibles
-                  .filter((item) => item.id !== 'todas')
-                  .map((item) => (
-                    <li key={item.id}>
-                      <button
-                        type="button"
-                        className={categoria === item.id ? 'faq-lateral-activo' : ''}
-                        onClick={() => {
-                          setCategoria(item.id);
-                          setBusqueda('');
-                          setActiveId(null);
-                        }}
-                      >
-                        <span>
-                          {CATEGORIA_ICONO[item.id] || '📌'} {item.label}
-                        </span>
-                        <em>{conteoPorCategoria[item.id] || 0}</em>
-                      </button>
-                    </li>
-                  ))}
-              </ul>
-            </section>
-
-            <section className="faq-lateral-bloque faq-lateral-bytes">
-              <span className="faq-lateral-bytes-icono" aria-hidden="true">
-                🪙
-              </span>
-              <div>
-                <strong>Gana Bytes con tus compras</strong>
-                <p>
-                  Cada pedido suma Bytes a tu perfil. Úsalos cuando quieras o acumúlalos para tu
-                  próxima compra.
-                </p>
-                {faqs.some((faq) => faq.id === 'bytes') && (
-                  <button
-                    type="button"
-                    className="faq-lateral-enlace"
-                    onClick={() => {
-                      setCategoria('todas');
-                      setBusqueda('');
-                      setActiveId('bytes');
-                      setTimeout(() => {
-                        const el = document.getElementById('bytes');
-                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                      }, 80);
-                    }}
-                  >
-                    Saber más sobre los Bytes →
-                  </button>
-                )}
-              </div>
-            </section>
-          </aside>
+          </section>
         </div>
       </div>
+
+      {modalFaq}
     </div>
   );
 };
